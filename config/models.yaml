@@ -1,26 +1,33 @@
 # USD per million tokens, Bedrock on-demand, as of October 2026. Re-check before the model-choice experiments.
 # Claude prices are for global endpoints (regional endpoints cost 10% more).
 # Haiku 5.5 prices apply to prompts up to 100K tokens.
+#
+# Model ids discovered 2026-11-20 in us-east-1 with `aws bedrock list-inference-profiles` and
+# `aws bedrock list-foundation-models`. Claude 5.x models are invocable only through an inference
+# profile (not the base model id). `global.` profiles may route to any commercial region; `us.`
+# profiles stay in US regions. All data in this project is synthetic.
 models:
   haiku:
-    model_id: TODO   # discover: aws bedrock list-inference-profiles --region us-east-1
+    model_id: global.anthropic.claude-haiku-5-5
     family: anthropic
     input: 0.10
     output: 0.50
     cache_read: 0.01
   sonnet:
-    model_id: TODO
+    model_id: global.anthropic.claude-sonnet-5-5
     family: anthropic
     input: 2.00
     output: 10.00
     cache_read: 0.10
+  # Nova (v1) has no global profile; the US profile spreads load across US regions at the
+  # on-demand price.
   nova-pro:
-    model_id: TODO
+    model_id: us.amazon.nova-pro-v1:0
     family: amazon
     input: 0.80
     output: 3.20
   nova-lite:
-    model_id: TODO
+    model_id: us.amazon.nova-lite-v1:0
     family: amazon
     input: 0.06
     output: 0.24
