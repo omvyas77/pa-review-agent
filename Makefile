@@ -33,8 +33,12 @@ format:
 	$(UV_RUN) ruff check --fix .
 	$(UV_RUN) ruff format .
 
+# The decision path (Kleene logic and the engine) must keep 100% branch coverage.
+CORE := */pa_agent/policies/logic.py,*/pa_agent/policies/engine.py
+
 test:
-	$(UV_RUN) pytest
+	$(UV_RUN) pytest --cov --cov-report=
+	$(UV_RUN) coverage report --include='$(CORE)' --fail-under=100 --show-missing
 
 # Targets below are wired as the project grows. Until then they fail loudly instead of
 # pretending to succeed.

@@ -1,0 +1,129 @@
+{
+  "policy_id": "NCD-240.2",
+  "title": "Home Use of Oxygen",
+  "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=169&ncdver=2",
+  "version": "2",
+  "version_effective": "2021-09-27",
+  "verified_on": null,
+  "hcpcs": ["E1390"],
+  "assumptions": [
+    "Only testing at rest while breathing room air is evaluated: Group I criterion 1, and Group II with an at-rest test. Sleep and exercise testing (Group I criteria 2 and 3) are out of scope for v1, so such cases route to a clinician.",
+    "When both an arterial blood gas and an oximetry result are found, only the PO2 is used, whether or not the two disagree. The NCD names the blood gas as 'the preferred source of documenting medical need' when results conflict.",
+    "Group II 'arterial PO2 is 56-59 mm Hg' is encoded as 56 <= PO2 < 60, and 'oxygen saturation is 89%' as exactly 89. Values between the bands (for example PO2 55.5 or saturation 88.5) meet neither group and route to a clinician.",
+    "CMS reason code OX100 says saturation 'at or below 89 percent' for Group II. The NCD text ('is 89%') wins. The difference never changes an outcome: under the same test conditions, any saturation at or below 88 already meets Group I.",
+    "'Within 2 days of discharge' means the test date is no more than 2 calendar days before or after the discharge date.",
+    "A test performed by a DME supplier fails with reason code OX404, the closest CMS statement. Hospital labs certified for blood gas testing and the treating practitioner qualify.",
+    "The NCD tells contractors to take into account measurement variation from age, skin pigmentation, altitude and oxygen-carrying capacity. This is not modeled. It is applied by the clinician on routed cases; approved cases are not adjusted (known limitation).",
+    "Non-covered indications (section C) and contractor discretion (section D) are not encoded.",
+    "is_inpatient_test and discharge_date are computed by code from the test's encounter. Their missing-information codes (OX600 time of need, OX402 two days of discharge) were chosen here; the spec outline gives none."
+  ],
+  "facts": {
+    "po2_mmhg": {"type": "number", "source": "llm", "unit": "mm Hg", "missing_reason_code": "OX400"},
+    "o2_sat_pct": {"type": "number", "source": "llm", "unit": "%", "missing_reason_code": "OX400"},
+    "test_conditions": {
+      "type": "enum",
+      "source": "llm",
+      "values": ["REST_ROOM_AIR", "REST_ON_OXYGEN", "EXERCISE", "SLEEP"],
+      "missing_reason_code": "GEX06"
+    },
+    "test_performer": {
+      "type": "enum",
+      "source": "llm",
+      "values": ["TREATING_PRACTITIONER", "QUALIFIED_LAB", "HOSPITAL", "DME_SUPPLIER", "OTHER"],
+      "missing_reason_code": "OX601"
+    },
+    "ordered_by_treating_practitioner": {"type": "boolean", "source": "llm", "missing_reason_code": "OX601"},
+    "test_date": {"type": "date", "source": "llm", "missing_reason_code": "OX600"},
+    "is_inpatient_test": {"type": "boolean", "source": "structured", "missing_reason_code": "OX600"},
+    "discharge_date": {"type": "date", "source": "structured", "missing_reason_code": "OX402"},
+    "group2_conditions": {
+      "type": "enum_list",
+      "source": "llm",
+      "values": ["DEPENDENT_EDEMA_CHF", "PULMONARY_HYPERTENSION_OR_COR_PULMONALE", "ERYTHROCYTHEMIA_HCT_OVER_56"],
+      "missing_reason_code": "OX101"
+    }
+  },
+  "criteria": [
+    {
+      "id": "OXY-1",
+      "text": "A qualifying blood gas or oximetry study is on file",
+      "rule": {
+        "any": [
+          {"op": "exists", "fact": "po2_mmhg"},
+          {"op": "exists", "fact": "o2_sat_pct"}
+        ]
+      },
+      "source_quote": "Initial claims for oxygen therapy for hypoxemic patients must be based on the results of a clinical test that has been ordered and evaluated by the treating practitioner."
+    },
+    {
+      "id": "OXY-2",
+      "text": "Test ordered by the treating practitioner and not performed by a DME supplier",
+      "rule": {
+        "all": [
+          {"op": "is_true", "fact": "ordered_by_treating_practitioner", "reason_if_false": "OX601"},
+          {"op": "not_in", "fact": "test_performer", "values": ["DME_SUPPLIER"], "reason_if_false": "OX404"}
+        ]
+      },
+      "source_quote": "A durable medical equipment (DME) supplier is not considered a qualified provider or supplier of laboratory services for purposes of this National Coverage Determination (NCD)."
+    },
+    {
+      "id": "OXY-3",
+      "text": "Time of need: an inpatient test is within 2 days of discharge",
+      "rule": {
+        "op": "if_then",
+        "if": {"op": "is_true", "fact": "is_inpatient_test"},
+        "then": {"op": "within_days", "fact": "test_date", "other": "discharge_date", "days": 2, "reason_if_false": "OX402"}
+      },
+      "source_quote": "For an inpatient hospital patient the time of need is within 2 days of discharge."
+    },
+    {
+      "id": "OXY-4",
+      "text": "Group I: PO2 at or below 55 mm Hg or saturation at or below 88%, at rest on room air",
+      "rule": {
+        "all": [
+          {"op": "==", "fact": "test_conditions", "value": "REST_ROOM_AIR"},
+          {
+            "any_found": [
+              {"op": "<=", "fact": "po2_mmhg", "value": 55},
+              {"op": "<=", "fact": "o2_sat_pct", "value": 88}
+            ]
+          }
+        ],
+        "reason_if_false": "OX000"
+      },
+      "source_quote": "An arterial PO2 at or below 55 mm Hg, or an arterial oxygen saturation at or below 88%, taken at rest, breathing room air"
+    },
+    {
+      "id": "OXY-5",
+      "text": "Group II: PO2 56-59 mm Hg or saturation 89%, with a qualifying condition",
+      "rule": {
+        "all": [
+          {"op": "==", "fact": "test_conditions", "value": "REST_ROOM_AIR"},
+          {
+            "any_found": [
+              {"op": "range", "fact": "po2_mmhg", "lo": 56, "hi": 60},
+              {"op": "==", "fact": "o2_sat_pct", "value": 89}
+            ],
+            "reason_if_false": "OX100"
+          },
+          {
+            "op": "intersects",
+            "fact": "group2_conditions",
+            "values": ["DEPENDENT_EDEMA_CHF", "PULMONARY_HYPERTENSION_OR_COR_PULMONALE", "ERYTHROCYTHEMIA_HCT_OVER_56"],
+            "reason_if_false": "OX101"
+          }
+        ]
+      },
+      "source_quote": "Group II: Coverage is available for patients whose arterial PO2 is 56-59 mm Hg or whose arterial blood oxygen saturation is 89%, if there is:"
+    }
+  ],
+  "logic": {"all": ["OXY-1", "OXY-2", "OXY-3", {"any": ["OXY-4", "OXY-5"]}]},
+  "preferences": [
+    {
+      "prefer": "po2_mmhg",
+      "over": "o2_sat_pct",
+      "source_quote": "When the arterial blood gas and the oximetry studies are both used to document the need for home oxygen therapy and the results are conflicting, the arterial blood gas study is the preferred source of documenting medical need."
+    }
+  ],
+  "reason_code_suppression": {"OX400": ["OX600", "OX601", "OX404", "OX402", "GEX06"]}
+}

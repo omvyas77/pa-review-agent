@@ -1,0 +1,318 @@
+{
+  "title": "Continuous Positive Airway Pressure (CPAP) Reason Codes and Statements",
+  "source_url": "https://www.cms.gov/files/document/esmd-continuous-positive-airway-pressure-cpap-reason-codes-and-statements.pdf",
+  "document_date": "2025-06-09",
+  "sha256": "16f565f683be9d43cce14acffd7355d9522eafcb07bfe9bff858dca2358f88aa",
+  "codes": {
+    "CP000": {
+      "section": "CRITERION A",
+      "statement": "The medical record documentation does not contain a clinical evaluation by the treating practitioner. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP001": {
+      "section": "CRITERION A",
+      "statement": "The medical record documentation does not contain a clinical evaluation by the treating practitioner prior to the sleep test. Refer to National Coverage Determination 240.4 & Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP002": {
+      "section": "CRITERION A",
+      "statement": "The clinical evaluation does not include an assessment of the beneficiary for obstructive sleep apnea. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP100": {
+      "section": "CRITERION B",
+      "statement": "The medical record documentation does not contain a sleep test. Refer to National Coverage Determination 240.4 & Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP101": {
+      "section": "CRITERION B",
+      "statement": "The medical record documentation does not indicate the apnea-hypopnea index (AHI) or respiratory disturbance index (RDI) is greater than or equal to 15 events per hour with a minimum of 30 events or the AHI or RDI is greater than or equal to 5 and less than or equal to 14 events per hour with a minimum of 10 events and documentation of excessive daytime sleepiness, impaired cognition, mood disorders, or insomnia; or hypertension, ischemic heart disease, or history of stroke. Refer to National Coverage Determination 240.4 & Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP102": {
+      "section": "CRITERION B",
+      "statement": "The medical record documentation does not indicate a diagnosis of obstructive sleep apnea which is based upon a sleep test that meets the Medicare coverage criteria. Refer to National Coverage Determination (NCD) 240.4 & Local Coverage Determination (LCD) L33718.",
+      "note": "(For RAC Reviews)"
+    },
+    "CP104": {
+      "section": "CRITERION B",
+      "statement": "The medical record documentation does not support hypopneas were calculated based on at least a 4 percent decrease in oxygen saturation. Refer to National Coverage Determination 240.4 & Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP105": {
+      "section": "CRITERION B",
+      "statement": "The medical record documentation indicates the apnea-hypopnea index (AHI) or respiratory disturbance index (RDI) was calculated by including respiratory effort related arousals (RERAs). Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP106": {
+      "section": "CRITERION B",
+      "statement": "The medical record documentation indicates the apnea-hypopnea index (AHI) or respiratory disturbance index (RDI) is calculated based on less than 2 hours of sleep/recording time and does not meet the total number of required events used to calculate the AHI or RDI Refer to National Coverage Determination 240.4 & Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP200": {
+      "section": "CRITERION C",
+      "statement": "There is no documentation to support the provider of the PAP device conducted education on the proper use and care of the device. Refer to National Coverage Determination 240.4 & Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP300": {
+      "section": "CONTINUING COVERAGE",
+      "statement": "The medical record documentation does not contain an in-person clinical re-evaluation by the treating practitioner between the 31st and 91st day after initiating therapy. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP301": {
+      "section": "CONTINUING COVERAGE",
+      "statement": "The medical record documentation does not indicate the beneficiary is benefitting from PAP therapy and the symptoms of obstructive sleep apnea are improved. Refer to National Coverage Determination (NCD) 240.4 & Local Coverage Determination (LCD) L33718.",
+      "note": null
+    },
+    "CP302": {
+      "section": "CONTINUING COVERAGE",
+      "statement": "The medical record documentation indicates the in-person clinical re-evaluation occurred prior to the 31st day after initiating therapy. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP303": {
+      "section": "CONTINUING COVERAGE",
+      "statement": "The medical record documentation does not include objective evidence of adherence defined as use of PAP ≥4 hours per night on 70% of nights during a consecutive 30- day period anytime during the first three months of initial usage. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP304": {
+      "section": "CONTINUING COVERAGE",
+      "statement": "The medical record documentation does not support the treating practitioner has reviewed the objective evidence of adherence. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP400": {
+      "section": "REASONABLE USEFUL LIFETIME (RUL)",
+      "statement": "The medical record documentation does not support there was an in -person evaluation by their treating practitioner prior to replacement of PAP device following the 5-year reasonable useful lifetime (RUL). Refer to Medicare Program Integrity Manual 5.9, Local Coverage Determination L33718 & Policy Article A55426.",
+      "note": null
+    },
+    "CP401": {
+      "section": "REASONABLE USEFUL LIFETIME (RUL)",
+      "statement": "The medical record documentation does not support the beneficiary continues to use and benefit from the PAP device following the 5-year reasonable useful lifetime (RUL). Refer to National Coverage Determination 240.4 & Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP500": {
+      "section": "BENE ENTERING MEDICARE",
+      "statement": "The medical record documentation does not include documentation the beneficiary had a sleep test, prior to fee for service (FFS) Medicare enrollment. Refer to Local Coverage Determination L33718 & Policy Article A52467.",
+      "note": null
+    },
+    "CP501": {
+      "section": "BENE ENTERING MEDICARE",
+      "statement": "The medical record documentation does not include documentation the beneficiary had a sleep test, prior to fee for service (FFS) Medicare enrollment that meets Medicare coverage criteria in effect at the time that the beneficiary seeks Medicare coverage of replacement PAP device. Refer to Local Coverage Determination L33718 & Policy Article A52467.",
+      "note": null
+    },
+    "CP502": {
+      "section": "BENE ENTERING MEDICARE",
+      "statement": "The medical record documentation lacks support of a sleep test, prior to the beneficiary’s fee for service (FFS) Medicare enrollment date. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP503": {
+      "section": "BENE ENTERING MEDICARE",
+      "statement": "The medical record documentation does not support the beneficiary had an in-person evaluation by their treating practitioner following enrollment in fee for service (FFS) Medicare and prior to replacement. Refer to Local Coverage Determination L33718 & Policy Article A52467.",
+      "note": null
+    },
+    "CP504": {
+      "section": "BENE ENTERING MEDICARE",
+      "statement": "The medical record documentation does not support that following enrollment in fee for service (FFS) Medicare, the beneficiary had an in-person evaluation by their treating practitioner that documents the beneficiary has a diagnosis of obstructive sleep apnea. Refer to Local Coverage Determination L33718 & Policy Article A52467.",
+      "note": null
+    },
+    "CP505": {
+      "section": "BENE ENTERING MEDICARE",
+      "statement": "The medical record documentation does not support that following enrollment in fee for service (FFS) Medicare, the beneficiary had an in-person evaluation by their treating practitioner that documents that the beneficiary continues to use PAP device. Refer to Local Coverage Determination L33718 & Policy Article A52467.",
+      "note": null
+    },
+    "CP600": {
+      "section": "12 WEEK TRIAL",
+      "statement": "The medical record documentation does not address the etiology of the failure to respond to PAP therapy. Refer to Local Coverage Determination L33718 & Policy Article A52467.",
+      "note": null
+    },
+    "CP601": {
+      "section": "12 WEEK TRIAL",
+      "statement": "The medical record documentation does not include a repeat sleep test. Refer to Local Coverage Determination L33718 & Policy Article A52467.",
+      "note": null
+    },
+    "CP602": {
+      "section": "12 WEEK TRIAL",
+      "statement": "The medical record documentation does not support the repeat sleep test occurred in a facility-based setting. Refer to National Coverage Determination 240.4 & Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP700": {
+      "section": "ACCESSORIES",
+      "statement": "More than 1 unit per 6 months of A7046 exceeds the usual maximum amount of accessories as it is included in the initial setup and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP701": {
+      "section": "ACCESSORIES",
+      "statement": "A7045 is a replacement item only and therefore not reasonable and necessary with initial setup. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP702": {
+      "section": "ACCESSORIES",
+      "statement": "More than one unit per three months of A4604 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718 & Policy Article A52467.",
+      "note": null
+    },
+    "CP703": {
+      "section": "ACCESSORIES",
+      "statement": "More than one unit per three months of A7027 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718 & Policy Article A52467.",
+      "note": null
+    },
+    "CP704": {
+      "section": "ACCESSORIES",
+      "statement": "More than two units per one month of A7028 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP705": {
+      "section": "ACCESSORIES",
+      "statement": "More than two units per one month of A7029 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP706": {
+      "section": "ACCESSORIES",
+      "statement": "More than one unit per three months of A7030 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP707": {
+      "section": "ACCESSORIES",
+      "statement": "More than one unit per one month of A7031 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718 & Policy Article A52467.",
+      "note": null
+    },
+    "CP708": {
+      "section": "ACCESSORIES",
+      "statement": "More than two units per one month of A7032 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718 & Policy Article A52467.",
+      "note": null
+    },
+    "CP709": {
+      "section": "ACCESSORIES",
+      "statement": "More than two units per one month of A7033 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718 & Policy Article A52467.",
+      "note": null
+    },
+    "CP710": {
+      "section": "ACCESSORIES",
+      "statement": "More than one unit per three months of A7034 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP711": {
+      "section": "ACCESSORIES",
+      "statement": "More than one unit per six months of A7035 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP712": {
+      "section": "ACCESSORIES",
+      "statement": "More than one unit per six months of A7036 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP713": {
+      "section": "ACCESSORIES",
+      "statement": "More than one unit per three months of A7037 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP714": {
+      "section": "ACCESSORIES",
+      "statement": "More than two units per one month of A7038 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP715": {
+      "section": "ACCESSORIES",
+      "statement": "More than one unit per six months of A7039 exceeds the usual maximum amount of accessories and is therefore not reasonable and necessary. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP716": {
+      "section": "ACCESSORIES",
+      "statement": "Claims for A9279 (Monitoring feature/device, stand -alone or integrated, any type, includes all accessories, components and electronics, not otherwise classified) are denied as statutorily non-covered. Refer to Local Coverage Determination L33718 & Policy Article A52467. 7BE0470",
+      "note": null
+    },
+    "CP800": {
+      "section": "ACCESSORIES",
+      "statement": "The medical record documentation does not support that an E0601 has been tried and proven ineffective based on a therapeutic trial conducted in either a facility or in a home setting. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "CP801": {
+      "section": "ACCESSORIES",
+      "statement": "The medical record documentation does not support lower pressure settings of the E0601 were tried but failed to adequately control symptoms of obstructive sleep apnea (OSA) or improve sleep quality or reduce the apnea-hypopnea index (AHI)/respiratory disturbance index (RDI) to acceptable levels. Refer to Policy Article A52467.",
+      "note": null
+    },
+    "CP802": {
+      "section": "ACCESSORIES",
+      "statement": "The medical record documentation does not support that a new in -person clinical evaluation occurred after an E0601 was used for 3 or more months and the beneficiary was switched to an E0470. Refer to Local Coverage Determination L33718.",
+      "note": null
+    },
+    "GEX04": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "Other",
+      "note": null
+    },
+    "GEX05": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The system used to retrieve the Subscriber/Insured details using the given MBI is temporarily unavailable.",
+      "note": null
+    },
+    "GEX06": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The documentation is incomplete",
+      "note": null
+    },
+    "GEX07": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "This submission is an unsolicited response",
+      "note": null
+    },
+    "GEX08": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The documentation cannot be matched to a case/claim",
+      "note": null
+    },
+    "GEX09": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "This is a duplicate of a previous transaction",
+      "note": null
+    },
+    "GEX10": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The date(s) of service on the cover sheet received is missing or invalid.",
+      "note": null
+    },
+    "GEX11": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The NPI on the cover sheet received is missing or invalid.",
+      "note": null
+    },
+    "GEX12": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The state where services were provided is missing or invalid on the cover sheet received.",
+      "note": null
+    },
+    "GEX13": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The Medicare ID on the cover sheet received is missing or invalid.",
+      "note": null
+    },
+    "GEX14": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The billed amount on the cover sheet received is missing or invalid.",
+      "note": null
+    },
+    "GEX15": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The contact phone number on the cover sheet received is missing or invalid.",
+      "note": null
+    },
+    "GEX16": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The Beneficiary name on the cover sheet received is missing or invalid",
+      "note": null
+    },
+    "GEX17": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The Claim number on the cover sheet received is missing or invalid",
+      "note": null
+    },
+    "GEX18": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The ACN on the coversheet received is missing or invalid",
+      "note": null
+    },
+    "GEX19": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "Provider is exempted from submitting this PA request",
+      "note": "(Effective 10/01/2021)"
+    }
+  }
+}

@@ -56,6 +56,13 @@ warn_required_dynamic_aliases = true
 testpaths = ["tests"]
 addopts = "-q"
 
+[tool.coverage.run]
+branch = true
+source = ["pa_agent"]
+
+[tool.coverage.report]
+exclude_also = ["if TYPE_CHECKING:"]
+
 [dependency-groups]
 dev = [
     "hypothesis>=6.170.17",
