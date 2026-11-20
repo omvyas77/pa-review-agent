@@ -1,0 +1,73 @@
+[project]
+name = "pa-agent"
+version = "0.1.0"
+description = "Prior-authorization review agent: cited fact extraction, deterministic policy logic, clinician-only denials."
+readme = "README.md"
+authors = [
+    { name = "Om Vyas", email = "130580363+omvyas77@users.noreply.github.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "boto3>=1.44.7",
+    "duckdb>=2.0.1",
+    "fastapi>=0.165.0",
+    "httpx>=0.28.1",
+    "langchain-aws>=1.10.0",
+    "langchain-core>=1.8.4",
+    "langgraph>=1.2.24",
+    "mangum>=0.22.0",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
+    "plotly>=7.1.0",
+    "pyarrow>=26.0.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "pyyaml>=6.0.3",
+    "streamlit>=1.67.0",
+    "tenacity>=9.2.1",
+    "uvicorn>=0.54.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.17,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I import order, B bugbear, UP pyupgrade, SIM simplify.
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.170.17",
+    "moto>=5.2.5",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+    "types-pyyaml>=6.0.12.20261113",
+]
+infra = [
+    "aws-cdk-lib>=2.277.0",
+    "constructs>=10.8.1",
+]

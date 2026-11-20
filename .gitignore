@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+dist/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Data that is regenerated from a fixed seed
+data/raw/
+
+# Build and scratch output
+cdk.out/
+results/tmp/
+
+# OS and editors
+.DS_Store
+.vscode/
+.idea/
