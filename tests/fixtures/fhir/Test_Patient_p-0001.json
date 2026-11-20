@@ -1,0 +1,14 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0001",
+    "birthDate": "1950-12-30",
+    "gender": "female"
+   }
+  }
+ ]
+}

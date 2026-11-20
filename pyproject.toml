@@ -47,6 +47,11 @@ strict = true
 files = ["src"]
 plugins = ["pydantic.mypy"]
 
+# pyarrow ships without type information; treat it as untyped rather than fail strict mode.
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*"]
+ignore_missing_imports = true
+
 [tool.pydantic-mypy]
 init_forbid_extra = true
 init_typed = true

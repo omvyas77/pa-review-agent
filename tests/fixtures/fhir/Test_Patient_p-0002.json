@@ -1,0 +1,440 @@
+{
+ "resourceType": "Bundle",
+ "type": "transaction",
+ "entry": [
+  {
+   "fullUrl": "urn:uuid:p-0002",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "p-0002",
+    "birthDate": "1961-04-09",
+    "gender": "male",
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+      "extension": [
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "display": "White"
+        }
+       },
+       {
+        "url": "text",
+        "valueString": "White"
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+      "extension": [
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "display": "Not Hispanic or Latino"
+        }
+       }
+      ]
+     }
+    ],
+    "address": [
+     {
+      "state": "MA"
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "enc-2",
+    "class": {
+     "code": "IMP"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "32485007",
+        "display": "Hospital admission"
+       }
+      ]
+     }
+    ],
+    "period": {
+     "start": "2026-01-02T08:00:00-05:00",
+     "end": "2026-01-04T10:00:00-05:00"
+    },
+    "reasonCode": [
+     {
+      "coding": [
+       {
+        "code": "13645005"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "urn:uuid:p-0002"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "enc-1",
+    "class": {
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "code": "185349003",
+        "display": "Encounter for check up"
+       }
+      ]
+     }
+    ],
+    "period": {
+     "start": "2026-01-05T09:00:00-05:00",
+     "end": "2026-01-05T09:30:00-05:00"
+    },
+    "subject": {
+     "reference": "urn:uuid:p-0002"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "cond-1",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "59621000",
+       "display": "Essential hypertension (disorder)"
+      }
+     ]
+    },
+    "onsetDateTime": "2015-03-01T00:00:00-05:00",
+    "encounter": {
+     "reference": "urn:uuid:enc-1"
+    },
+    "subject": {
+     "reference": "urn:uuid:p-0002"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Condition",
+    "id": "cond-2",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "code": "resolved"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "444814009",
+       "display": "Viral sinusitis (disorder)"
+      }
+     ]
+    },
+    "onsetDateTime": "2020-02-01T00:00:00-05:00",
+    "abatementDateTime": "2020-02-15T00:00:00-05:00",
+    "subject": {
+     "reference": "urn:uuid:p-0002"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "obs-b",
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "8302-2",
+       "display": "Body Height"
+      }
+     ]
+    },
+    "valueQuantity": {
+     "value": 178.2,
+     "unit": "cm"
+    },
+    "effectiveDateTime": "2026-01-05T09:10:00-05:00",
+    "encounter": {
+     "reference": "urn:uuid:enc-1"
+    },
+    "subject": {
+     "reference": "urn:uuid:p-0002"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "obs-a",
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "survey"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "72166-2",
+       "display": "Tobacco smoking status"
+      }
+     ]
+    },
+    "valueCodeableConcept": {
+     "coding": [
+      {
+       "display": "Never smoked tobacco (finding)"
+      }
+     ],
+     "text": "Never smoked tobacco (finding)"
+    },
+    "effectiveDateTime": "2024-06-01T09:10:00-05:00",
+    "subject": {
+     "reference": "urn:uuid:p-0002"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Observation",
+    "id": "obs-c",
+    "category": [
+     {
+      "coding": [
+       {
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "code": "85354-9",
+       "display": "Blood pressure panel"
+      }
+     ]
+    },
+    "component": [
+     {
+      "valueQuantity": {
+       "value": 142,
+       "unit": "mm[Hg]"
+      }
+     }
+    ],
+    "effectiveDateTime": "2026-01-05T09:12:00-05:00",
+    "performer": [
+     {
+      "type": "Practitioner"
+     }
+    ],
+    "subject": {
+     "reference": "urn:uuid:p-0002"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Procedure",
+    "id": "proc-1",
+    "code": {
+     "coding": [
+      {
+       "code": "430193006",
+       "display": "Medication reconciliation"
+      }
+     ]
+    },
+    "performedPeriod": {
+     "start": "2026-01-05T09:15:00-05:00",
+     "end": "2026-01-05T09:20:00-05:00"
+    },
+    "subject": {
+     "reference": "urn:uuid:p-0002"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "doc-1",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "34117-2",
+       "display": "History and physical note"
+      }
+     ]
+    },
+    "date": "2026-01-05T09:00:00-05:00",
+    "author": [
+     {
+      "reference": "Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999999999"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain; charset=utf-8",
+       "data": "MjAyNi0wMS0wNQoKIyBDaGllZiBDb21wbGFpbnQKLSBMb3VkIHNub3JpbmcKLSBGYWxscyBhc2xlZXAgYXQgd29yayBtb3N0IGFmdGVybm9vbnMK"
+      }
+     }
+    ],
+    "context": {
+     "encounter": [
+      {
+       "reference": "urn:uuid:enc-1"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "urn:uuid:p-0002"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "doc-0",
+    "type": {
+     "coding": [
+      {
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "date": "2026-01-03T09:00:00-05:00",
+    "content": [
+     {
+      "attachment": {
+       "data": "%%% not base64 %%%"
+      }
+     }
+    ],
+    "subject": {
+     "reference": "Patient/p-0002"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Claim",
+    "id": "claim-1",
+    "created": "2026-01-05T09:30:00-05:00",
+    "use": "claim",
+    "patient": {
+     "reference": "urn:uuid:p-0002"
+    },
+    "total": {
+     "value": 215.5,
+     "currency": "USD"
+    },
+    "item": [
+     {
+      "productOrService": {
+       "coding": [
+        {
+         "code": "185349003"
+        }
+       ]
+      }
+     },
+     {
+      "productOrService": {
+       "coding": [
+        {
+         "code": "430193006"
+        }
+       ]
+      }
+     },
+     {
+      "productOrService": {}
+     }
+    ]
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "ExplanationOfBenefit",
+    "id": "eob-1",
+    "patient": {
+     "reference": "urn:uuid:p-0002"
+    },
+    "contained": [
+     {
+      "resourceType": "ServiceRequest",
+      "id": "referral"
+     },
+     {
+      "resourceType": "Coverage",
+      "id": "coverage",
+      "type": {
+       "text": "Medicare"
+      },
+      "beneficiary": {
+       "reference": "urn:uuid:p-0002"
+      },
+      "payor": [
+       {
+        "display": "Medicare"
+       }
+      ]
+     }
+    ],
+    "billablePeriod": {
+     "start": "2026-01-05T09:30:00-05:00",
+     "end": "2027-01-05T09:30:00-05:00"
+    }
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Immunization",
+    "id": "imm-1"
+   }
+  }
+ ]
+}

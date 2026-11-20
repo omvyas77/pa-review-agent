@@ -15,8 +15,9 @@ dist/
 .env.*
 !.env.example
 
-# Data that is regenerated from a fixed seed
+# Data that is regenerated from a fixed seed (`make data`)
 data/raw/
+data/warehouse/
 
 # Build and scratch output
 cdk.out/
