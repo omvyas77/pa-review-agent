@@ -4,7 +4,7 @@
   "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=169&ncdver=2",
   "version": "2",
   "version_effective": "2021-09-27",
-  "verified_on": null,
+  "verified_on": "2026-11-20",
   "hcpcs": ["E1390"],
   "assumptions": [
     "Only testing at rest while breathing room air is evaluated: Group I criterion 1, and Group II with an at-rest test. Sleep and exercise testing (Group I criteria 2 and 3) are out of scope for v1, so such cases route to a clinician.",

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import shutil
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -53,10 +54,13 @@ def test_every_reason_code_exists_in_the_cms_list(policy_id: str) -> None:
     assert used <= codes
 
 
-def test_policies_record_that_the_owner_has_not_verified_them_yet() -> None:
-    # Flip to a date only after comparing every criterion with the NCD text by hand.
+def test_both_policies_were_verified_by_hand_against_the_ncd_text() -> None:
+    # verified_on is set only after a person compares every criterion with the NCD text.
+    # Re-check and update it whenever a criterion, quote or assumption changes.
     for policy in load_policies().policies.values():
-        assert policy.verified_on is None or len(policy.verified_on) == 10
+        assert policy.verified_on is not None
+        verified = date.fromisoformat(policy.verified_on)
+        assert verified >= date.fromisoformat(policy.version_effective)
 
 
 # --- the loader catches mistakes --------------------------------------------------------------

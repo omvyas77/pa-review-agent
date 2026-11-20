@@ -4,7 +4,7 @@
   "source_url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=226&ncdver=3",
   "version": "3",
   "version_effective": "2008-03-13",
-  "verified_on": null,
+  "verified_on": "2026-11-20",
   "hcpcs": ["E0601"],
   "assumptions": [
     "The NCD's AHI or RDI band 'greater than or equal to 5 events and less than or equal to 14 events per hour' is encoded as 5 <= x < 15, so a decimal value such as 14.5 falls in this band instead of between the two criteria.",
