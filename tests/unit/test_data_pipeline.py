@@ -201,3 +201,52 @@ def test_parameters_are_never_interpreted_as_sql(warehouse_dir: Path, attack: st
 def test_missing_parquet_file_is_a_clear_error(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError, match="make data"):
         Warehouse(tmp_path)
+
+
+def test_list_patients_by_source_and_documents_with_text(warehouse_dir: Path) -> None:
+    warehouse = Warehouse(warehouse_dir)
+    everyone = warehouse.list_patients()
+    assert [p.patient_id for p in everyone] == sorted(p.patient_id for p in everyone)
+    assert warehouse.list_patients(source="synthea") == everyone
+    assert warehouse.list_patients(source="scenario") == []
+    documents = warehouse.get_documents("p-0002")
+    assert [d.document_id for d in documents] == ["doc-0", "doc-1"]
+    assert documents[1].text  # full text, unlike list_documents
+    warehouse.close()
+
+
+def test_warehouse_pool_offers_synthea_patients_and_their_notes(warehouse_dir: Path) -> None:
+    from pa_agent.casegen.overlay import WarehousePool
+
+    warehouse = Warehouse(warehouse_dir)
+    pool = WarehousePool(warehouse)
+    patients = pool.patients()
+    assert "p-0002" in {p.patient_id for p in patients}
+    notes = pool.notes("p-0002")
+    assert all(note.date for note in notes)
+    warehouse.close()
+
+
+def test_scenario_source_tags_every_row_and_standalone_coverage_parses() -> None:
+    bundle = json.loads(MAIN.read_text())
+    bundle["entry"].append(
+        {
+            "resource": {
+                "resourceType": "Coverage",
+                "id": "cov-x",
+                "beneficiary": {"reference": "Patient/p-0002"},
+                "payor": [{"display": "Synthetic Health Plan"}],
+                "type": {"text": "Medicare Advantage"},
+                "period": {"start": "2026-01-01"},
+            }
+        }
+    )
+    parsed = parse_bundle(bundle, source="scenario")
+    rows = [row for name in TABLES for row in getattr(parsed, name)]
+    assert rows and {row.source for row in rows} == {"scenario"}
+    (coverage,) = [c for c in parsed.coverage if c.coverage_id == "cov-x"]
+    assert (coverage.patient_id, coverage.payer, coverage.start) == (
+        "p-0002",
+        "Synthetic Health Plan",
+        "2026-01-01",
+    )

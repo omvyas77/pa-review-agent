@@ -47,9 +47,10 @@ strict = true
 files = ["src"]
 plugins = ["pydantic.mypy"]
 
-# pyarrow ships without type information; treat it as untyped rather than fail strict mode.
+# pyarrow and boto3 ship without type information; treat them as untyped rather than fail
+# strict mode. boto3 is only touched in small factory functions behind typed protocols.
 [[tool.mypy.overrides]]
-module = ["pyarrow", "pyarrow.*"]
+module = ["pyarrow", "pyarrow.*", "boto3", "boto3.*", "botocore", "botocore.*"]
 ignore_missing_imports = true
 
 [tool.pydantic-mypy]

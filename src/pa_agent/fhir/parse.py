@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from pa_agent.data.tables import (
+    TABLES,
     ClaimRow,
     ConditionRow,
     CoverageRow,
@@ -24,6 +25,7 @@ from pa_agent.data.tables import (
     ObservationRow,
     PatientRow,
     ProcedureRow,
+    Source,
 )
 
 Resource = Mapping[str, Any]
@@ -46,8 +48,12 @@ class ParsedBundle:
     claims: list[ClaimRow] = field(default_factory=list)
 
 
-def parse_bundle(bundle: Resource) -> ParsedBundle:
-    """Every supported resource in a bundle, as rows."""
+def parse_bundle(bundle: Resource, source: Source = "synthea") -> ParsedBundle:
+    """Every supported resource in a bundle, as rows tagged with their ``source``.
+
+    Synthea bundles are ``synthea``; test-case charts from the case generator are ``scenario``
+    (SPEC section 2), so a query can always tell generated patients from overlays.
+    """
     parsed = ParsedBundle()
     for entry in bundle.get("entry") or []:
         resource = entry.get("resource") or {}
@@ -68,6 +74,12 @@ def parse_bundle(bundle: Resource) -> ParsedBundle:
             parsed.claims.append(parse_claim(resource))
         elif kind == "ExplanationOfBenefit":
             parsed.coverage.extend(parse_coverage(resource))
+        elif kind == "Coverage":
+            parsed.coverage.append(parse_coverage_resource(resource))
+    if source != "synthea":
+        for name in TABLES:
+            rows = getattr(parsed, name)
+            setattr(parsed, name, [row.model_copy(update={"source": source}) for row in rows])
     return parsed
 
 
@@ -280,3 +292,16 @@ def parse_coverage(eob: Resource) -> list[CoverageRow]:
             )
         )
     return rows
+
+
+def parse_coverage_resource(resource: Resource) -> CoverageRow:
+    """A standalone Coverage (the case generator writes these; Synthea doesn't)."""
+    period = resource.get("period") or {}
+    return CoverageRow(
+        coverage_id=resource["id"],
+        patient_id=ref_id(resource.get("beneficiary")) or "",
+        payer=_str((first(resource.get("payor")) or {}).get("display")),
+        plan_type=_str((resource.get("type") or {}).get("text")),
+        start=_str(period.get("start")),
+        end=_str(period.get("end")),
+    )
