@@ -1,0 +1,278 @@
+{
+  "title": "Home Oxygen Therapy Reason Codes and Statements",
+  "source_url": "https://www.cms.gov/files/document/home-oxygen-therapy-reason-codes-and-statements.pdf",
+  "document_date": "2025-06-09",
+  "sha256": "c6ea64a883125438286657908173f2b798768580d23dc3449588ddab59857086",
+  "codes": {
+    "OX100": {
+      "section": "GROUP II",
+      "statement": "The medical record documentation does not demonstrate a qualifying Group II arterial PO2 of 56-59 mm Hg or an arterial blood oxygen saturation at or below 89 percent. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX101": {
+      "section": "GROUP II",
+      "statement": "The medical record documentation contains a qualifying saturation for Group II, however the medical records do not support the presence of any qualifying conditions. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX102": {
+      "section": "GROUP II",
+      "statement": "The medical record documentation does not include evaluation and documentation of a repeat qualifying blood gas test by the treating practitioner between the 61st and 90th days after initiation of Group II therapy. Refer to Code of Federal Regulations 1834(a)(5) & Policy Article A52514.",
+      "note": null
+    },
+    "OX200": {
+      "section": "GROUP III",
+      "statement": "For Group III, the medical record documentation does not support there is an absence of hypoxemia defined in Group I and Group II. Refer to Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX201": {
+      "section": "GROUP III",
+      "statement": "For Group III, the medical record documentation does not support the beneficiary has a medical condition with distinct physiologic, cognitive, and/or functional symptoms documented in high-quality, peer-reviewed literature to be improved by oxygen therapy, such as cluster headaches (not all inclusive). Refer to Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX202": {
+      "section": "GROUP III",
+      "statement": "The medical record documentation does not include evaluation and documentation of a repeat, normoxemic, qualifying blood gas test by the treating practitioner between the 61st and 90th days after initiation of Group III therapy. Refer to National Coverage Determination 240.2 & Policy Article A52514.",
+      "note": null
+    },
+    "OX000": {
+      "section": "GROUP I",
+      "statement": "The medical record documentation does not support any of the Group I criteria. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX300": {
+      "section": "GROUP IV",
+      "statement": "The medical record documentation supports the beneficiary has angina pectoris in the absence of hypoxemia. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX301": {
+      "section": "GROUP IV",
+      "statement": "The medical record documentation supports the beneficiary has dyspnea without cor pulmonale or evidence of hypoxemia. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX302": {
+      "section": "GROUP IV",
+      "statement": "The medical record documentation supports the beneficiary has severe peripheral vascular disease resulting in clinically evident desaturation in one or more extremities but in the absence of systemic hypoxemia. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX303": {
+      "section": "GROUP IV",
+      "statement": "The medical record documentation supports the beneficiary has a terminal illness that does not affect the ability to breathe. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX400": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The medical record documentation does not include a blood gas study. Refer the National Coverage Determination 240.2, Local Coverage Determination L33797, & Policy Article A52514.",
+      "note": null
+    },
+    "OX401": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The medical record documentation does not support the blood gas study was performed while the beneficiary was on 4 or more liters of oxygen per minute. Refer to Local Coverage Determination L33797 & Policy Article A52514.",
+      "note": null
+    },
+    "OX402": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The medical record documentation does not support the blood gas study was obtained within two days of discharge from an inpatient hospital stay. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX403": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The medical record documentation does not contain a qualifying blood gas study performed at rest (awake) or during exercise to support a portable oxygen system. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX404": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The medical record documentation does not indicate the qualifying blood gas study was performed in-person by a treating practitioner or other medical professional qualified to conduct exercise oximetry testing. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX405": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The medical record documentation does not support a valid blood gas study obtained during exercise. Refer National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX406": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The blood gas study obtained during exercise does not include testing during exercise without oxygen. Refer National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX407": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The blood gas study obtained during exercise does not include testing during exercise with oxygen applied to demonstrate the improvement of the hypoxemia. Refer National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX408": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The medical record documentation does not indicate all three oximetry studies for exercise testing were performed within the same testing session. Refer to Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX409": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The medical record documentation does not support a valid blood gas study obtained during sleep. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX410": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The medical record documentation does not include an overnight oximetry testing of a minimum of two hours for criterion 3, Group I coverage. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX411": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The medical record documentation does not include an overnight oximetry showing a decrease of PO2 more than 10 mm Hg or oxygen saturation more than 5 percent from baseline saturation for Group 1. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX412": {
+      "section": "BLOOD GAS STUDY / HOME SLEEP TEST",
+      "statement": "The medical record documentation includes an overnight oximetry showing a decrease of more than 5 percent from baseline saturation taken during sleep, however does not support symptoms or signs reasonably attributable to hypoxemia. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX500": {
+      "section": "POLYSOMNOGRAPHY / OSA",
+      "statement": "The medical record documentation does not support the obstructive sleep apnea was appropriately and sufficiently treated such that the underlying condition resulting in hypoxemia is unmasked before oxygen saturation results obtained during sleep testing are considered qualifying for oxygen therapy. Refer to Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX501": {
+      "section": "POLYSOMNOGRAPHY / OSA",
+      "statement": "The medical record documentation does not support a qualifying oxygen saturation test during a titration polysomnographic study, for a beneficiary with obstructive sleep apnea. Refer to Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX502": {
+      "section": "POLYSOMNOGRAPHY / OSA",
+      "statement": "The medical record documentation does not support the titration polysomnography study was conducted over a minimum of two hours. Refer to Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX503": {
+      "section": "POLYSOMNOGRAPHY / OSA",
+      "statement": "The medical record documentation does not support during the polysomnography study titration the apnea-hypopnea index (AHI)/respiratory disturbance index (RDI) was reduced to less than or equal to an average of ten events per hour. Refer to Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX504": {
+      "section": "POLYSOMNOGRAPHY / OSA",
+      "statement": "The medical record documentation does not support further reduction in apnea- hypopnea index (AHI)/respiratory disturbance index (RDI) during the polysomnography titration as the initial AHI/RDI was less than an average of ten events per hour. Refer to Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX505": {
+      "section": "POLYSOMNOGRAPHY / OSA",
+      "statement": "The medical record documentation does not support the titration polysomnography study was obtained after optimal positive airway pressure (PAP) settings were determined and the beneficiary is using the PAP device at those settings. Refer to Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX506": {
+      "section": "POLYSOMNOGRAPHY / OSA",
+      "statement": "The medical record documentation does not support the titration polysomnography study demonstrated an oxygen saturation less than or equal to 88 percent. Refer to Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX600": {
+      "section": "MISCELLANEOUS POLICY CRITERIA",
+      "statement": "The medical record documentation does not support that the qualifying blood gas study was performed at the time of need. Refer to National Coverage Determination 240.2, Local Coverage Determination L33797, & Policy Article A52514.",
+      "note": null
+    },
+    "OX601": {
+      "section": "MISCELLANEOUS POLICY CRITERIA",
+      "statement": "The medical record documentation does not support the treating practitioner has ordered and evaluated the results of a qualifying blood gas study performed. Refer to National Coverage Determination 240.2, Local Coverage Determination L33797, & Policy Article A52514.",
+      "note": null
+    },
+    "OX602": {
+      "section": "MISCELLANEOUS POLICY CRITERIA",
+      "statement": "Emergency or stand by oxygen systems are not reasonable and necessary. Refer to Local Coverage Determination L33797.",
+      "note": null
+    },
+    "OX603": {
+      "section": "MISCELLANEOUS POLICY CRITERIA",
+      "statement": "During the initial 36 month rental period there is no separate payment for maintenance and servicing. Refer to Medicare Benefit Policy Manual Chapter 15 Section 110.2, Medicare Claims Processing Manual Chapter 20 Section 40.2 & Policy Article A52514.",
+      "note": null
+    },
+    "OX604": {
+      "section": "MISCELLANEOUS POLICY CRITERIA",
+      "statement": "Maintenance and servicing visits are not covered more often than every 6 months, beginning no sooner than 6 months following the end of the rental period. Refer to Medicare Benefit Policy Manual Chapter 15 Section 110.2, Medicare Claims Processing Manual Chapter 20 Section 40.2 & Policy Article A52514.",
+      "note": null
+    },
+    "OX605": {
+      "section": "MISCELLANEOUS POLICY CRITERIA",
+      "statement": "Maintenance and servicing visits for beneficiary owned oxygen equipment is statutorily noncovered. Refer to Code of Federal Regulations 1834(a)(5)(F), Medicare Benefit Policy Manual Chapter 15 Section 110.2, Medicare Claims Processing Manual Chapter 20 Section 40.2 & Policy Article A52514.",
+      "note": null
+    },
+    "OX606": {
+      "section": "MISCELLANEOUS POLICY CRITERIA",
+      "statement": "The medical record documentation does not support the beneficiary is mobile in the home for Groups I and II. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.",
+      "note": null
+    },
+    "GEX04": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "Other",
+      "note": null
+    },
+    "GEX05": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The system used to retrieve the Subscriber/Insured details using the given MBI is temporarily unavailable.",
+      "note": null
+    },
+    "GEX06": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The documentation is incomplete",
+      "note": null
+    },
+    "GEX07": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "This submission is an unsolicited response",
+      "note": null
+    },
+    "GEX08": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The documentation cannot be matched to a case/claim",
+      "note": null
+    },
+    "GEX09": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "This is a duplicate of a previous transaction",
+      "note": null
+    },
+    "GEX10": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The date(s) of service on the cover sheet received is missing or invalid.",
+      "note": null
+    },
+    "GEX11": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The NPI on the cover sheet received is missing or invalid.",
+      "note": null
+    },
+    "GEX12": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The state where services were provided is missing or invalid on the cover sheet received.",
+      "note": null
+    },
+    "GEX13": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The Medicare ID on the cover sheet received is missing or invalid.",
+      "note": null
+    },
+    "GEX14": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The billed amount on the cover sheet received is missing or invalid.",
+      "note": null
+    },
+    "GEX15": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The contact phone number on the cover sheet received is missing or invalid.",
+      "note": null
+    },
+    "GEX16": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The Beneficiary name on the cover sheet received is missing or invalid",
+      "note": null
+    },
+    "GEX17": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The Claim number on the cover sheet received is missing or invalid",
+      "note": null
+    },
+    "GEX18": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "The ACN on the coversheet received is missing or invalid",
+      "note": null
+    },
+    "GEX19": {
+      "section": "ADMINISTRATIVE/OTHER",
+      "statement": "Provider is exempted from submitting this PA request",
+      "note": "(Effective 10/01/2021)"
+    }
+  }
+}

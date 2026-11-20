@@ -1,0 +1,95 @@
+"""Flatten FHIR bundles into one Parquet file per warehouse table.
+
+Determinism matters here: two runs from the same Synthea seed must give byte-identical Parquet
+files, so eval results can be traced to an exact dataset. That needs three things:
+
+* bundles are read in sorted file-name order;
+* rows are sorted by primary key before writing;
+* the Parquet writer gets fixed settings (compression, no pandas metadata).
+
+Usage: uv run python -m pa_agent.data.flatten data/raw/synthea/fhir data/warehouse
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import logging
+from collections.abc import Iterable
+from pathlib import Path
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from pa_agent.data.tables import TABLES, arrow_schema
+from pa_agent.fhir.parse import ParsedBundle, parse_bundle
+
+log = logging.getLogger(__name__)
+
+
+def patient_bundle_paths(directory: Path) -> list[Path]:
+    """Patient bundles in sorted order. Hospital and practitioner exports are skipped."""
+    return sorted(
+        path
+        for path in directory.glob("*.json")
+        if not path.name.startswith(("hospitalInformation", "practitionerInformation"))
+    )
+
+
+def to_arrow(parsed: ParsedBundle) -> dict[str, pa.Table]:
+    """One small Arrow table per warehouse table for a single bundle."""
+    tables = {}
+    for name, (model, _) in TABLES.items():
+        rows = [row.model_dump(by_alias=True) for row in getattr(parsed, name)]
+        tables[name] = pa.Table.from_pylist(rows, schema=arrow_schema(model))
+    return tables
+
+
+def flatten(bundle_paths: Iterable[Path], output_dir: Path) -> dict[str, int]:
+    """Parse every bundle and write ``<table>.parquet`` files. Returns row counts per table."""
+    pieces: dict[str, list[pa.Table]] = {name: [] for name in TABLES}
+    for path in bundle_paths:
+        bundle = json.loads(path.read_text(encoding="utf-8"))
+        for name, table in to_arrow(parse_bundle(bundle)).items():
+            if table.num_rows:
+                pieces[name].append(table)
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    counts = {}
+    for name, (model, key) in TABLES.items():
+        schema = arrow_schema(model)
+        table = pa.concat_tables(pieces[name]) if pieces[name] else schema.empty_table()
+        table = table.sort_by([(key, "ascending")])
+        pq.write_table(table, output_dir / f"{name}.parquet", compression="zstd")
+        counts[name] = table.num_rows
+    return counts
+
+
+def checksums(directory: Path) -> dict[str, str]:
+    """SHA-256 of each Parquet file, for the reproducibility check."""
+    return {
+        path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(directory.glob("*.parquet"))
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("input_dir", type=Path)
+    parser.add_argument("output_dir", type=Path)
+    args = parser.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+
+    paths = patient_bundle_paths(args.input_dir)
+    if not paths:
+        raise SystemExit(f"no FHIR bundles in {args.input_dir}; run scripts/synthea_generate.sh")
+    counts = flatten(paths, args.output_dir)
+    for name, count in counts.items():
+        log.info("%-13s %8d rows", name, count)
+    for name, digest in checksums(args.output_dir).items():
+        log.info("sha256 %s  %s", digest, name)
+
+
+if __name__ == "__main__":
+    main()

@@ -33,11 +33,20 @@ format:
 	$(UV_RUN) ruff check --fix .
 	$(UV_RUN) ruff format .
 
+# The decision path (Kleene logic and the engine) must keep 100% branch coverage.
+CORE := */pa_agent/policies/logic.py,*/pa_agent/policies/engine.py
+
 test:
-	$(UV_RUN) pytest
+	$(UV_RUN) pytest --cov --cov-report=
+	$(UV_RUN) coverage report --include='$(CORE)' --fail-under=100 --show-missing
+
+# Synthetic patients (needs Java 17+), then FHIR -> Parquet. Same seed, same checksums.
+data:
+	./scripts/synthea_generate.sh
+	$(UV_RUN) python -m pa_agent.data.flatten data/raw/synthea/fhir data/warehouse
 
 # Targets below are wired as the project grows. Until then they fail loudly instead of
 # pretending to succeed.
-data cases eval-replay eval-live report api ui cost synth diff destroy:
+cases eval-replay eval-live report api ui cost synth diff destroy:
 	@echo "make $@: not implemented yet" >&2
 	@exit 1

@@ -1,19 +1,35 @@
-# USD per million tokens, Bedrock on-demand, as of October 2026. Re-check before the model-choice experiments.
-# Claude prices are for global endpoints (regional endpoints cost 10% more).
-# Haiku 5.5 prices apply to prompts up to 100K tokens.
+# USD per million tokens, Bedrock on-demand, us-east-1, global cross-region inference profiles.
+# Source: AWS Price List API (AmazonBedrockFoundationModels, us-east-1), read 2026-11-20.
+# Regional (us.) profiles cost 10% more. Re-check before the model-choice experiments.
 #
-# Model ids discovered 2026-11-20 in us-east-1 with `aws bedrock list-inference-profiles` and
-# `aws bedrock list-foundation-models`. Claude 5.x models are invocable only through an inference
-# profile (not the base model id). `global.` profiles may route to any commercial region; `us.`
-# profiles stay in US regions. All data in this project is synthetic.
+# Model ids discovered 2026-11-20 with `aws bedrock list-inference-profiles`. Claude models are
+# invocable only through an inference profile. `global.` profiles may route to any commercial
+# region; `us.` profiles stay in US regions. All data in this project is synthetic.
+#
+# The haiku and sonnet aliases point at Claude Haiku 4.5 and Claude Sonnet 4.6 until this AWS
+# account is granted the 5.x models (calls to them currently return "not available for this
+# account"). Sonnet 4.6 rather than 4.5: same price, and Bedrock lists Sonnet 4.5 as LEGACY.
 models:
   haiku:
+    model_id: global.anthropic.claude-haiku-4-5-20251001-v1:0
+    family: anthropic
+    input: 1.00
+    output: 5.00
+    cache_read: 0.10
+  sonnet:
+    model_id: global.anthropic.claude-sonnet-4-6
+    family: anthropic
+    input: 3.00
+    output: 15.00
+    cache_read: 0.30
+  # Not yet available to this account. Prices apply to prompts up to 100K tokens for Haiku 5.5.
+  haiku-5-5:
     model_id: global.anthropic.claude-haiku-5-5
     family: anthropic
     input: 0.10
     output: 0.50
     cache_read: 0.01
-  sonnet:
+  sonnet-5-5:
     model_id: global.anthropic.claude-sonnet-5-5
     family: anthropic
     input: 2.00
