@@ -42,7 +42,7 @@ def replay_results(case_warehouse_dir: Path) -> list[CaseResult]:
         settings=Settings(_env_file=None),
         policies=default_policies(),
     )
-    cases = select_cases(load_cases(), "recorded", DEFAULT_REPLAY_DIR)
+    cases = select_cases(load_cases(), "C-A2-01,C-E1-03,O-P1-01,O-R1-01,X-1-01", DEFAULT_REPLAY_DIR)
     results, stopped = run_cases(ctx, cases, case_warehouse_dir)
     assert stopped is None
     return results

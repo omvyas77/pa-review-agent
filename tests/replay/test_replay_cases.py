@@ -109,3 +109,34 @@ def test_cli_replays_a_case(case_warehouse_dir: object, capsys: pytest.CaptureFi
     out = capsys.readouterr().out
     assert "-> MATCH" in out and "Step trace" in out and "Totals" in out
     assert "Decision  APPROVE" in out
+
+
+ALL_RECORDED = sorted(
+    p.name for p in DEFAULT_REPLAY_DIR.iterdir() if p.is_dir() and any(p.glob("*.json"))
+)
+
+
+@pytest.mark.parametrize("case_id", ALL_RECORDED)
+def test_every_recorded_case_matches_its_whole_label(
+    case_id: str, case_warehouse: Warehouse
+) -> None:
+    """Phase 4: all 70 recordings, outcome *and* the reasons behind it.
+
+    The CI gate (``make eval-replay``) scores outcomes. This also pins reason codes, every
+    criterion and every expected fact, so a right answer for a wrong reason fails here.
+    """
+    state, label, transport = replay(case_id, case_warehouse)
+    decision = state["decision"]
+    assert not state.get("errors"), state.get("errors")
+    assert decision.outcome.value == label["expected_outcome"]
+    assert decision.reason_codes == sorted(label["expected_reason_codes"])
+    if label["expected_criteria"] is not None:
+        assert {k: v.value for k, v in decision.criteria.items()} == label["expected_criteria"]
+    sheet = state["fact_sheet"]
+    mismatched = [
+        name
+        for name, expected in label["expected_facts"].items()
+        if not fact_matches(sheet.facts[name], expected)
+    ]
+    assert mismatched == []
+    assert transport.unused() == []

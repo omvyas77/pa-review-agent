@@ -1,7 +1,7 @@
 {
  "seq": 6,
  "step": "explain_reviewer_summary",
- "request_sha256": "7989a9a036f94ff46e2ebb5bbadc973c53d73d4903dfd34d46d30b34e35807f5",
+ "request_sha256": "4251bffc4748730d5c5161b21c938d17fac1ad7100f328a8400e5ff6ecd1f292",
  "request": {
   "modelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
   "system": [
@@ -14,7 +14,7 @@
     "role": "user",
     "content": [
      {
-      "text": "{\n \"request\": {\n  \"case_id\": \"C-E2-01\",\n  \"hcpcs\": \"E0601\",\n  \"policy\": \"NCD-240.4 Continuous Positive Airway Pressure (CPAP) Therapy For Obstructive Sleep Apnea (OSA)\",\n  \"diagnoses\": [\n   \"G47.33\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"CPAP-1\",\n   \"text\": \"Adult patient\",\n   \"result\": \"NOT_EVALUATED\"\n  },\n  {\n   \"id\": \"CPAP-2\",\n   \"text\": \"Clinical evaluation by the treating practitioner before the sleep test, assessing for OSA\",\n   \"result\": \"NOT_EVALUATED\"\n  },\n  {\n   \"id\": \"CPAP-3\",\n   \"text\": \"Qualifying sleep test: attended PSG, or home test Type II, III or IV (Type IV with at least 3 channels)\",\n   \"result\": \"NOT_EVALUATED\"\n  },\n  {\n   \"id\": \"CPAP-4\",\n   \"text\": \"AHI or RDI of 15 or more events per hour\",\n   \"result\": \"NOT_EVALUATED\"\n  },\n  {\n   \"id\": \"CPAP-5\",\n   \"text\": \"AHI or RDI of 5 to 14 with a documented symptom or comorbidity\",\n   \"result\": \"NOT_EVALUATED\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"clinical_eval_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-07-14\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-E2-01-visit\",\n     \"quote\": \"Date: 2026-07-14\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"clinical_eval_assesses_osa\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-E2-01-visit\",\n     \"quote\": \"Clinical evaluation for suspected obstructive sleep apnea.\"\n    },\n    {\n     \"document_id\": \"doc-C-E2-01-visit\",\n     \"quote\": \"A diagnostic sleep test has been ordered to evaluate for obstructive sleep apnea\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_type\",\n   \"status\": \"conflict\"\n  },\n  {\n   \"fact\": \"sleep_test_channels\",\n   \"status\": \"not_applicable\"\n  },\n  {\n   \"fact\": \"sleep_test_date\",\n   \"status\": \"conflict\"\n  },\n  {\n   \"fact\": \"ahi_or_rdi\",\n   \"status\": \"conflict\"\n  },\n  {\n   \"fact\": \"osa_symptoms\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"osa_comorbidities\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"patient_age_years\",\n   \"status\": \"found\",\n   \"value\": 55,\n   \"quotes\": []\n  }\n ],\n \"reason_codes\": [\n  {\n   \"code\": \"CONFLICTING_EVIDENCE\",\n   \"statement\": \"CONFLICTING_EVIDENCE\"\n  }\n ],\n \"attention\": [\n  \"sleep_test_type: documents disagree (['HST_TYPE_III', 'HST_TYPE_III'])\",\n  \"sleep_test_date: documents disagree (['2026-08-05', '2026-08-21'])\",\n  \"ahi_or_rdi: documents disagree ([8, 19])\"\n ]\n}"
+      "text": "{\n \"request\": {\n  \"case_id\": \"C-E2-01\",\n  \"hcpcs\": \"E0601\",\n  \"policy\": \"NCD-240.4 Continuous Positive Airway Pressure (CPAP) Therapy For Obstructive Sleep Apnea (OSA)\",\n  \"diagnoses\": [\n   \"G47.33\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"CPAP-1\",\n   \"text\": \"Adult patient\",\n   \"result\": \"NOT_EVALUATED\"\n  },\n  {\n   \"id\": \"CPAP-2\",\n   \"text\": \"Clinical evaluation by the treating practitioner before the sleep test, assessing for OSA\",\n   \"result\": \"NOT_EVALUATED\"\n  },\n  {\n   \"id\": \"CPAP-3\",\n   \"text\": \"Qualifying sleep test: attended PSG, or home test Type II, III or IV (Type IV with at least 3 channels)\",\n   \"result\": \"NOT_EVALUATED\"\n  },\n  {\n   \"id\": \"CPAP-4\",\n   \"text\": \"AHI or RDI of 15 or more events per hour\",\n   \"result\": \"NOT_EVALUATED\"\n  },\n  {\n   \"id\": \"CPAP-5\",\n   \"text\": \"AHI or RDI of 5 to 14 with a documented symptom or comorbidity\",\n   \"result\": \"NOT_EVALUATED\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"clinical_eval_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-07-14\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-E2-01-visit\",\n     \"quote\": \"Date: 2026-07-14\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"clinical_eval_assesses_osa\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-E2-01-visit\",\n     \"quote\": \"Clinical evaluation for suspected obstructive sleep apnea.\"\n    },\n    {\n     \"document_id\": \"doc-C-E2-01-visit\",\n     \"quote\": \"A diagnostic sleep test has been ordered to evaluate for obstructive sleep apnea\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_type\",\n   \"status\": \"found\",\n   \"value\": \"HST_TYPE_III\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-E2-01-sleep\",\n     \"quote\": \"A Type III home sleep apnea test was performed as a diagnostic study on 2026-08-05.\"\n    },\n    {\n     \"document_id\": \"doc-C-E2-01-sleep-2\",\n     \"quote\": \"Type III home sleep apnea test performed on 2026-08-21. This is a diagnostic study.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_channels\",\n   \"status\": \"not_applicable\"\n  },\n  {\n   \"fact\": \"sleep_test_date\",\n   \"status\": \"conflict\"\n  },\n  {\n   \"fact\": \"ahi_or_rdi\",\n   \"status\": \"conflict\"\n  },\n  {\n   \"fact\": \"osa_symptoms\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"osa_comorbidities\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"patient_age_years\",\n   \"status\": \"found\",\n   \"value\": 55,\n   \"quotes\": []\n  }\n ],\n \"reason_codes\": [\n  {\n   \"code\": \"CONFLICTING_EVIDENCE\",\n   \"statement\": \"CONFLICTING_EVIDENCE\"\n  }\n ],\n \"attention\": [\n  \"sleep_test_date: documents disagree (['2026-08-05', '2026-08-21'])\",\n  \"ahi_or_rdi: documents disagree ([8, 19])\"\n ]\n}"
      }
     ]
    }
@@ -30,21 +30,21 @@
     "role": "assistant",
     "content": [
      {
-      "text": "- CPAP requested for adult patient (age 55) with diagnosis G47.33 (OSA).\n- Clinical evaluation documented 2026-07-14 assessing for suspected obstructive sleep apnea; diagnostic sleep test ordered (doc-C-E2-01-visit).\n- Sleep test type identified as Type III home study; however, conflicting evidence on test date (2026-08-05 vs. 2026-08-21) and AHI/RDI results (8 vs. 19 events/hour).\n- Criteria CPAP-1 and CPAP-2 supported by available evidence.\n- Criteria CPAP-3, CPAP-4, and CPAP-5 cannot be determined due to conflicting test dates and AHI/RDI values across documents; no documented OSA symptoms or comorbidities found.\n- Reviewer attention needed: resolve discrepancies in sleep test date and AHI/RDI values to establish qualifying test result."
+      "text": "- CPAP requested for adult patient (age 55) with OSA diagnosis (G47.33).\n- Clinical evaluation for suspected OSA documented 2026-07-14 (doc-C-E2-01-visit); sleep test ordered.\n- Type III home sleep apnea test performed; qualifying test type per policy.\n- **Conflicting evidence requires reviewer attention:** sleep test dates differ (2026-08-05 vs. 2026-08-21 in doc-C-E2-01-sleep and doc-C-E2-01-sleep-2); AHI/RDI values conflict (8 vs. 19 events/hour across documents).\n- No documented OSA symptoms or comorbidities found in records.\n- Clarify which sleep test result is valid to determine if CPAP-4 or CPAP-5 criteria are met."
      }
     ]
    }
   },
   "stopReason": "end_turn",
   "usage": {
-   "inputTokens": 1156,
-   "outputTokens": 235,
-   "totalTokens": 1391,
+   "inputTokens": 1259,
+   "outputTokens": 205,
+   "totalTokens": 1464,
    "cacheReadInputTokens": 0,
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 1643
+   "latencyMs": 1727
   }
  }
 }

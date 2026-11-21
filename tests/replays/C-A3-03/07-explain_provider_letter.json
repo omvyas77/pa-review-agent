@@ -1,7 +1,7 @@
 {
  "seq": 7,
  "step": "explain_provider_letter",
- "request_sha256": "d79890be0abff7e34dd1ef4f484d5352c40efe6823e9315445da12a2e223407b",
+ "request_sha256": "4efccb4a3f09c7ac8c2f7db9a0eeda3b9b108f0872977dd3144f82fcfbc0c6ac",
  "request": {
   "modelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
   "system": [
@@ -14,7 +14,7 @@
     "role": "user",
     "content": [
      {
-      "text": "{\n \"request\": {\n  \"case_id\": \"C-A3-03\",\n  \"hcpcs\": \"E0601\",\n  \"policy\": \"NCD-240.4 Continuous Positive Airway Pressure (CPAP) Therapy For Obstructive Sleep Apnea (OSA)\",\n  \"diagnoses\": [\n   \"G47.33\",\n   \"Z86.73\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"CPAP-1\",\n   \"text\": \"Adult patient\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-2\",\n   \"text\": \"Clinical evaluation by the treating practitioner before the sleep test, assessing for OSA\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-3\",\n   \"text\": \"Qualifying sleep test: attended PSG, or home test Type II, III or IV (Type IV with at least 3 channels)\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-4\",\n   \"text\": \"AHI or RDI of 15 or more events per hour\",\n   \"result\": \"FALSE\"\n  },\n  {\n   \"id\": \"CPAP-5\",\n   \"text\": \"AHI or RDI of 5 to 14 with a documented symptom or comorbidity\",\n   \"result\": \"TRUE\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"clinical_eval_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-06-14\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-A3-03-visit\",\n     \"quote\": \"Date: 2026-06-14\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"clinical_eval_assesses_osa\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-A3-03-visit\",\n     \"quote\": \"The patient presents today for clinical evaluation by the treating physician for suspected obstructive sleep apnea.\"\n    },\n    {\n     \"document_id\": \"doc-C-A3-03-visit\",\n     \"quote\": \"A diagnostic sleep test has been ordered to evaluate for obstructive sleep apnea\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_type\",\n   \"status\": \"found\",\n   \"value\": \"PSG\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-A3-03-sleep\",\n     \"quote\": \"The patient attended in-laboratory polysomnography for evaluation of suspected obstructive sleep apnea.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_channels\",\n   \"status\": \"not_applicable\"\n  },\n  {\n   \"fact\": \"sleep_test_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-07-05\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-A3-03-sleep\",\n     \"quote\": \"Date: 2026-07-05\"\n    },\n    {\n     \"document_id\": \"doc-C-A3-03-sleep\",\n     \"quote\": \"The diagnostic study was performed on 2026-07-05.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"ahi_or_rdi\",\n   \"status\": \"found\",\n   \"value\": 14,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-A3-03-sleep\",\n     \"quote\": \"AHI 14 events/hour.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"osa_symptoms\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"osa_comorbidities\",\n   \"status\": \"found\",\n   \"value\": [\n    \"HISTORY_OF_STROKE\"\n   ],\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-A3-03-visit\",\n     \"quote\": \"The patient has a history of stroke.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"patient_age_years\",\n   \"status\": \"found\",\n   \"value\": 69,\n   \"quotes\": []\n  }\n ],\n \"reason_codes\": [],\n \"attention\": []\n}"
+      "text": "{\n \"request\": {\n  \"case_id\": \"C-A3-03\",\n  \"hcpcs\": \"E0601\",\n  \"policy\": \"NCD-240.4 Continuous Positive Airway Pressure (CPAP) Therapy For Obstructive Sleep Apnea (OSA)\",\n  \"diagnoses\": [\n   \"G47.33\",\n   \"Z86.73\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"CPAP-1\",\n   \"text\": \"Adult patient\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-2\",\n   \"text\": \"Clinical evaluation by the treating practitioner before the sleep test, assessing for OSA\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-3\",\n   \"text\": \"Qualifying sleep test: attended PSG, or home test Type II, III or IV (Type IV with at least 3 channels)\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-4\",\n   \"text\": \"AHI or RDI of 15 or more events per hour\",\n   \"result\": \"FALSE\"\n  },\n  {\n   \"id\": \"CPAP-5\",\n   \"text\": \"AHI or RDI of 5 to 14 with a documented symptom or comorbidity\",\n   \"result\": \"TRUE\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"clinical_eval_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-06-14\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-A3-03-visit\",\n     \"quote\": \"Date: 2026-06-14\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"clinical_eval_assesses_osa\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-A3-03-visit\",\n     \"quote\": \"The patient presents today for clinical evaluation by the treating physician for suspected obstructive sleep apnea.\"\n    },\n    {\n     \"document_id\": \"doc-C-A3-03-visit\",\n     \"quote\": \"Upper airway examination demonstrates a narrowed oropharyngeal space with mild palatal edema.\"\n    },\n    {\n     \"document_id\": \"doc-C-A3-03-visit\",\n     \"quote\": \"A diagnostic sleep test has been ordered to evaluate for obstructive sleep apnea\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_type\",\n   \"status\": \"found\",\n   \"value\": \"PSG\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-A3-03-sleep\",\n     \"quote\": \"The patient attended in-laboratory polysomnography for evaluation of suspected obstructive sleep apnea.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_channels\",\n   \"status\": \"not_applicable\"\n  },\n  {\n   \"fact\": \"sleep_test_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-07-05\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-A3-03-sleep\",\n     \"quote\": \"Date: 2026-07-05\"\n    },\n    {\n     \"document_id\": \"doc-C-A3-03-sleep\",\n     \"quote\": \"The diagnostic study was performed on 2026-07-05.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"ahi_or_rdi\",\n   \"status\": \"found\",\n   \"value\": 14,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-A3-03-sleep\",\n     \"quote\": \"AHI 14 events/hour.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"osa_symptoms\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"osa_comorbidities\",\n   \"status\": \"found\",\n   \"value\": [\n    \"HISTORY_OF_STROKE\"\n   ],\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-C-A3-03-visit\",\n     \"quote\": \"The patient has a history of stroke.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"patient_age_years\",\n   \"status\": \"found\",\n   \"value\": 69,\n   \"quotes\": []\n  }\n ],\n \"reason_codes\": [],\n \"attention\": []\n}"
      }
     ]
    }
@@ -30,21 +30,21 @@
     "role": "assistant",
     "content": [
      {
-      "text": "We reviewed the clinical evaluation dated June 14, 2026, which documented assessment for obstructive sleep apnea. The in-laboratory polysomnography performed on July 5, 2026, showed an AHI of 14 events per hour. The clinical record indicates a documented comorbidity of history of stroke. These documents were reviewed against the coverage criteria for CPAP therapy."
+      "text": "We reviewed the clinical evaluation dated June 14, 2026, which documented assessment for obstructive sleep apnea including upper airway examination findings. The attended polysomnography performed July 5, 2026, showed an AHI of 14 events per hour. The clinical record indicates a history of stroke as a documented comorbidity. The patient is 69 years old."
      }
     ]
    }
   },
   "stopReason": "end_turn",
   "usage": {
-   "inputTokens": 1312,
-   "outputTokens": 88,
-   "totalTokens": 1400,
+   "inputTokens": 1364,
+   "outputTokens": 87,
+   "totalTokens": 1451,
    "cacheReadInputTokens": 0,
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 1006
+   "latencyMs": 1055
   }
  }
 }

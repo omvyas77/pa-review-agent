@@ -1,4 +1,4 @@
-version: extract-v1
+version: extract-v2
 
 # System
 
@@ -15,7 +15,9 @@ Rules:
    - "not_applicable": the fact does not apply to this case (see the fact guide).
 3. "subject" says whose fact it is: "patient", "family_member" or "other". A value about a spouse, a relative or anyone else is never the patient's. When the patient's own value exists, report it and ignore the other person's.
 4. Use the allowed values exactly as listed. Numbers are plain numbers without units. Dates are YYYY-MM-DD.
-5. Never state, predict or suggest an outcome.
+5. Facts are independent. Report every fact the documents contain, even when another fact (such as the test result) is missing: a condition documented in a visit note is found whether or not any test was done.
+6. A test that is planned, ordered, recommended or scheduled is not a test result. Facts about a test (its type, date, values) come only from a test that was performed.
+7. Never state, predict or suggest an outcome.
 
 Policy: ${policy_title}
 

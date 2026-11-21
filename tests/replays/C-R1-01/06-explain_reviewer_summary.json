@@ -30,7 +30,7 @@
     "role": "assistant",
     "content": [
      {
-      "text": "- CPAP device (E0601) requested for adult patient, age 54, with diagnosis of obstructive sleep apnea (G47.33).\n- Clinical evaluation performed 2026-05-30 assessing for OSA (doc-C-R1-01-visit); Type III home sleep test completed 2026-06-13 with AHI 6 events/hour (doc-C-R1-01-sleep).\n- Criteria met: adult status, pre-test clinical evaluation, qualifying sleep test type.\n- Criteria not met: AHI ≥15 events/hour (criterion CPAP-4); AHI 5–14 with documented OSA symptom or comorbidity (criterion CPAP-5).\n- Medical record contains no documentation of excessive daytime sleepiness, impaired cognition, mood disorders, insomnia, hypertension, ischemic heart disease, or stroke history.\n- Reviewer should verify whether symptoms or comorbidities exist but were not documented in available records."
+      "text": "- CPAP device (E0601) requested for adult patient, age 54, with diagnosis of obstructive sleep apnea (G47.33).\n- Clinical evaluation performed 2026-05-30 assessing for OSA (doc-C-R1-01-visit); Type III home sleep test completed 2026-06-13 with AHI 6 events/hour (doc-C-R1-01-sleep).\n- Criteria met: adult status, pre-test clinical evaluation, qualifying sleep test type.\n- Criteria not met: AHI ≥15 events/hour (criterion CPAP-4); AHI 5–14 with documented OSA symptom or comorbidity (criterion CPAP-5).\n- No documentation of excessive daytime sleepiness, impaired cognition, mood disorders, insomnia, hypertension, ischemic heart disease, or stroke history found in records searched."
      }
     ]
    }
@@ -38,13 +38,13 @@
   "stopReason": "end_turn",
   "usage": {
    "inputTokens": 1408,
-   "outputTokens": 239,
-   "totalTokens": 1647,
+   "outputTokens": 218,
+   "totalTokens": 1626,
    "cacheReadInputTokens": 0,
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 1902
+   "latencyMs": 1983
   }
  }
 }

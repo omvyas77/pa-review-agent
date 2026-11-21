@@ -116,10 +116,55 @@ def test_prompts_carry_versions_and_sections(tmp_path: Path) -> None:
     for name in ("evidence_system", "extract_facts", "reviewer_summary", "provider_letter"):
         prompt = chat_prompt(name)
         assert prompt.version and "never" in prompt.system.template.lower()
-    assert text_prompt(fact_guide_name("NCD-240.4")).version == "facts-cpap-v1"
+    assert text_prompt(fact_guide_name("NCD-240.4")).version == "facts-cpap-v2"
     (tmp_path / "bad.md").write_text("no version\n")
     with pytest.raises(ValueError, match="version"):
         text_prompt("bad", tmp_path)
     (tmp_path / "nosections.md").write_text("version: x\nbody only\n")
     with pytest.raises(ValueError, match="# System"):
         chat_prompt("nosections", tmp_path)
+
+
+def _conflict(a: object, b: object) -> dict[str, Any]:
+    return {
+        "status": "conflict",
+        "candidates": [
+            {"value": a, "evidence": [{"document_id": "doc-1", "quote": "Type III test"}]},
+            {"value": b, "evidence": [{"document_id": "doc-2", "quote": "Type III study"}]},
+        ],
+    }
+
+
+def test_a_conflict_whose_documents_agree_is_one_found_fact() -> None:
+    """C-E2-01: two reports both say Type III; that is agreement, not a conflict (SPEC 4)."""
+    raw = {**all_absent(), "test_performer": _conflict("HOSPITAL", "HOSPITAL")}
+    fact = parse_fact_sheet(oxygen(), raw).facts["test_performer"]
+    assert (fact.status, fact.value, fact.subject) == ("found", "HOSPITAL", "patient")
+    assert [e.document_id for e in fact.evidence] == ["doc-1", "doc-2"]  # both quotes kept
+
+
+def test_lists_agree_regardless_of_order_and_real_conflicts_stay() -> None:
+    raw = {
+        **all_absent(),
+        "group2_conditions": _conflict(
+            ["DEPENDENT_EDEMA_CHF", "PULMONARY_HYPERTENSION_OR_COR_PULMONALE"],
+            ["PULMONARY_HYPERTENSION_OR_COR_PULMONALE", "DEPENDENT_EDEMA_CHF"],
+        ),
+        "po2_mmhg": _conflict(53, 62),
+    }
+    facts = parse_fact_sheet(oxygen(), raw).facts
+    assert facts["group2_conditions"].status == "found"
+    assert facts["po2_mmhg"].status == "conflict"
+
+
+def test_prompts_carry_the_phase_4_extraction_rules() -> None:
+    """Guards for two failures in the 70-case run (docs/PROGRESS.md, Phase 4).
+
+    X-3-03 recorded "will be scheduled for polysomnography" as a performed PSG; X-1-04 answered
+    "none found" for a documented pulmonary hypertension in a chart with no oxygen test.
+    """
+    system = chat_prompt("extract_facts").system.template
+    assert "planned, ordered, recommended or scheduled is not a test result" in system
+    assert "Facts are independent" in system
+    assert "only planned, ordered or scheduled is not_found" in text_prompt("facts_ncd_240_4").body
+    assert "even when no oxygen test result is documented" in text_prompt("facts_ncd_240_2").body

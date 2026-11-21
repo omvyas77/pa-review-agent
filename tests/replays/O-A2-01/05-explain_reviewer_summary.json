@@ -1,7 +1,7 @@
 {
  "seq": 5,
  "step": "explain_reviewer_summary",
- "request_sha256": "42e606f41edfc5f1d8bd632683931e93ddf89d2545bea57e2eb8acd3c432ca4f",
+ "request_sha256": "62f5384f62287ab70bbbf12d3681a0bf0e53348ef7b6da19f63e49c3995711f1",
  "request": {
   "modelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
   "system": [
@@ -14,7 +14,7 @@
     "role": "user",
     "content": [
      {
-      "text": "{\n \"request\": {\n  \"case_id\": \"O-A2-01\",\n  \"hcpcs\": \"E1390\",\n  \"policy\": \"NCD-240.2 Home Use of Oxygen\",\n  \"diagnoses\": [\n   \"J44.9\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"OXY-1\",\n   \"text\": \"A qualifying blood gas or oximetry study is on file\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-2\",\n   \"text\": \"Test ordered by the treating practitioner and not performed by a DME supplier\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-3\",\n   \"text\": \"Time of need: an inpatient test is within 2 days of discharge\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-4\",\n   \"text\": \"Group I: PO2 at or below 55 mm Hg or saturation at or below 88%, at rest on room air\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-5\",\n   \"text\": \"Group II: PO2 56-59 mm Hg or saturation 89%, with a qualifying condition\",\n   \"result\": \"FALSE\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"po2_mmhg\",\n   \"status\": \"not_found\"\n  },\n  {\n   \"fact\": \"o2_sat_pct\",\n   \"status\": \"found\",\n   \"value\": 83,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-A2-01-oximetry\",\n     \"quote\": \"Oxygen saturation 83%\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_conditions\",\n   \"status\": \"found\",\n   \"value\": \"REST_ROOM_AIR\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-A2-01-oximetry\",\n     \"quote\": \"The patient was measured at rest while breathing room air.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_performer\",\n   \"status\": \"found\",\n   \"value\": \"TREATING_PRACTITIONER\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-A2-01-oximetry\",\n     \"quote\": \"Resting pulse oximetry was performed in the office by the treating physician.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"ordered_by_treating_practitioner\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-A2-01-oximetry\",\n     \"quote\": \"The test was ordered by the patient's treating physician to assess oxygenation status.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-06-06\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-A2-01-oximetry\",\n     \"quote\": \"Date: 2026-06-06\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"group2_conditions\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"is_inpatient_test\",\n   \"status\": \"found\",\n   \"value\": false,\n   \"quotes\": []\n  },\n  {\n   \"fact\": \"discharge_date\",\n   \"status\": \"not_found\"\n  }\n ],\n \"reason_codes\": [],\n \"attention\": []\n}"
+      "text": "{\n \"request\": {\n  \"case_id\": \"O-A2-01\",\n  \"hcpcs\": \"E1390\",\n  \"policy\": \"NCD-240.2 Home Use of Oxygen\",\n  \"diagnoses\": [\n   \"J44.9\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"OXY-1\",\n   \"text\": \"A qualifying blood gas or oximetry study is on file\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-2\",\n   \"text\": \"Test ordered by the treating practitioner and not performed by a DME supplier\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-3\",\n   \"text\": \"Time of need: an inpatient test is within 2 days of discharge\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-4\",\n   \"text\": \"Group I: PO2 at or below 55 mm Hg or saturation at or below 88%, at rest on room air\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-5\",\n   \"text\": \"Group II: PO2 56-59 mm Hg or saturation 89%, with a qualifying condition\",\n   \"result\": \"FALSE\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"po2_mmhg\",\n   \"status\": \"not_found\"\n  },\n  {\n   \"fact\": \"o2_sat_pct\",\n   \"status\": \"found\",\n   \"value\": 83,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-A2-01-oximetry\",\n     \"quote\": \"Oxygen saturation 83%\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_conditions\",\n   \"status\": \"found\",\n   \"value\": \"REST_ROOM_AIR\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-A2-01-oximetry\",\n     \"quote\": \"The patient was measured at rest while breathing room air.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_performer\",\n   \"status\": \"found\",\n   \"value\": \"TREATING_PRACTITIONER\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-A2-01-oximetry\",\n     \"quote\": \"Resting pulse oximetry was performed in the office by the treating physician.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"ordered_by_treating_practitioner\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-A2-01-oximetry\",\n     \"quote\": \"The test was ordered by the patient's treating physician\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-06-06\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-A2-01-oximetry\",\n     \"quote\": \"Date: 2026-06-06\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"group2_conditions\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"is_inpatient_test\",\n   \"status\": \"found\",\n   \"value\": false,\n   \"quotes\": []\n  },\n  {\n   \"fact\": \"discharge_date\",\n   \"status\": \"not_found\"\n  }\n ],\n \"reason_codes\": [],\n \"attention\": []\n}"
      }
     ]
    }
@@ -30,21 +30,21 @@
     "role": "assistant",
     "content": [
      {
-      "text": "- Requested: Home oxygen (E1390) for COPD (J44.9) under NCD-240.2\n- Qualifying test on file: Oximetry performed by treating physician in office, ordered by treating practitioner (doc-O-A2-01-oximetry)\n- Test results: Oxygen saturation 83% at rest on room air, meeting Group I threshold (≤88%)\n- Criteria met: OXY-1, OXY-2, OXY-3, OXY-4 (saturation criterion satisfied)\n- Criteria not met: OXY-5 (Group II criteria not applicable; patient meets Group I)\n- Missing: PO2 value and confirmation of inpatient vs. outpatient test status; discharge date not documented"
+      "text": "- Requested: Home oxygen (E1390) for COPD (J44.9) under NCD-240.2\n- Qualifying test on file: Resting pulse oximetry performed by treating physician (doc-O-A2-01-oximetry)\n- Test results: Oxygen saturation 83% at rest on room air (doc-O-A2-01-oximetry)\n- Met criteria: OXY-1 (qualifying test present), OXY-2 (ordered by treating practitioner), OXY-4 (saturation ≤88%)\n- Not met: OXY-5 (Group II criteria not applicable)\n- Unable to determine: OXY-3 timing criterion; test appears outpatient; discharge date not found to verify 2-day window if applicable"
      }
     ]
    }
   },
   "stopReason": "end_turn",
   "usage": {
-   "inputTokens": 1157,
-   "outputTokens": 184,
-   "totalTokens": 1341,
+   "inputTokens": 1150,
+   "outputTokens": 190,
+   "totalTokens": 1340,
    "cacheReadInputTokens": 0,
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 1898
+   "latencyMs": 1732
   }
  }
 }

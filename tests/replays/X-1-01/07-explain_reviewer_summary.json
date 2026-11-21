@@ -44,7 +44,7 @@
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 2108
+   "latencyMs": 2090
   }
  }
 }

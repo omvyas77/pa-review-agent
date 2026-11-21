@@ -30,7 +30,7 @@
     "role": "assistant",
     "content": [
      {
-      "text": "- Requested: Home oxygen (E1390) for COPD (J44.9)\n- Qualifying test on file: arterial blood gas from 2026-04-22 ordered by treating physician, performed by hospital laboratory at rest on room air (doc-O-R1-03-abg)\n- Met: Test ordered by treating practitioner; test performed by qualified facility, not DME supplier\n- Not met: Group I criteria—PO2 59 mm Hg exceeds threshold of ≤55 mm Hg\n- Not met: Group II criteria—PO2 59 mm Hg falls in range 56-59, but no qualifying conditions documented in record\n- Reviewer attention: Discharge date and saturation percentage not found; clarify whether qualifying comorbidities present"
+      "text": "- Requested: Home oxygen (E1390) for COPD (J44.9)\n- Qualifying test on file: arterial blood gas from 2026-04-22 ordered by treating physician, performed by hospital laboratory at rest on room air (doc-O-R1-03-abg)\n- Met: Test ordered by treating practitioner; test performed by qualified facility, not DME supplier\n- Not met: Group I criteria—PO2 59 mm Hg exceeds threshold of ≤55 mm Hg\n- Not met: Group II criteria—PO2 59 mm Hg falls in range 56-59, but no qualifying conditions documented in record\n- Reviewer attention: Discharge date and oxygen saturation percentage not found; clarify whether qualifying comorbidities present"
      }
     ]
    }
@@ -38,13 +38,13 @@
   "stopReason": "end_turn",
   "usage": {
    "inputTokens": 1281,
-   "outputTokens": 184,
-   "totalTokens": 1465,
+   "outputTokens": 185,
+   "totalTokens": 1466,
    "cacheReadInputTokens": 0,
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 1821
+   "latencyMs": 1847
   }
  }
 }

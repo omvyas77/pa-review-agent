@@ -1,8 +1,8 @@
-version: facts-cpap-v1
+version: facts-cpap-v2
 
 - clinical_eval_date (date): the date of the treating practitioner's clinical evaluation for suspected obstructive sleep apnea, usually the "Date:" line of that visit note. not_found if there is no such evaluation.
 - clinical_eval_assesses_osa (boolean): true if that evaluation assesses the patient for obstructive sleep apnea (sleep symptoms, airway examination, suspected OSA, a plan for a sleep test); false if a visit is documented but does not address sleep apnea. not_found if there is no clinical evaluation.
-- sleep_test_type (enum PSG, HST_TYPE_II, HST_TYPE_III, HST_TYPE_IV, OTHER): the diagnostic sleep test. PSG is attended polysomnography in a sleep laboratory; HST_TYPE_II, HST_TYPE_III and HST_TYPE_IV are unattended home sleep tests of that type; OTHER is anything else. A CPAP titration study is not the diagnostic test. not_found if no diagnostic sleep test is documented.
+- sleep_test_type (enum PSG, HST_TYPE_II, HST_TYPE_III, HST_TYPE_IV, OTHER): the diagnostic sleep test. PSG is attended polysomnography in a sleep laboratory; HST_TYPE_II, HST_TYPE_III and HST_TYPE_IV are unattended home sleep tests of that type; OTHER is anything else. A CPAP titration study is not the diagnostic test. not_found if no diagnostic sleep test was performed: a test that is only planned, ordered or scheduled is not_found.
 - sleep_test_channels (number): the number of channels recorded, only when sleep_test_type is HST_TYPE_IV; otherwise not_applicable.
 - sleep_test_date (date): the date of the diagnostic sleep test.
 - ahi_or_rdi (number, events per hour): the apnea-hypopnea index (AHI) or respiratory disturbance index (RDI) from the diagnostic sleep test. Never a titration, residual or on-CPAP value, and never another person's. not_found if the report gives no AHI or RDI number (a phrase like "consistent with sleep apnea" is not a number). conflict if two diagnostic sleep tests give different values.

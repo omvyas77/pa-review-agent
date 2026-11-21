@@ -140,6 +140,32 @@ def _fact_problems(name: str, fact: FactValue, spec: FactSpec) -> list[str]:
     return problems
 
 
+def _same_value(a: FactData, b: FactData) -> bool:
+    if isinstance(a, list) and isinstance(b, list):
+        return sorted(a) == sorted(b)
+    return a == b and type(a) is type(b)
+
+
+def collapse_agreeing_conflict(fact: FactValue) -> FactValue:
+    """A "conflict" whose candidates all give the same value is one found fact (SPEC 4).
+
+    SPEC 4 defines a conflict as documents giving *different* values. C-E2-01's two sleep
+    reports both say "Type III home sleep apnea test"; the model listed them as a conflict,
+    which would route a case for disagreement where there is none. Both quotes are kept, and
+    citation checks verify each of them as usual. The prompt defines a conflict as being about
+    the patient, so a missing subject means the patient.
+    """
+    if fact.status != "conflict" or not fact.candidates:
+        return fact
+    first = fact.candidates[0].value
+    if not all(_same_value(c.value, first) for c in fact.candidates[1:]):
+        return fact
+    evidence = list(dict.fromkeys(e for c in fact.candidates for e in c.evidence))
+    return FactValue(
+        status="found", value=first, subject=fact.subject or "patient", evidence=evidence
+    )
+
+
 def parse_fact_sheet(policy: Policy, raw: dict[str, Any]) -> FactSheet:
     """Validate the model's tool input into a ``FactSheet`` of LLM facts. Raises ``ValueError``."""
     facts = llm_facts(policy)
@@ -157,7 +183,7 @@ def parse_fact_sheet(policy: Policy, raw: dict[str, Any]) -> FactSheet:
         problems += _fact_problems(name, fact, spec)
         if fact.status == "searched_none_found":
             fact = fact.model_copy(update={"value": []})
-        parsed[name] = fact
+        parsed[name] = collapse_agreeing_conflict(fact)
     if problems:
         raise ValueError("; ".join(problems))
     return FactSheet(policy_id=policy.policy_id, facts=parsed)

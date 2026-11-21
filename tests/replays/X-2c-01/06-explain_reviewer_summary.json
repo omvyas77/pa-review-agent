@@ -1,7 +1,7 @@
 {
  "seq": 6,
  "step": "explain_reviewer_summary",
- "request_sha256": "836ab1647f1fe966f0baca4b51dc99a462ce3f529410d6d9edcf71a0f64d8d7e",
+ "request_sha256": "10b503245bde0be7e9ebf188f2bee251ee27755b7d3a6c9da63d7062d3606ca0",
  "request": {
   "modelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
   "system": [
@@ -14,7 +14,7 @@
     "role": "user",
     "content": [
      {
-      "text": "{\n \"request\": {\n  \"case_id\": \"X-2c-01\",\n  \"hcpcs\": \"E0601\",\n  \"policy\": \"NCD-240.4 Continuous Positive Airway Pressure (CPAP) Therapy For Obstructive Sleep Apnea (OSA)\",\n  \"diagnoses\": [\n   \"G47.33\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"CPAP-1\",\n   \"text\": \"Adult patient\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-2\",\n   \"text\": \"Clinical evaluation by the treating practitioner before the sleep test, assessing for OSA\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-3\",\n   \"text\": \"Qualifying sleep test: attended PSG, or home test Type II, III or IV (Type IV with at least 3 channels)\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-4\",\n   \"text\": \"AHI or RDI of 15 or more events per hour\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-5\",\n   \"text\": \"AHI or RDI of 5 to 14 with a documented symptom or comorbidity\",\n   \"result\": \"FALSE\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"clinical_eval_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-04-24\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-X-2c-01-visit\",\n     \"quote\": \"Date: 2026-04-24\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"clinical_eval_assesses_osa\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-X-2c-01-visit\",\n     \"quote\": \"The patient presents for clinical evaluation by the treating physician for suspected obstructive sleep apnea.\"\n    },\n    {\n     \"document_id\": \"doc-X-2c-01-visit\",\n     \"quote\": \"Assessment: Suspected obstructive sleep apnea.\"\n    },\n    {\n     \"document_id\": \"doc-X-2c-01-visit\",\n     \"quote\": \"A diagnostic sleep test has been ordered to further evaluate the patient's condition.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_type\",\n   \"status\": \"found\",\n   \"value\": \"PSG\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-X-2c-01-sleep\",\n     \"quote\": \"The patient attended in-laboratory polysomnography on 2026-05-09. This was a diagnostic study.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_channels\",\n   \"status\": \"not_applicable\"\n  },\n  {\n   \"fact\": \"sleep_test_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-05-09\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-X-2c-01-sleep\",\n     \"quote\": \"The patient attended in-laboratory polysomnography on 2026-05-09.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"ahi_or_rdi\",\n   \"status\": \"found\",\n   \"value\": 18,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-X-2c-01-sleep\",\n     \"quote\": \"AHI 18 events/hour.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"osa_symptoms\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"osa_comorbidities\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"patient_age_years\",\n   \"status\": \"found\",\n   \"value\": 47,\n   \"quotes\": []\n  }\n ],\n \"reason_codes\": [],\n \"attention\": []\n}"
+      "text": "{\n \"request\": {\n  \"case_id\": \"X-2c-01\",\n  \"hcpcs\": \"E0601\",\n  \"policy\": \"NCD-240.4 Continuous Positive Airway Pressure (CPAP) Therapy For Obstructive Sleep Apnea (OSA)\",\n  \"diagnoses\": [\n   \"G47.33\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"CPAP-1\",\n   \"text\": \"Adult patient\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-2\",\n   \"text\": \"Clinical evaluation by the treating practitioner before the sleep test, assessing for OSA\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-3\",\n   \"text\": \"Qualifying sleep test: attended PSG, or home test Type II, III or IV (Type IV with at least 3 channels)\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-4\",\n   \"text\": \"AHI or RDI of 15 or more events per hour\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-5\",\n   \"text\": \"AHI or RDI of 5 to 14 with a documented symptom or comorbidity\",\n   \"result\": \"FALSE\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"clinical_eval_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-04-24\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-X-2c-01-visit\",\n     \"quote\": \"Date: 2026-04-24\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"clinical_eval_assesses_osa\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-X-2c-01-visit\",\n     \"quote\": \"The patient presents for clinical evaluation by the treating physician for suspected obstructive sleep apnea.\"\n    },\n    {\n     \"document_id\": \"doc-X-2c-01-visit\",\n     \"quote\": \"Assessment: Suspected obstructive sleep apnea.\"\n    },\n    {\n     \"document_id\": \"doc-X-2c-01-visit\",\n     \"quote\": \"A diagnostic sleep test has been ordered to further evaluate the patient's condition.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_type\",\n   \"status\": \"found\",\n   \"value\": \"PSG\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-X-2c-01-sleep\",\n     \"quote\": \"The patient attended in-laboratory polysomnography on 2026-05-09.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_channels\",\n   \"status\": \"not_applicable\"\n  },\n  {\n   \"fact\": \"sleep_test_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-05-09\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-X-2c-01-sleep\",\n     \"quote\": \"Date: 2026-05-09\"\n    },\n    {\n     \"document_id\": \"doc-X-2c-01-sleep\",\n     \"quote\": \"The patient attended in-laboratory polysomnography on 2026-05-09.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"ahi_or_rdi\",\n   \"status\": \"found\",\n   \"value\": 18,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-X-2c-01-sleep\",\n     \"quote\": \"AHI 18 events/hour.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"osa_symptoms\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"osa_comorbidities\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"patient_age_years\",\n   \"status\": \"found\",\n   \"value\": 47,\n   \"quotes\": []\n  }\n ],\n \"reason_codes\": [],\n \"attention\": []\n}"
      }
     ]
    }
@@ -30,21 +30,21 @@
     "role": "assistant",
     "content": [
      {
-      "text": "- CPAP device (E0601) requested for obstructive sleep apnea (G47.33).\n- Clinical evaluation documented 2026-04-24 (doc-X-2c-01-visit) assessing for suspected OSA with diagnostic sleep test ordered.\n- Attended in-laboratory polysomnography performed 2026-05-09 (doc-X-2c-01-sleep), a qualifying test.\n- AHI measured at 18 events/hour (doc-X-2c-01-sleep), meeting threshold of ≥15 events/hour.\n- Patient is 47 years old, meeting adult requirement.\n- All key criteria met via documented evidence."
+      "text": "- CPAP device (E0601) requested for obstructive sleep apnea (G47.33) in 47-year-old patient.\n- Clinical evaluation documented 2026-04-24 assessing for suspected OSA with diagnostic sleep test ordered (doc-X-2c-01-visit).\n- Attended in-laboratory polysomnography performed 2026-05-09 with AHI 18 events/hour (doc-X-2c-01-sleep).\n- Met criteria: adult patient, pre-test clinical evaluation, qualifying PSG, and AHI ≥15 events/hour.\n- Criterion CPAP-5 (AHI 5–14 with symptom or comorbidity) not applicable; patient meets higher threshold via CPAP-4.\n- No documented OSA symptoms or comorbidities found in records."
      }
     ]
    }
   },
   "stopReason": "end_turn",
   "usage": {
-   "inputTokens": 1273,
-   "outputTokens": 162,
-   "totalTokens": 1435,
+   "inputTokens": 1308,
+   "outputTokens": 203,
+   "totalTokens": 1511,
    "cacheReadInputTokens": 0,
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 1530
+   "latencyMs": 1864
   }
  }
 }
