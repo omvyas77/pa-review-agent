@@ -131,6 +131,25 @@ class RateLimiter:
         return delay
 
 
+class RetryCountingClient:
+    """Wraps the shared boto3 client for one case and counts botocore's silent retries.
+
+    botocore retries a throttled call on its own and only reports it in
+    ``ResponseMetadata.RetryAttempts``. Counting them shows how close a run is to the account's
+    quota before calls start failing. (Retries share a per-client budget; once it is spent,
+    throttled calls fail at once, which is how the 2026-11-21 runs collapsed.)
+    """
+
+    def __init__(self, client: ConverseClient) -> None:
+        self._client = client
+        self.retries = 0
+
+    def converse(self, **kwargs: Any) -> Mapping[str, Any]:
+        response = self._client.converse(**kwargs)
+        self.retries += int((response.get("ResponseMetadata") or {}).get("RetryAttempts", 0))
+        return response
+
+
 class MeteredTransport:
     """Wraps any transport: optional rate limiting, and the Bedrock-reported latency.
 
@@ -285,16 +304,18 @@ def _base(ctx: RunContext, case: Case, repeat: int) -> dict[str, Any]:
 
 def _transport(
     ctx: RunContext, case_id: str, staging: Path | None = None
-) -> ConverseClient | LlmTransport:
+) -> tuple[ConverseClient | LlmTransport, RetryCountingClient | None]:
+    """The case's transport, plus the retry counter when it calls Bedrock for real."""
     hint = rerecord_hint(case_id, ctx.model or "haiku")
     if ctx.mode == "replay":
-        return ReplayTransport(ctx.replay_dir / case_id, hint)
+        return ReplayTransport(ctx.replay_dir / case_id, hint), None
     if ctx.client is None:
         raise RuntimeError(f"mode {ctx.mode} needs a Bedrock client")
+    counter = RetryCountingClient(ctx.client)
     if ctx.mode == "record":
         assert staging is not None
-        return RecordingTransport(ctx.client, staging)
-    return ctx.client
+        return RecordingTransport(counter, staging), counter
+    return counter, counter
 
 
 def keep_recording(staging: Path, target: Path, clean: bool) -> bool:
@@ -311,7 +332,7 @@ def keep_recording(staging: Path, target: Path, clean: bool) -> bool:
 
 def run_agent_case(ctx: RunContext, case: Case, warehouse: Warehouse, repeat: int) -> CaseResult:
     staging = Path(tempfile.mkdtemp(prefix=f"{case.case_id}-")) if ctx.mode == "record" else None
-    inner = _transport(ctx, case.case_id, staging)
+    inner, counter = _transport(ctx, case.case_id, staging)
     metered = MeteredTransport(inner, ctx.limiter)
     assert ctx.model is not None
     deps = build_deps(metered, ctx.model, warehouse, ctx.settings)
@@ -359,6 +380,7 @@ def run_agent_case(ctx: RunContext, case: Case, warehouse: Warehouse, repeat: in
         latency_ms=latency_ms,
         model_latency_ms=metered.model_latency_ms,
         rate_limit_wait_ms=metered.wait_ms,
+        retries=counter.retries if counter else 0,
         errors=[f"{e.step}: {e.kind}: {e.message}" for e in errors] + notes,
         prompt_versions=state.get("prompt_versions", {}),
     )
@@ -387,7 +409,8 @@ def run_single_prompt_case(
 ) -> CaseResult:
     assert ctx.spec is not None
     backend = LocalToolBackend(warehouse)
-    metered = MeteredTransport(_transport(ctx, case.case_id), ctx.limiter)
+    inner, counter = _transport(ctx, case.case_id)
+    metered = MeteredTransport(inner, ctx.limiter)
     request = parse_pas_request(case.request_bundle())
     policy = ctx.policies.for_hcpcs(request.hcpcs)
     if policy is None:
@@ -416,6 +439,7 @@ def run_single_prompt_case(
         latency_ms=int((time.perf_counter() - started) * 1000),
         model_latency_ms=metered.model_latency_ms,
         rate_limit_wait_ms=metered.wait_ms,
+        retries=counter.retries if counter else 0,
         errors=errors,
         prompt_versions=versions,
     )
@@ -594,6 +618,7 @@ def run_cases(
             progress(
                 f"{mark} {row.case_id} r{repeat} {row.outcome} (expected {row.expected_outcome}) "
                 f"${row.cost_usd:.4f} {row.latency_estimate_ms / 1000:.1f}s"
+                + (f" retries {row.retries}" if row.retries else "")
                 + (f" errors: {row.errors[0][:80]}" if row.errors else "")
             )
         return row

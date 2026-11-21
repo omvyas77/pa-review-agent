@@ -93,6 +93,7 @@ class CaseResult(_Row):
     # Live runs: time spent waiting on the client-side rate limiter (an artifact of a small
     # account quota, not of the agent), left out of the latency estimate.
     rate_limit_wait_ms: int = 0
+    retries: int = 0  # live runs: throttled calls botocore retried silently
 
     errors: list[str] = []
     prompt_versions: dict[str, str] = {}

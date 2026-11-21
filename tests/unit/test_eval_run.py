@@ -18,6 +18,7 @@ from pa_agent.evals.run import (
     Estimate,
     MeteredTransport,
     RateLimiter,
+    RetryCountingClient,
     RunContext,
     confirm,
     keep_recording,
@@ -303,3 +304,14 @@ def test_repeated_failures_stop_the_run(tmp_path: Path, case_warehouse_dir: Path
     cases = select_cases(load_cases(), "C-A1", DEFAULT_REPLAY_DIR)  # 6 cases
     results, stopped = run_cases(ctx, cases, case_warehouse_dir)
     assert len(results) == 2 and stopped is not None and "2 cases failed" in stopped
+
+
+def test_silent_botocore_retries_are_counted() -> None:
+    class Inner:
+        def converse(self, **kwargs: Any) -> dict[str, Any]:
+            return {"ResponseMetadata": {"RetryAttempts": 2}, "output": {}}
+
+    counter = RetryCountingClient(Inner())
+    counter.converse()
+    counter.converse()
+    assert counter.retries == 4
