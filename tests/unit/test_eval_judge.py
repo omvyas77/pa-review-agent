@@ -167,3 +167,35 @@ def test_items_cover_every_verbatim_quote(
     quotes = sum(c.in_document for r in replay_results for c in r.citations)
     assert len(items) == quotes and len({i.item_id for i in items}) == len(items)
     assert all(i.context for i in items)
+
+
+def test_reused_verdicts_match_on_content_not_ids(
+    replay_results: list[CaseResult], case_warehouse: Warehouse, tmp_path: Path
+) -> None:
+    from pa_agent.evals.judge import reuse_verdicts, write_judgments
+    from pa_agent.evals.metrics import compute_metrics
+    from pa_agent.evals.run import RunMeta, write_run
+
+    meta = RunMeta(
+        run_id="old",
+        approach="agent",
+        model="haiku",
+        model_id="m",
+        mode="replay",
+        case_set="x",
+        case_ids=[],
+        repeats=1,
+        git_sha="x",
+        started_at="t",
+        finished_at="t",
+        prompt_versions={},
+        total_cost_usd=0.0,
+    )
+    run_dir = write_run(tmp_path, meta, replay_results, compute_metrics(replay_results))
+    items = items_from_results(replay_results, LocalToolBackend(case_warehouse))
+    old = [Judgment(item_id=i.item_id, supports=True, reason="", model_id="m") for i in items[:-1]]
+    write_judgments(run_dir / "judge.jsonl", old)
+    renamed = [i.model_copy(update={"item_id": f"new-{n}"}) for n, i in enumerate(items)]
+    todo, copied = reuse_verdicts(renamed, run_dir / "judge.jsonl")
+    assert len(copied) == len(items) - 1 and [t.item_id for t in todo] == [renamed[-1].item_id]
+    assert {c.item_id for c in copied} == {r.item_id for r in renamed[:-1]}

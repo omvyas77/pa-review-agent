@@ -315,3 +315,22 @@ def test_silent_botocore_retries_are_counted() -> None:
     counter.converse()
     counter.converse()
     assert counter.retries == 4
+
+
+def test_a_conflicts_quotes_come_from_its_candidates_only(case_warehouse: Any) -> None:
+    """H-O2-02: the model attached the candidates' quotes to the conflict fact too; they were
+    exported twice, once with no claimed value, and the judge rejected the valueless copies."""
+    from pa_agent.evals.run import citation_results
+    from pa_agent.policies.schema import Candidate, Evidence, FactSheet, FactValue
+    from pa_agent.tools.local import LocalToolBackend
+
+    quote = Evidence(document_id="doc-C-A2-01-sleep", quote="AHI 6 events/hour.")
+    conflict = FactValue(
+        status="conflict",
+        subject="patient",
+        evidence=[quote, quote],
+        candidates=[Candidate(value=6, evidence=[quote]), Candidate(value=8, evidence=[quote])],
+    )
+    sheet = FactSheet(policy_id="NCD-240.4", facts={"ahi_or_rdi": conflict})
+    rows = citation_results(sheet, "pt-C-A2-01", LocalToolBackend(case_warehouse))
+    assert [r.value for r in rows] == [6, 8] and all(r.in_document for r in rows)

@@ -246,14 +246,20 @@ def _load_notes(run_id: str) -> dict[str, dict[str, str]]:
 
 
 def comparison_runs(current: Path, results_dir: Path = RESULTS_DIR) -> list[Path]:
-    """The latest run per (approach, model) in results/; the current run stands for its own."""
+    """The latest run per (approach, model) on the same case set as the current run.
+
+    Runs on different case sets (the 70 cases vs the hard set) are never compared: their
+    numbers measure different things. The current run stands for its own approach and model.
+    """
+    current_meta = load_meta(current)
     latest: dict[tuple[str, str | None], Path] = {}
     for run_dir in sorted(p.parent for p in results_dir.glob("*/summary.json")):
         meta = load_meta(run_dir)
+        if meta.case_set != current_meta.case_set or meta.mode == "record":
+            continue
         key = (meta.approach, meta.model)
         if key not in latest or meta.finished_at > load_meta(latest[key]).finished_at:
             latest[key] = run_dir
-    current_meta = load_meta(current)
     latest[(current_meta.approach, current_meta.model)] = current
     return sorted(latest.values())
 

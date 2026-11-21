@@ -75,7 +75,7 @@ from pa_agent.llm.replay import (
     StaleReplayError,
 )
 from pa_agent.policies.loader import PolicySet, default_policies
-from pa_agent.policies.schema import Decision, FactSheet, Verification
+from pa_agent.policies.schema import Decision, Evidence, FactData, FactSheet, Verification
 from pa_agent.runtime.local_runner import build_deps, rerecord_hint
 from pa_agent.tools.backend import ToolBackend
 from pa_agent.tools.local import LocalToolBackend
@@ -214,9 +214,13 @@ def citation_results(
     texts: dict[str, str | None] = {}
     rows = []
     for name, fact in sheet.facts.items():
-        backed = [(fact.value, e) for e in fact.evidence] + [
-            (c.value, e) for c in fact.candidates for e in c.evidence
-        ]
+        # A conflict's quotes belong to its candidates; quotes the model also attached to the
+        # fact itself carry no value and would be counted twice (seen on H-O2-02).
+        backed: list[tuple[FactData | None, Evidence]]
+        if fact.status == "conflict":
+            backed = [(c.value, e) for c in fact.candidates for e in c.evidence]
+        else:
+            backed = [(fact.value, e) for e in fact.evidence]
         for value, evidence in backed:
             if evidence.document_id not in texts:
                 document = backend.read_document(evidence.document_id)

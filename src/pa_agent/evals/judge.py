@@ -118,6 +118,11 @@ def context_around(quote: str, text: str, chars: int = CONTEXT_CHARS) -> str:
     return ("..." if start else "") + text[start:end].strip() + ("..." if end < len(text) else "")
 
 
+def item_id(result: CaseResult, fact: str, number: int) -> str:
+    """Stable within one export: case, repeat, fact and the quote's position for that fact."""
+    return f"{result.case_id}#r{result.repeat}#{fact}#{number}"
+
+
 def items_from_results(results: Sequence[CaseResult], backend: LocalToolBackend) -> list[JudgeItem]:
     """Every verbatim quote in a run. Invalid quotes already fail citation validity."""
     items = []
@@ -130,7 +135,7 @@ def items_from_results(results: Sequence[CaseResult], backend: LocalToolBackend)
             counts[citation.fact] += 1
             items.append(
                 JudgeItem(
-                    item_id=f"{result.case_id}#r{result.repeat}#{citation.fact}#{counts[citation.fact]}",
+                    item_id=item_id(result, citation.fact, counts[citation.fact]),
                     case_id=result.case_id,
                     policy_id=result.policy_id,
                     fact=citation.fact,
@@ -251,6 +256,47 @@ def estimate_judge_cost(spec: ModelSpec, items: Sequence[JudgeItem]) -> float:
         tokens_in = int((len(system) + len(user)) / CHARS_PER_TOKEN)
         total += call_cost(spec, tokens_in, OUT_TOKENS_PER_ITEM * len(batch))
     return total
+
+
+def _key(case_id: str, fact: str, value: object, document_id: str, quote: str) -> str:
+    return json.dumps([case_id, fact, value, document_id, quote])
+
+
+def reuse_verdicts(
+    items: Sequence[JudgeItem], earlier: Path
+) -> tuple[list[JudgeItem], list[Judgment]]:
+    """Split items into (still to judge, verdicts copied from an earlier run's judge file).
+
+    Matched on content (case, fact, claimed value, document, quote), never on item ids, which
+    shift when an export changes. A copied verdict takes the new item id.
+    """
+    previous = {j.item_id: j for j in read_judgments(earlier)}
+    by_content: dict[str, Judgment] = {}
+    for result in load_results(earlier.parent):
+        counts: dict[str, int] = defaultdict(int)
+        for citation in result.citations:
+            if not citation.in_document:
+                continue
+            counts[citation.fact] += 1
+            verdict = previous.get(item_id(result, citation.fact, counts[citation.fact]))
+            if verdict is not None:
+                key = _key(
+                    result.case_id,
+                    citation.fact,
+                    citation.value,
+                    citation.document_id,
+                    citation.quote,
+                )
+                by_content[key] = verdict
+    todo: list[JudgeItem] = []
+    copied: list[Judgment] = []
+    for item in items:
+        key = _key(item.case_id, item.fact, item.value, item.document_id, item.quote)
+        if key in by_content:
+            copied.append(by_content[key].model_copy(update={"item_id": item.item_id}))
+        else:
+            todo.append(item)
+    return todo, copied
 
 
 def support_rate(judgments: Sequence[Judgment]) -> Rate | None:
@@ -457,6 +503,12 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run", help="judge every verbatim quote in a run")
     run.add_argument("--results", type=Path, required=True)
+    run.add_argument(
+        "--reuse",
+        type=Path,
+        default=None,
+        help="an earlier run's judge.jsonl: verdicts for identical quotes are copied, not re-paid",
+    )
     build = sub.add_parser("build-calibration", help="write the 30-item owner labeling sheet")
     build.add_argument("--results", type=Path, required=True)
     build.add_argument("--force", action="store_true", help="overwrite even if labels exist")
@@ -490,9 +542,13 @@ def main(argv: list[str] | None = None) -> int:
 
         model = args.model or settings.pa_model_judge
         spec = load_models().models[model]
+        reused: list[Judgment] = []
         if args.command == "run":
             items = items_from_results(load_results(args.results), backend)
             out = args.results / "judge.jsonl"
+            if args.reuse is not None:
+                items, reused = reuse_verdicts(items, args.reuse)
+                print(f"Reused {len(reused)} verdicts from {args.reuse}")
         else:
             rows = read_calibration()
             items = calibration_items(rows)
@@ -505,11 +561,13 @@ def main(argv: list[str] | None = None) -> int:
                 Estimate(cost / len(items), cost, f"{len(items)} items"), args.max_usd, args.yes
             )
             judgments, usage = judge_items(_chat(model, settings, None), items)
-            write_judgments(out, judgments)
+            write_judgments(out, [*reused, *judgments])
             print(
                 f"Judged {len(judgments)} items with {spec.model_id}: "
                 f"${sum(u.cost_usd for u in usage):.4f}; wrote {out}"
             )
+        if reused and not items:
+            write_judgments(out, reused)
         judgments = read_judgments(out)
         if args.command == "run":
             print(f"Citation support: {support_rate(judgments)}")
