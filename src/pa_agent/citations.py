@@ -1,0 +1,223 @@
+"""Citation verification: code checks every quote the model gives, before the engine decides.
+
+For each ``found`` fact the checks are:
+
+* ``subject_is_patient``: the fact is about the patient (a spouse's AHI is not evidence).
+* ``has_evidence``: at least one quote is given.
+* ``document_of_patient``: every cited document exists and belongs to this patient.
+* ``quote_in_document``: every quote is a verbatim substring of its document after
+  normalization (unicode compatibility forms, dashes, curly quotes, whitespace, case).
+* ``value_in_quote``: a number fact's value appears as a number in one of its quotes, and a
+  date fact's date appears in one of its quotes. Without this, a real quote could be paired
+  with a made-up value ("AHI 8 events/hour" cited for an AHI of 19).
+* ``matches_observation``: a number with a structured Observation (AHI, PaO2, SpO2) equals one
+  of the recorded values within 0.05 (SPEC section 4).
+* ``observations_agree``: if the structured results themselves disagree (two sleep tests with
+  AHI 8 and 19), a single ``found`` value is not trustworthy; the fact sheet should have said
+  ``conflict``. Picking one would be guessing, so the fact fails and the case goes to a human.
+
+A fact is ``verified`` only if every check passed. The engine routes any case with an
+unverified fact it reads to a clinician (SPEC section 4, step 3).
+"""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
+from datetime import date
+
+from pa_agent.policies.schema import (
+    Check,
+    Evidence,
+    FactSheet,
+    FactSpec,
+    FactValue,
+    Policy,
+    Verification,
+)
+from pa_agent.tools.backend import DocumentText
+
+NUMBER_TOLERANCE = 0.05  # SPEC section 4
+MIN_QUOTE_CHARS = 3
+
+# Which structured Observation codes hold the same value as a fact. AHI uses the project's local
+# code system (LOINC has no sleep-study AHI code; see docs/PROGRESS.md). The residual AHI from a
+# CPAP titration has its own code and is deliberately not listed.
+OBSERVATION_CODES: dict[str, tuple[str, ...]] = {
+    "ahi_or_rdi": ("ahi",),
+    "po2_mmhg": ("2703-7",),  # LOINC: Oxygen [Partial pressure] in Arterial blood
+    "o2_sat_pct": ("59408-5",),  # LOINC: Oxygen saturation in Arterial blood by Pulse oximetry
+}
+
+_DASHES = dict.fromkeys(map(ord, "‐‑‒–—―−"), "-")
+_QUOTES = {ord("‘"): "'", ord("’"): "'", ord("“"): '"', ord("”"): '"'}
+_NUMBER = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?!\d)")
+_ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+_US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
+
+
+def normalize(text: str) -> str:
+    """The form both quote and document are compared in."""
+    text = unicodedata.normalize("NFKC", text).translate(_DASHES).translate(_QUOTES)
+    return re.sub(r"\s+", " ", text).strip().casefold()
+
+
+def quote_in_document(quote: str, document: str) -> bool:
+    needle = normalize(quote)
+    return len(needle.replace(" ", "")) >= MIN_QUOTE_CHARS and needle in normalize(document)
+
+
+def numbers_in(text: str) -> list[float]:
+    """Stand-alone numbers: "AHI 9.5" -> [9.5]; the 2 in "PaO2" is part of a word, not a number."""
+    return [float(match) for match in _NUMBER.findall(text)]
+
+
+def dates_in(text: str) -> set[date]:
+    found: set[date] = set()
+    for year, month, day in _ISO_DATE.findall(text):
+        found |= _safe_date(int(year), int(month), int(day))
+    for month, day, year in _US_DATE.findall(text):
+        found |= _safe_date(int(year), int(month), int(day))
+    return found
+
+
+def _safe_date(year: int, month: int, day: int) -> set[date]:
+    try:
+        return {date(year, month, day)}
+    except ValueError:
+        return set()
+
+
+@dataclass(frozen=True)
+class CitationContext:
+    """Everything verification needs, gathered by the ``verify`` node through the tools."""
+
+    patient_id: str
+    # Full stored text of every cited document that exists (missing ids are simply absent).
+    documents: Mapping[str, DocumentText]
+    # Structured values per fact name, for facts listed in OBSERVATION_CODES.
+    observations: Mapping[str, Sequence[float]] = field(default_factory=dict)
+
+
+def verify_fact_sheet(
+    sheet: FactSheet, policy: Policy, context: CitationContext
+) -> dict[str, Verification]:
+    """A verification for every found or conflicting fact on the sheet."""
+    results: dict[str, Verification] = {}
+    for name, fact in sheet.facts.items():
+        spec = policy.facts.get(name)
+        if spec is None:
+            continue
+        if fact.status == "found":
+            results[name] = verify_fact(name, fact, spec, context)
+        elif fact.status == "conflict":
+            # The engine routes conflicts regardless; the checks still feed citation metrics.
+            checks = [
+                check
+                for candidate in fact.candidates
+                for check in _evidence_checks(candidate.evidence, context)
+            ]
+            results[name] = Verification(verified=False, checks=checks)
+    return results
+
+
+def verify_fact(
+    name: str, fact: FactValue, spec: FactSpec, context: CitationContext
+) -> Verification:
+    if spec.source == "structured":
+        return Verification(verified=True, checks=[Check(name="computed_by_code", passed=True)])
+    checks = [
+        Check(
+            name="subject_is_patient",
+            passed=fact.subject == "patient",
+            detail="" if fact.subject == "patient" else f"subject is {fact.subject}",
+        ),
+        Check(name="has_evidence", passed=bool(fact.evidence)),
+        *_evidence_checks(fact.evidence, context),
+    ]
+    quotes = [item.quote for item in fact.evidence]
+    if spec.type == "number":
+        checks.append(_number_in_quotes(fact.value, quotes))
+        recorded = context.observations.get(name)
+        if name in OBSERVATION_CODES and recorded:
+            checks.extend(_observation_checks(fact.value, recorded))
+    elif spec.type == "date":
+        checks.append(_date_in_quotes(fact.value, quotes))
+    return Verification(verified=all(check.passed for check in checks), checks=checks)
+
+
+def _evidence_checks(evidence: Sequence[Evidence], context: CitationContext) -> list[Check]:
+    checks: list[Check] = []
+    for item in evidence:
+        document = context.documents.get(item.document_id)
+        owned = document is not None and document.patient_id == context.patient_id
+        checks.append(
+            Check(
+                name="document_of_patient",
+                passed=owned,
+                detail="" if owned else f"{item.document_id} is not one of the patient's documents",
+            )
+        )
+        found = owned and document is not None and quote_in_document(item.quote, document.text)
+        checks.append(
+            Check(
+                name="quote_in_document",
+                passed=found,
+                detail="" if found else f"quote not found verbatim in {item.document_id}",
+            )
+        )
+    return checks
+
+
+def _as_number(value: object) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return None
+    return float(value)
+
+
+def _number_in_quotes(value: object, quotes: Sequence[str]) -> Check:
+    number = _as_number(value)
+    present = number is not None and any(
+        abs(candidate - number) <= NUMBER_TOLERANCE
+        for quote in quotes
+        for candidate in numbers_in(quote)
+    )
+    return Check(
+        name="value_in_quote",
+        passed=present,
+        detail="" if present else f"{value!r} does not appear in any quote",
+    )
+
+
+def _date_in_quotes(value: object, quotes: Sequence[str]) -> Check:
+    try:
+        wanted = date.fromisoformat(value) if isinstance(value, str) else None
+    except ValueError:
+        wanted = None
+    present = wanted is not None and any(wanted in dates_in(quote) for quote in quotes)
+    return Check(
+        name="value_in_quote",
+        passed=present,
+        detail="" if present else f"{value!r} does not appear in any quote",
+    )
+
+
+def _observation_checks(value: object, recorded: Sequence[float]) -> list[Check]:
+    number = _as_number(value)
+    matches = number is not None and any(abs(r - number) <= NUMBER_TOLERANCE for r in recorded)
+    agree = max(recorded) - min(recorded) <= NUMBER_TOLERANCE
+    shown = ", ".join(f"{r:g}" for r in sorted(set(recorded)))
+    return [
+        Check(
+            name="matches_observation",
+            passed=matches,
+            detail="" if matches else f"{value!r} differs from the structured result(s) {shown}",
+        ),
+        Check(
+            name="observations_agree",
+            passed=agree,
+            detail="" if agree else f"structured results disagree ({shown}); expected a conflict",
+        ),
+    ]

@@ -266,3 +266,13 @@ def test_policy_round_trips_through_json() -> None:
     policy = Policy.model_validate_json(raw)
     again = Policy.model_validate_json(policy.model_dump_json(by_alias=True))
     assert again == policy
+
+
+def test_reason_code_statements_are_the_cms_text() -> None:
+    from pa_agent.policies.loader import reason_code_statements
+
+    statements = reason_code_statements("NCD-240.4")
+    assert statements["CP100"].startswith(
+        "The medical record documentation does not contain a sleep"
+    )
+    assert "OX400" in reason_code_statements("NCD-240.2")

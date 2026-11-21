@@ -33,6 +33,7 @@ from pa_agent.policies.logic import Tri, from_bool, k_all, k_any, k_implies
 from pa_agent.policies.schema import (
     CONFLICTING_EVIDENCE,
     NO_POLICY,
+    PROCESSING_ERROR,
     UNVERIFIED_EVIDENCE,
     AllRule,
     AnyFoundRule,
@@ -402,6 +403,14 @@ def _suppress(codes: frozenset[str], suppression: Mapping[str, list[str]]) -> li
         code for trigger, removed in suppression.items() if trigger in codes for code in removed
     }
     return sorted(codes - dropped)
+
+
+def processing_error() -> Decision:
+    """The decision for a run that failed or timed out: a clinician reviews it (SPEC 12).
+
+    A failure can never produce APPROVE: whatever went wrong, a human looks at the case.
+    """
+    return _route([PROCESSING_ERROR])
 
 
 def _route(reasons: list[str], unverified_facts: int = 0) -> Decision:

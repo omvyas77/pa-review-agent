@@ -331,6 +331,8 @@ class Outcome(StrEnum):
 NO_POLICY = "NO_POLICY"
 CONFLICTING_EVIDENCE = "CONFLICTING_EVIDENCE"
 UNVERIFIED_EVIDENCE = "UNVERIFIED_EVIDENCE"
+# Any failure or timeout in the agent run (SPEC section 12). Added 2026-11-21 (owner OK).
+PROCESSING_ERROR = "PROCESSING_ERROR"
 
 
 class Decision(BaseModel):
