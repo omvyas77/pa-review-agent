@@ -1,7 +1,7 @@
 {
  "seq": 2,
  "step": "evidence_loop",
- "request_sha256": "32af80762bfb4261c3a0a8eae541302d9ec06c0d31d7884d545710340472b016",
+ "request_sha256": "4f3ca13a542f669389ae6d9dd35c7bc217fd39d84281ae499fb5c92e21895dcb",
  "request": {
   "modelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
   "system": [
@@ -31,7 +31,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_8JdqBymVFx7ylqu0fwljoi",
+       "toolUseId": "tooluse_HGlak8hrblnqd0qTnOkhXw",
        "name": "list_documents",
        "input": {
         "patient_id": "pt-C-A2-01"
@@ -41,7 +41,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_qlbvXIsTZ2T8lZR5LrsC2Y",
+       "toolUseId": "tooluse_9QdFiSt8NywUrZBNKsMxfX",
        "name": "get_patient",
        "input": {
         "patient_id": "pt-C-A2-01"
@@ -51,7 +51,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_hofTn1HeDsxxqVhYzinoxw",
+       "toolUseId": "tooluse_IZVJ57LhI5eXW6Gon99ez7",
        "name": "get_conditions",
        "input": {
         "patient_id": "pt-C-A2-01"
@@ -66,7 +66,7 @@
     "content": [
      {
       "toolResult": {
-       "toolUseId": "tooluse_8JdqBymVFx7ylqu0fwljoi",
+       "toolUseId": "tooluse_HGlak8hrblnqd0qTnOkhXw",
        "content": [
         {
          "json": {
@@ -93,7 +93,7 @@
      },
      {
       "toolResult": {
-       "toolUseId": "tooluse_qlbvXIsTZ2T8lZR5LrsC2Y",
+       "toolUseId": "tooluse_9QdFiSt8NywUrZBNKsMxfX",
        "content": [
         {
          "json": {
@@ -107,7 +107,7 @@
      },
      {
       "toolResult": {
-       "toolUseId": "tooluse_hofTn1HeDsxxqVhYzinoxw",
+       "toolUseId": "tooluse_IZVJ57LhI5eXW6Gon99ez7",
        "content": [
         {
          "json": {
@@ -371,7 +371,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_wBrwHNxY0RSxxzRhoAWGcj",
+       "toolUseId": "tooluse_q0tugHg8zo78DG0tNcMKUq",
        "name": "read_document",
        "input": {
         "document_id": "doc-C-A2-01-visit"
@@ -381,7 +381,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_71njfngCGTSilMgXoezDT7",
+       "toolUseId": "tooluse_Ne2SCF5zQEe0sw48JVTzaM",
        "name": "read_document",
        "input": {
         "document_id": "doc-C-A2-01-sleep"
@@ -401,7 +401,7 @@
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 765
+   "latencyMs": 786
   }
  }
 }

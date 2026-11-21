@@ -775,7 +775,7 @@
     "content": [
      {
       "toolUse": {
-       "toolUseId": "tooluse_tqvaIfngiLIMsPkl7aP3IA",
+       "toolUseId": "tooluse_wRTf9oTn862AxT78fgdgN2",
        "name": "record_fact_sheet",
        "input": {
         "clinical_eval_date": {
@@ -874,17 +874,17 @@
    "inputTokens": 26,
    "outputTokens": 846,
    "totalTokens": 6124,
-   "cacheReadInputTokens": 0,
-   "cacheWriteInputTokens": 5252,
+   "cacheReadInputTokens": 4361,
+   "cacheWriteInputTokens": 891,
    "cacheDetails": [
     {
      "ttl": "5m",
-     "inputTokens": 5252
+     "inputTokens": 891
     }
    ]
   },
   "metrics": {
-   "latencyMs": 2940
+   "latencyMs": 2809
   }
  }
 }

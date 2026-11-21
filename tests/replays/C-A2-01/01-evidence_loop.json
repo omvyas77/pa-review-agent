@@ -267,7 +267,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_8JdqBymVFx7ylqu0fwljoi",
+       "toolUseId": "tooluse_HGlak8hrblnqd0qTnOkhXw",
        "name": "list_documents",
        "input": {
         "patient_id": "pt-C-A2-01"
@@ -277,7 +277,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_qlbvXIsTZ2T8lZR5LrsC2Y",
+       "toolUseId": "tooluse_9QdFiSt8NywUrZBNKsMxfX",
        "name": "get_patient",
        "input": {
         "patient_id": "pt-C-A2-01"
@@ -287,7 +287,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_hofTn1HeDsxxqVhYzinoxw",
+       "toolUseId": "tooluse_IZVJ57LhI5eXW6Gon99ez7",
        "name": "get_conditions",
        "input": {
         "patient_id": "pt-C-A2-01"
@@ -307,7 +307,7 @@
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 1127
+   "latencyMs": 1164
   }
  }
 }

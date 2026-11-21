@@ -1,7 +1,7 @@
 {
  "seq": 4,
  "step": "evidence_loop",
- "request_sha256": "595c2bcb6846c1d1e80928fd1cf323f04a9e60613fe774dc2f3eb1c1852b69b5",
+ "request_sha256": "d37761380a0c0ae25996555f7ad69f6865b2137ccc245d3210cbbc8488d42c90",
  "request": {
   "modelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
   "system": [
@@ -31,7 +31,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_8JdqBymVFx7ylqu0fwljoi",
+       "toolUseId": "tooluse_HGlak8hrblnqd0qTnOkhXw",
        "name": "list_documents",
        "input": {
         "patient_id": "pt-C-A2-01"
@@ -41,7 +41,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_qlbvXIsTZ2T8lZR5LrsC2Y",
+       "toolUseId": "tooluse_9QdFiSt8NywUrZBNKsMxfX",
        "name": "get_patient",
        "input": {
         "patient_id": "pt-C-A2-01"
@@ -51,7 +51,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_hofTn1HeDsxxqVhYzinoxw",
+       "toolUseId": "tooluse_IZVJ57LhI5eXW6Gon99ez7",
        "name": "get_conditions",
        "input": {
         "patient_id": "pt-C-A2-01"
@@ -66,7 +66,7 @@
     "content": [
      {
       "toolResult": {
-       "toolUseId": "tooluse_8JdqBymVFx7ylqu0fwljoi",
+       "toolUseId": "tooluse_HGlak8hrblnqd0qTnOkhXw",
        "content": [
         {
          "json": {
@@ -93,7 +93,7 @@
      },
      {
       "toolResult": {
-       "toolUseId": "tooluse_qlbvXIsTZ2T8lZR5LrsC2Y",
+       "toolUseId": "tooluse_9QdFiSt8NywUrZBNKsMxfX",
        "content": [
         {
          "json": {
@@ -107,7 +107,7 @@
      },
      {
       "toolResult": {
-       "toolUseId": "tooluse_hofTn1HeDsxxqVhYzinoxw",
+       "toolUseId": "tooluse_IZVJ57LhI5eXW6Gon99ez7",
        "content": [
         {
          "json": {
@@ -135,7 +135,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_wBrwHNxY0RSxxzRhoAWGcj",
+       "toolUseId": "tooluse_q0tugHg8zo78DG0tNcMKUq",
        "name": "read_document",
        "input": {
         "document_id": "doc-C-A2-01-visit"
@@ -145,7 +145,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_71njfngCGTSilMgXoezDT7",
+       "toolUseId": "tooluse_Ne2SCF5zQEe0sw48JVTzaM",
        "name": "read_document",
        "input": {
         "document_id": "doc-C-A2-01-sleep"
@@ -160,7 +160,7 @@
     "content": [
      {
       "toolResult": {
-       "toolUseId": "tooluse_wBrwHNxY0RSxxzRhoAWGcj",
+       "toolUseId": "tooluse_q0tugHg8zo78DG0tNcMKUq",
        "content": [
         {
          "json": {
@@ -173,7 +173,7 @@
      },
      {
       "toolResult": {
-       "toolUseId": "tooluse_71njfngCGTSilMgXoezDT7",
+       "toolUseId": "tooluse_Ne2SCF5zQEe0sw48JVTzaM",
        "content": [
         {
          "json": {
@@ -194,7 +194,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_6szYVyMrjo3OS5h2sDj3XJ",
+       "toolUseId": "tooluse_4jdlH086u1bE8XAeaIyz8l",
        "name": "get_observations",
        "input": {
         "patient_id": "pt-C-A2-01",
@@ -205,7 +205,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_xRwrqcdn49yhFa6dWwXZTF",
+       "toolUseId": "tooluse_AhqDekUxIhibVGEJn6fGH2",
        "name": "get_conditions",
        "input": {
         "patient_id": "pt-C-A2-01",
@@ -221,7 +221,7 @@
     "content": [
      {
       "toolResult": {
-       "toolUseId": "tooluse_6szYVyMrjo3OS5h2sDj3XJ",
+       "toolUseId": "tooluse_4jdlH086u1bE8XAeaIyz8l",
        "content": [
         {
          "json": {
@@ -233,7 +233,7 @@
      },
      {
       "toolResult": {
-       "toolUseId": "tooluse_xRwrqcdn49yhFa6dWwXZTF",
+       "toolUseId": "tooluse_AhqDekUxIhibVGEJn6fGH2",
        "content": [
         {
          "json": {
@@ -507,7 +507,7 @@
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 572
+   "latencyMs": 506
   }
  }
 }
