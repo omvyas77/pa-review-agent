@@ -1,0 +1,16 @@
+PULSE OXIMETRY REPORT
+Date: 2026-05-10
+Patient: pt-O-R3-02 (62-year-old female)
+Author: DME supplier, respiratory therapy services
+
+RESTING PULSE OXIMETRY MEASUREMENT
+
+The patient underwent resting pulse oximetry while breathing room air at rest. The test was ordered by the patient's treating physician and was performed at the patient's home by a DME supplier.
+
+RESULTS
+
+Oxygen saturation 86% with heart rate 86 beats per minute.
+
+INTERPRETATION
+
+The resting pulse oximetry measurement while breathing room air demonstrates hypoxemia at rest. The oxygen saturation value is below the expected range and indicates impaired oxygenation in this patient.

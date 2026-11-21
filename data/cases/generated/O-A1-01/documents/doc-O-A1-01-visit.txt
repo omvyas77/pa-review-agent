@@ -1,0 +1,28 @@
+CLINIC VISIT NOTE
+Date: 2026-04-10
+Patient: pt-O-A1-01 (73-year-old female)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Evaluation for home oxygen therapy.
+
+History of Present Illness:
+
+The patient is a 73-year-old female presenting today for evaluation of chronic obstructive pulmonary disease with shortness of breath on exertion. The treating physician is assessing the patient's candidacy for home oxygen therapy. The patient reports experiencing dyspnea with increased activity and exertion. She seeks evaluation to determine whether oxygen therapy may be beneficial for her condition.
+
+Physical Examination:
+
+General: The patient is alert and oriented, conversant without acute distress at rest.
+
+Respiratory: Lung auscultation reveals diminished breath sounds bilaterally. No acute wheezing or stridor appreciated.
+
+Assessment:
+
+Chronic obstructive pulmonary disease with dyspnea on exertion. The patient requires further objective assessment to guide recommendations regarding home oxygen therapy.
+
+Plan:
+
+The treating physician orders an arterial blood gas at rest on room air to be performed at the hospital laboratory. This test will provide objective data to evaluate the patient's gas exchange and assist in determining appropriateness for home oxygen therapy. Results of the arterial blood gas will be reported separately.
+
+The treating physician will review the results and discuss findings and recommendations with the patient at a follow-up visit.

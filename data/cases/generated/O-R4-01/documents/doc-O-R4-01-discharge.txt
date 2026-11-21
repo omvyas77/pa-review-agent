@@ -1,0 +1,16 @@
+HOSPITAL DISCHARGE SUMMARY
+Date: 2026-05-19
+Patient: pt-O-R4-01 (77-year-old female)
+Author: Attending hospitalist (treating physician)
+
+Hospital Course:
+
+The patient was admitted on 2026-05-14 with an exacerbation of chronic obstructive pulmonary disease. During the hospital stay, the patient was treated with bronchodilators and corticosteroids. The patient's respiratory status improved with treatment.
+
+An arterial blood gas at rest on room air was obtained on 2026-05-15. Results of this test are reported separately.
+
+The patient tolerated the hospital course well and demonstrated clinical improvement.
+
+Discharge Plan:
+
+The patient is discharged on 2026-05-19 to home. The treating physician orders home oxygen therapy. The patient should continue current pulmonary medications as prescribed. Follow-up with the patient's primary care physician is recommended within one week of discharge. The patient should seek immediate medical attention if experiencing increased shortness of breath, chest pain, or other acute symptoms.

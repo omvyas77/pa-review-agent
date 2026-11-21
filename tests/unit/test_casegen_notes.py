@@ -41,7 +41,7 @@ def first_doc(plan: CasePlan, kind: str) -> DocumentSpec:
 
 def test_prompt_file_has_a_version_and_both_sections() -> None:
     prompt = load_prompt()
-    assert prompt.version == "casegen-note-v1"
+    assert prompt.version == "casegen-note-v2"
     assert "Never use any term" in prompt.system
     assert "$required" in prompt.user.template
 
@@ -200,5 +200,5 @@ def test_bedrock_note_writer_uses_the_generation_settings(plans: dict[str, CaseP
     config = client.calls[0]["inferenceConfig"]
     assert config == {"maxTokens": MAX_TOKENS, "temperature": TEMPERATURE}
     assert draft.truncated and draft.usage is not None
-    assert writer.prompt_version == "casegen-note-v1"
+    assert writer.prompt_version == "casegen-note-v2"
     assert writer.model_id == haiku().model_id

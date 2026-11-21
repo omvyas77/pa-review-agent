@@ -1,0 +1,9 @@
+{
+  "doc-C-P2-02-sleep": {
+    "spec_sha256": "6dc85d6bbf30d904e7632ec8b6458b42befe2fe4570814370c75ef75c9c921d8",
+    "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "prompt_version": "casegen-note-v2",
+    "attempts": 1,
+    "cost_usd": 0.001612
+  }
+}

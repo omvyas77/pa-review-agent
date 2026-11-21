@@ -1,0 +1,28 @@
+SLEEP STUDY REPORT
+Date: 2026-04-18
+Patient: pt-X-2a-01 (36-year-old male)
+Author: Interpreting sleep physician, sleep center home testing program
+
+Study Type:
+
+Type III home sleep apnea test performed on 2026-04-18. This is a diagnostic study.
+
+Indication:
+
+Suspected obstructive sleep apnea with history of snoring and witnessed apneas.
+
+Technical Summary:
+
+The study demonstrated adequate recording time and signal quality throughout the monitoring period.
+
+Results:
+
+AHI 8 events/hour.
+
+Impression:
+
+Mild obstructive sleep apnea.
+
+Recommendation:
+
+Clinical correlation by the treating physician is recommended.

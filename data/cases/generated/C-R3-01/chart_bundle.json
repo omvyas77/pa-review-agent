@@ -1,0 +1,348 @@
+{
+  "resourceType": "Bundle",
+  "id": "chart-C-R3-01",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "https://example.org/fhir/Patient/pt-C-R3-01",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-C-R3-01",
+        "identifier": [
+          {
+            "system": "urn:pa-agent:case-patient",
+            "value": "pt-C-R3-01"
+          }
+        ],
+        "name": [
+          {
+            "text": "Synthetic Patient C-R3-01"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1967-10-20",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+            "extension": [
+              {
+                "url": "text",
+                "valueString": "White"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+            "extension": [
+              {
+                "url": "text",
+                "valueString": "Hispanic or Latino"
+              }
+            ]
+          }
+        ],
+        "address": [
+          {
+            "state": "MA"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Coverage/cov-C-R3-01",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "cov-C-R3-01",
+        "status": "active",
+        "type": {
+          "text": "Medicare Advantage"
+        },
+        "beneficiary": {
+          "reference": "Patient/pt-C-R3-01"
+        },
+        "payor": [
+          {
+            "reference": "Organization/org-health-plan",
+            "display": "Synthetic Health Plan (Medicare Advantage)"
+          }
+        ],
+        "period": {
+          "start": "2026-01-01"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Practitioner/prac-C-R3-01",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "prac-C-R3-01",
+        "name": [
+          {
+            "text": "Treating physician (synthetic)"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/org-health-plan",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-health-plan",
+        "name": "Synthetic Health Plan (Medicare Advantage)"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/org-clinic",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-clinic",
+        "name": "Synthetic Primary Care and Pulmonology Clinic"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/org-hospital",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-hospital",
+        "name": "Synthetic Community Hospital"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/org-sleep-center",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-sleep-center",
+        "name": "Synthetic Sleep Center"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/org-dme-supplier",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-dme-supplier",
+        "name": "Synthetic Home Medical Equipment"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Encounter/enc-C-R3-01-visit",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-C-R3-01-visit",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "urn:pa-agent:local",
+                "code": "visit",
+                "display": "Office visit"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/pt-C-R3-01"
+        },
+        "period": {
+          "start": "2026-06-08T08:00:00Z",
+          "end": "2026-06-08T12:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Encounter/enc-C-R3-01-sleep",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-C-R3-01-sleep",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "urn:pa-agent:local",
+                "code": "sleep",
+                "display": "Home sleep apnea test"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/pt-C-R3-01"
+        },
+        "period": {
+          "start": "2026-05-29T08:00:00Z",
+          "end": "2026-05-29T12:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Condition/cond-C-R3-01-g4733",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-C-R3-01-g4733",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "G47.33",
+              "display": "Obstructive sleep apnea (adult) (pediatric)"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-C-R3-01"
+        },
+        "onsetDateTime": "2026-05-29",
+        "encounter": {
+          "reference": "Encounter/enc-C-R3-01-sleep"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/obs-C-R3-01-ahi",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-C-R3-01-ahi",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "procedure"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:pa-agent:local",
+              "code": "ahi",
+              "display": "Apnea-hypopnea index, diagnostic sleep study"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-C-R3-01"
+        },
+        "effectiveDateTime": "2026-05-29T10:00:00Z",
+        "valueQuantity": {
+          "value": 20.0,
+          "unit": "events/h",
+          "system": "http://unitsofmeasure.org",
+          "code": "/h"
+        },
+        "performer": [
+          {
+            "reference": "Organization/org-sleep-center",
+            "type": "Organization"
+          }
+        ],
+        "encounter": {
+          "reference": "Encounter/enc-C-R3-01-sleep"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/DocumentReference/doc-C-R3-01-sleep",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "doc-C-R3-01-sleep",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "urn:pa-agent:local",
+              "code": "sleep-study-report",
+              "display": "Sleep study report"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-C-R3-01"
+        },
+        "date": "2026-05-29T12:00:00Z",
+        "author": [
+          {
+            "reference": "Organization/org-sleep-center",
+            "display": "Interpreting sleep physician, sleep center home testing program"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain; charset=utf-8",
+              "data": "U0xFRVAgU1RVRFkgUkVQT1JUCkRhdGU6IDIwMjYtMDUtMjkKUGF0aWVudDogcHQtQy1SMy0wMSAoNTgteWVhci1vbGQgZmVtYWxlKQpBdXRob3I6IEludGVycHJldGluZyBzbGVlcCBwaHlzaWNpYW4sIHNsZWVwIGNlbnRlciBob21lIHRlc3RpbmcgcHJvZ3JhbQoKU3R1ZHkgVHlwZSBhbmQgSW5kaWNhdGlvbjoKCkEgVHlwZSBJSUkgaG9tZSBzbGVlcCBhcG5lYSB0ZXN0IHdhcyBwZXJmb3JtZWQgb24gMjAyNi0wNS0yOSBhcyBhIGRpYWdub3N0aWMgc3R1ZHkuIFRoZSBpbmRpY2F0aW9uIGZvciB0aGlzIHN0dWR5IGlzIHN1c3BlY3RlZCBvYnN0cnVjdGl2ZSBzbGVlcCBhcG5lYSwgYmFzZWQgb24gcmVwb3J0ZWQgc25vcmluZyBhbmQgd2l0bmVzc2VkIGFwbmVhcy4KClRlY2huaWNhbCBTdW1tYXJ5OgoKVGhlIHJlY29yZGluZyBkZW1vbnN0cmF0ZWQgYWRlcXVhdGUgcmVjb3JkaW5nIHRpbWUgYW5kIHNpZ25hbCBxdWFsaXR5IGZvciBpbnRlcnByZXRhdGlvbi4KClJlc3VsdHM6CgpBSEkgMjAgZXZlbnRzL2hvdXIuCgpJbXByZXNzaW9uOgoKVGhlIGZpbmRpbmdzIGFyZSBjb25zaXN0ZW50IHdpdGggbW9kZXJhdGUgb2JzdHJ1Y3RpdmUgc2xlZXAgYXBuZWEuCgpSZWNvbW1lbmRhdGlvbjoKCkNsaW5pY2FsIGNvcnJlbGF0aW9uIGJ5IHRoZSB0cmVhdGluZyBwaHlzaWNpYW4gaXMgcmVjb21tZW5kZWQuCg=="
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/enc-C-R3-01-sleep"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/DocumentReference/doc-C-R3-01-visit",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "doc-C-R3-01-visit",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11506-3",
+              "display": "Progress note"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-C-R3-01"
+        },
+        "date": "2026-06-08T12:00:00Z",
+        "author": [
+          {
+            "reference": "Practitioner/prac-C-R3-01",
+            "display": "Treating physician, internal medicine"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain; charset=utf-8",
+              "data": "Q0xJTklDIFZJU0lUIE5PVEUKRGF0ZTogMjAyNi0wNi0wOApQYXRpZW50OiBwdC1DLVIzLTAxICg1OC15ZWFyLW9sZCBmZW1hbGUpCkF1dGhvcjogVHJlYXRpbmcgcGh5c2ljaWFuLCBpbnRlcm5hbCBtZWRpY2luZQoKUmVhc29uIGZvciBWaXNpdDoKClRoZSBwYXRpZW50IHByZXNlbnRzIGZvciBjbGluaWNhbCBldmFsdWF0aW9uIGJ5IHRoZSB0cmVhdGluZyBwaHlzaWNpYW4gZm9yIHN1c3BlY3RlZCBvYnN0cnVjdGl2ZSBzbGVlcCBhcG5lYS4KCkhpc3Rvcnkgb2YgUHJlc2VudCBJbGxuZXNzOgoKVGhlIHBhdGllbnQgcmVwb3J0cyBsb3VkIGhhYml0dWFsIHNub3JpbmcgYW5kIHBhdXNlcyBpbiBicmVhdGhpbmcgZHVyaW5nIHNsZWVwLCBhcyB3aXRuZXNzZWQgYnkgYSBob3VzZWhvbGQgbWVtYmVyLiBUaGUgcGF0aWVudCBhbHNvIHJlcG9ydHMgZXhjZXNzaXZlIGRheXRpbWUgc2xlZXBpbmVzcy4gQSBkaWFnbm9zdGljIHNsZWVwIHRlc3Qgd2FzIGNvbXBsZXRlZCBwcmlvciB0byB0aGlzIHZpc2l0LCB3aXRoIHJlc3VsdHMgZmlsZWQgc2VwYXJhdGVseS4KClBoeXNpY2FsIEV4YW1pbmF0aW9uOgoKRXhhbWluYXRpb24gb2YgYm9keSBoYWJpdHVzIHJldmVhbHMgYW4gb2Jlc2UgaGFiaXR1cy4gTmVjayBleGFtaW5hdGlvbiBzaG93cyBsaW1pdGVkIG1vYmlsaXR5IGFuZCBpbmNyZWFzZWQgY2lyY3VtZmVyZW5jZS4gVXBwZXIgYWlyd2F5IGV4YW1pbmF0aW9uIGRlbW9uc3RyYXRlcyBjcm93ZGluZyBvZiB0aGUgb3JvcGhhcnlueCB3aXRoIGVubGFyZ2VkIHNvZnQgcGFsYXRlIGFuZCB0b25zaWxsYXIgaHlwZXJ0cm9waHkuCgpBc3Nlc3NtZW50OgoKVGhlIHBhdGllbnQgaGFzIG9ic3RydWN0aXZlIHNsZWVwIGFwbmVhIGJhc2VkIG9uIGNsaW5pY2FsIHByZXNlbnRhdGlvbiBhbmQgZGlhZ25vc3RpYyBzbGVlcCB0ZXN0aW5nLgoKUGxhbjoKCkluaXRpYXRpb24gb2YgQ1BBUCB0aGVyYXB5IGlzIHJlY29tbWVuZGVkLiBUaGUgcGF0aWVudCB3aWxsIGJlIHByb3ZpZGVkIHdpdGggZWR1Y2F0aW9uIHJlZ2FyZGluZyBDUEFQIHVzZSBhbmQgYWRoZXJlbmNlLiBBIENQQVAgbWFjaGluZSB3aWxsIGJlIGFycmFuZ2VkLCBhbmQgdGhlIHBhdGllbnQgd2lsbCBiZSBpbnN0cnVjdGVkIG9uIHByb3BlciBtYXNrIGZpdHRpbmcgYW5kIGRldmljZSBvcGVyYXRpb24uCg=="
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/enc-C-R3-01-visit"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

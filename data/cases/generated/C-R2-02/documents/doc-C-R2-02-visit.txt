@@ -1,0 +1,22 @@
+CLINIC VISIT NOTE
+Date: 2026-03-16
+Patient: pt-C-R2-02 (42-year-old male)
+Author: Treating physician, internal medicine
+
+Clinical Evaluation for Suspected Obstructive Sleep Apnea
+
+History of Present Illness:
+
+The patient is a 42-year-old male presenting for clinical evaluation by the treating physician for suspected obstructive sleep apnea. The patient reports loud habitual snoring and witnessed pauses in breathing during sleep. A household member has observed these episodes. The patient reports excessive daytime sleepiness.
+
+Physical Examination:
+
+General examination reveals the patient's body habitus. Neck examination is notable for mild cervical adiposity. Upper airway examination shows mild posterior pharyngeal narrowing with normal soft palate position and normal tonsillar size. The oropharynx is otherwise unremarkable.
+
+Assessment:
+
+Suspected obstructive sleep apnea based on clinical presentation of loud habitual snoring, witnessed apneic episodes, and excessive daytime sleepiness.
+
+Plan:
+
+A diagnostic sleep test has been ordered to evaluate for obstructive sleep apnea and to assess the severity of sleep-related breathing events. The patient has been counseled regarding the testing procedure and will be contacted with scheduling information. The patient is advised to follow up with the treating physician upon completion of the diagnostic study to review results and discuss treatment options.

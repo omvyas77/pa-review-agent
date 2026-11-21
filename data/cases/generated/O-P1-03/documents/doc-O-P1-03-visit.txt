@@ -1,0 +1,24 @@
+CLINIC VISIT NOTE
+Date: 2026-06-07
+Patient: pt-O-P1-03 (59-year-old female)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Shortness of breath on exertion.
+
+History of Present Illness:
+
+The patient is a 59-year-old female presenting for evaluation of chronic obstructive pulmonary disease with progressive shortness of breath on exertion. The patient reports experiencing dyspnea with minimal physical activity and ambulation. The treating physician is evaluating the patient for home oxygen therapy based on reported symptoms and functional limitation.
+
+Physical Examination:
+
+On examination, the patient demonstrates dependent edema suggesting congestive heart failure. Lung auscultation reveals diminished breath sounds bilaterally. The patient appears to have difficulty with exertion during the visit.
+
+Assessment:
+
+The patient has chronic obstructive pulmonary disease with shortness of breath on exertion. The physical examination findings of dependent edema suggesting congestive heart failure are noted and contribute to the overall clinical picture.
+
+Plan:
+
+The treating physician is requesting home oxygen therapy for symptomatic management of the patient's chronic obstructive pulmonary disease and exertional dyspnea. The patient will benefit from oxygen therapy to improve functional capacity and quality of life. Further discussion regarding initiation of home oxygen and equipment setup will be coordinated with the appropriate services.

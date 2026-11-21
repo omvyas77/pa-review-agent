@@ -1,0 +1,32 @@
+CLINIC VISIT NOTE
+Date: 2026-08-04
+Patient: pt-O-A3-02 (68-year-old male)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+The patient presents for evaluation regarding chronic obstructive pulmonary disease with shortness of breath on exertion. The treating physician is assessing the patient for home oxygen therapy.
+
+History of Present Illness:
+
+The patient reports progressive shortness of breath that occurs with exertion. The patient has a longstanding history of chronic obstructive pulmonary disease. The patient seeks evaluation today to determine whether home oxygen therapy may be appropriate for his condition.
+
+Past Medical History:
+
+The patient has chronic obstructive pulmonary disease and pulmonary hypertension.
+
+Physical Examination:
+
+A comprehensive pulmonary and cardiovascular examination was performed today. The treating physician documented findings consistent with pulmonary hypertension.
+
+Diagnostic Testing:
+
+Resting pulse oximetry was performed on room air in the office today. The result is reported separately.
+
+Assessment:
+
+The patient is a 68-year-old male with chronic obstructive pulmonary disease presenting with shortness of breath on exertion. The patient also has pulmonary hypertension. The clinical presentation and examination findings support further evaluation for potential home oxygen therapy.
+
+Plan:
+
+The treating physician will review the results of resting pulse oximetry performed today and determine whether home oxygen therapy is indicated for this patient. The patient will follow up as directed by the treating physician to discuss the results and next steps in management.

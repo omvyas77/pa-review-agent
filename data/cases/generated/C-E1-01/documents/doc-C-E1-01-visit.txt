@@ -1,0 +1,20 @@
+CLINIC VISIT NOTE
+Date: 2026-05-17
+Patient: pt-C-E1-01 (65-year-old female)
+Author: Treating physician, internal medicine
+
+Clinical Evaluation for Suspected Obstructive Sleep Apnea:
+
+The patient presented to clinic for evaluation by the treating physician regarding suspected obstructive sleep apnea. The patient reports a long-standing history of loud habitual snoring during sleep. A household member has witnessed multiple pauses in breathing during the patient's sleep.
+
+Physical Examination:
+
+Examination of the patient reveals an obese body habitus. Neck examination demonstrates increased neck circumference. Upper airway examination shows a narrowed oropharyngeal airway with enlarged soft palate. Uvula is edematous.
+
+Assessment:
+
+The clinical presentation and witnessed apneic episodes are consistent with suspected obstructive sleep apnea. Further diagnostic evaluation is warranted to confirm the diagnosis and assess severity.
+
+Plan:
+
+The patient will undergo a diagnostic sleep test to evaluate for obstructive sleep apnea and characterize the sleep-disordered breathing pattern. The study will help guide treatment recommendations and determine the appropriate level of intervention.

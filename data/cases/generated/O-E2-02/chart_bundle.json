@@ -1,0 +1,433 @@
+{
+  "resourceType": "Bundle",
+  "id": "chart-O-E2-02",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "https://example.org/fhir/Patient/pt-O-E2-02",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-O-E2-02",
+        "identifier": [
+          {
+            "system": "urn:pa-agent:case-patient",
+            "value": "pt-O-E2-02"
+          }
+        ],
+        "name": [
+          {
+            "text": "Synthetic Patient O-E2-02"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1971-02-16",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+            "extension": [
+              {
+                "url": "text",
+                "valueString": "White"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+            "extension": [
+              {
+                "url": "text",
+                "valueString": "Not Hispanic or Latino"
+              }
+            ]
+          }
+        ],
+        "address": [
+          {
+            "state": "MA"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Coverage/cov-O-E2-02",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "cov-O-E2-02",
+        "status": "active",
+        "type": {
+          "text": "Medicare Advantage"
+        },
+        "beneficiary": {
+          "reference": "Patient/pt-O-E2-02"
+        },
+        "payor": [
+          {
+            "reference": "Organization/org-health-plan",
+            "display": "Synthetic Health Plan (Medicare Advantage)"
+          }
+        ],
+        "period": {
+          "start": "2026-01-01"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Practitioner/prac-O-E2-02",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "prac-O-E2-02",
+        "name": [
+          {
+            "text": "Treating physician (synthetic)"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/org-health-plan",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-health-plan",
+        "name": "Synthetic Health Plan (Medicare Advantage)"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/org-clinic",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-clinic",
+        "name": "Synthetic Primary Care and Pulmonology Clinic"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/org-hospital",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-hospital",
+        "name": "Synthetic Community Hospital"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/org-sleep-center",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-sleep-center",
+        "name": "Synthetic Sleep Center"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/org-dme-supplier",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-dme-supplier",
+        "name": "Synthetic Home Medical Equipment"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Encounter/enc-O-E2-02-visit",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-O-E2-02-visit",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "urn:pa-agent:local",
+                "code": "visit",
+                "display": "Office visit"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/pt-O-E2-02"
+        },
+        "period": {
+          "start": "2026-04-11T08:00:00Z",
+          "end": "2026-04-11T12:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Encounter/enc-O-E2-02-test",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-O-E2-02-test",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "urn:pa-agent:local",
+                "code": "test",
+                "display": "Outpatient laboratory visit"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/pt-O-E2-02"
+        },
+        "period": {
+          "start": "2026-04-15T08:00:00Z",
+          "end": "2026-04-15T12:00:00Z"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Condition/cond-O-E2-02-j449",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-O-E2-02-j449",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10-cm",
+              "code": "J44.9",
+              "display": "Chronic obstructive pulmonary disease, unspecified"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-O-E2-02"
+        },
+        "onsetDateTime": "2022-04-01"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/obs-O-E2-02-po2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-O-E2-02-po2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2703-7",
+              "display": "Oxygen [Partial pressure] in Arterial blood"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-O-E2-02"
+        },
+        "effectiveDateTime": "2026-04-15T10:00:00Z",
+        "valueQuantity": {
+          "value": 62.0,
+          "unit": "mm Hg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        },
+        "performer": [
+          {
+            "reference": "Organization/org-hospital",
+            "type": "Organization"
+          }
+        ],
+        "encounter": {
+          "reference": "Encounter/enc-O-E2-02-test"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/obs-O-E2-02-spo2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-O-E2-02-spo2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-O-E2-02"
+        },
+        "effectiveDateTime": "2026-04-15T10:00:00Z",
+        "valueQuantity": {
+          "value": 87.0,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "performer": [
+          {
+            "reference": "Organization/org-hospital",
+            "type": "Organization"
+          }
+        ],
+        "encounter": {
+          "reference": "Encounter/enc-O-E2-02-test"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/DocumentReference/doc-O-E2-02-visit",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "doc-O-E2-02-visit",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11506-3",
+              "display": "Progress note"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-O-E2-02"
+        },
+        "date": "2026-04-11T12:00:00Z",
+        "author": [
+          {
+            "reference": "Practitioner/prac-O-E2-02",
+            "display": "Treating physician, pulmonology"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain; charset=utf-8",
+              "data": "Q0xJTklDIFZJU0lUIE5PVEUKRGF0ZTogMjAyNi0wNC0xMQpQYXRpZW50OiBwdC1PLUUyLTAyICg1NS15ZWFyLW9sZCBtYWxlKQpBdXRob3I6IFRyZWF0aW5nIHBoeXNpY2lhbiwgcHVsbW9ub2xvZ3kKCkNoaWVmIENvbXBsYWludDoKClRoZSBwYXRpZW50IHByZXNlbnRzIGZvciBldmFsdWF0aW9uIG9mIGNocm9uaWMgb2JzdHJ1Y3RpdmUgcHVsbW9uYXJ5IGRpc2Vhc2Ugd2l0aCBzaG9ydG5lc3Mgb2YgYnJlYXRoIG9uIGV4ZXJ0aW9uLgoKSGlzdG9yeSBvZiBQcmVzZW50IElsbG5lc3M6CgpUaGUgcGF0aWVudCBpcyBhIDU1LXllYXItb2xkIG1hbGUgd2l0aCBjaHJvbmljIG9ic3RydWN0aXZlIHB1bG1vbmFyeSBkaXNlYXNlIHdobyByZXBvcnRzIGV4cGVyaWVuY2luZyBzaG9ydG5lc3Mgb2YgYnJlYXRoIHdpdGggZXhlcnRpb24uIFRoZSBwYXRpZW50IHNlZWtzIGV2YWx1YXRpb24gZm9yIHBvc3NpYmxlIGhvbWUgb3h5Z2VuIHRoZXJhcHkuIFRoZSB0cmVhdGluZyBwaHlzaWNpYW4gaGFzIGFzc2Vzc2VkIHRoZSBwYXRpZW50J3MgY2xpbmljYWwgc3RhdHVzIGFuZCByZXNwaXJhdG9yeSBzeW1wdG9tcy4KClBoeXNpY2FsIEV4YW1pbmF0aW9uOgoKR2VuZXJhbCBleGFtaW5hdGlvbiBwZXJmb3JtZWQuIEx1bmdzIGF1c2N1bHRhdGVkLgoKQXNzZXNzbWVudDoKCkNocm9uaWMgb2JzdHJ1Y3RpdmUgcHVsbW9uYXJ5IGRpc2Vhc2Ugd2l0aCBleGVydGlvbmFsIGR5c3BuZWEuIFRoZSBwYXRpZW50IGlzIGJlaW5nIGV2YWx1YXRlZCBmb3IgcG90ZW50aWFsIGhvbWUgb3h5Z2VuIHRoZXJhcHkgY2FuZGlkYWN5LgoKUGxhbjoKClRoZSB0cmVhdGluZyBwaHlzaWNpYW4gaGFzIG9yZGVyZWQgYXJ0ZXJpYWwgYmxvb2QgZ2FzIHRlc3RpbmcgYW5kIHJlc3RpbmcgcHVsc2Ugb3hpbWV0cnkgYXQgcmVzdCBvbiByb29tIGFpciB0byBiZSBwZXJmb3JtZWQgYXQgdGhlIGhvc3BpdGFsIGxhYm9yYXRvcnkuIFRoZXNlIHRlc3RzIHdpbGwgYmUgY29uZHVjdGVkIHRvIGZ1cnRoZXIgZXZhbHVhdGUgdGhlIHBhdGllbnQncyBveHlnZW5hdGlvbiBzdGF0dXMgYW5kIGd1aWRlIHJlY29tbWVuZGF0aW9ucyByZWdhcmRpbmcgaG9tZSBveHlnZW4gdGhlcmFweS4gUmVzdWx0cyB3aWxsIGJlIHJlcG9ydGVkIHNlcGFyYXRlbHkuCgpUaGUgcGF0aWVudCB3aWxsIGZvbGxvdyB1cCB3aXRoIHRoZSB0cmVhdGluZyBwaHlzaWNpYW4gb25jZSB0ZXN0aW5nIGlzIGNvbXBsZXRlIHRvIGRpc2N1c3MgZmluZGluZ3MgYW5kIG5leHQgc3RlcHMgaW4gbWFuYWdlbWVudC4K"
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/enc-O-E2-02-visit"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/DocumentReference/doc-O-E2-02-abg",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "doc-O-E2-02-abg",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11502-2",
+              "display": "Laboratory report"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-O-E2-02"
+        },
+        "date": "2026-04-15T12:00:00Z",
+        "author": [
+          {
+            "reference": "Organization/org-hospital",
+            "display": "Hospital clinical laboratory"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain; charset=utf-8",
+              "data": "QVJURVJJQUwgQkxPT0QgR0FTIFJFUE9SVApEYXRlOiAyMDI2LTA0LTE1ClBhdGllbnQ6IHB0LU8tRTItMDIgKDU1LXllYXItb2xkIG1hbGUpCkF1dGhvcjogSG9zcGl0YWwgY2xpbmljYWwgbGFib3JhdG9yeQoKU3BlY2ltZW4gQ29sbGVjdGlvbjoKCkFydGVyaWFsIGJsb29kIGdhcyBzcGVjaW1lbiB3YXMgZHJhd24gYXQgcmVzdCB3aGlsZSB0aGUgcGF0aWVudCBicmVhdGhlZCByb29tIGFpciB3aXRoIGFuIEZpTzIgb2YgMjElLgoKUmVzdWx0czoKCnBIOiA3LjQyClBhQ08yOiAzOSBtbSBIZwpQYU8yIDYyIG1tIEhnCkJpY2FyYm9uYXRlOiAyNSBtRXEvTAoKSW50ZXJwcmV0YXRpb246CgpUaGUgYXJ0ZXJpYWwgYmxvb2QgZ2FzIGRlbW9uc3RyYXRlcyBtaWxkbHkgcmVkdWNlZCBhcnRlcmlhbCBveHlnZW4gdGVuc2lvbiB3aGlsZSBicmVhdGhpbmcgcm9vbSBhaXIgYXQgcmVzdC4gVGhlIHBILCBQYUNPMiwgYW5kIGJpY2FyYm9uYXRlIGFyZSB3aXRoaW4gbm9ybWFsIGxpbWl0cy4KCkNsaW5pY2FsIEluZm9ybWF0aW9uOgoKVGhpcyB0ZXN0IHdhcyBvcmRlcmVkIGJ5IHRoZSBwYXRpZW50J3MgdHJlYXRpbmcgcGh5c2ljaWFuLiBUaGUgc3BlY2ltZW4gd2FzIGRyYXduIGFuZCBhbmFseXplZCBieSB0aGUgaG9zcGl0YWwgY2xpbmljYWwgbGFib3JhdG9yeSBpbiB0aGUgb3V0cGF0aWVudCBzZXR0aW5nLgo="
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/enc-O-E2-02-test"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/DocumentReference/doc-O-E2-02-oximetry",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "doc-O-E2-02-oximetry",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "urn:pa-agent:local",
+              "code": "oximetry-report",
+              "display": "Pulse oximetry report"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-O-E2-02"
+        },
+        "date": "2026-04-15T12:00:00Z",
+        "author": [
+          {
+            "reference": "Organization/org-hospital",
+            "display": "Hospital clinical laboratory"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain; charset=utf-8",
+              "data": "UFVMU0UgT1hJTUVUUlkgUkVQT1JUCkRhdGU6IDIwMjYtMDQtMTUKUGF0aWVudDogcHQtTy1FMi0wMiAoNTUteWVhci1vbGQgbWFsZSkKQXV0aG9yOiBIb3NwaXRhbCBjbGluaWNhbCBsYWJvcmF0b3J5CgpSZXN0aW5nIFB1bHNlIE94aW1ldHJ5IFJlcG9ydDoKClJlc3RpbmcgcHVsc2Ugb3hpbWV0cnkgd2FzIHBlcmZvcm1lZCB3aGlsZSB0aGUgcGF0aWVudCBicmVhdGhlZCByb29tIGFpciBhdCByZXN0LiBUaGUgdGVzdCB3YXMgb3JkZXJlZCBieSB0aGUgcGF0aWVudCdzIHRyZWF0aW5nIHBoeXNpY2lhbiBhbmQgcGVyZm9ybWVkIGJ5IHRoZSBob3NwaXRhbCBjbGluaWNhbCBsYWJvcmF0b3J5IG9uIGFuIG91dHBhdGllbnQgYmFzaXMuCgpNZWFzdXJlbWVudDoKClRoZSBwYXRpZW50J3Mgb3h5Z2VuIHNhdHVyYXRpb24gODclIHdhcyByZWNvcmRlZCB3aXRoIGEgaGVhcnQgcmF0ZSBvZiA5MSBiZWF0cyBwZXIgbWludXRlLgoKSW50ZXJwcmV0YXRpb246CgpUaGUgcmVzdWx0cyBpbmRpY2F0ZSBoeXBveGVtaWEuIFRoZSBveHlnZW4gc2F0dXJhdGlvbiBtZWFzdXJlbWVudCBvZiA4NyUgYXQgcmVzdCBvbiByb29tIGFpciByZXByZXNlbnRzIGEgYmVsb3ctbm9ybWFsIGZpbmRpbmcgYW5kIGlzIGNsaW5pY2FsbHkgc2lnbmlmaWNhbnQuIFRoaXMgZGVncmVlIG9mIG94eWdlbiBkZXNhdHVyYXRpb24gd2FycmFudHMgZnVydGhlciBldmFsdWF0aW9uIGFuZCBjb25zaWRlcmF0aW9uIG9mIHRoZXJhcGV1dGljIGludGVydmVudGlvbiBieSB0aGUgdHJlYXRpbmcgcGh5c2ljaWFuLgo="
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/enc-O-E2-02-test"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

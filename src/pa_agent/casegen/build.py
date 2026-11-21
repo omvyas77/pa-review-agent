@@ -27,7 +27,8 @@ import json
 import logging
 import random
 import sys
-from collections.abc import Iterable, Mapping
+import time
+from collections.abc import Callable, Iterable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -40,6 +41,7 @@ from pa_agent.casegen.notes import (
     AttemptHook,
     BedrockNoteWriter,
     GeneratedDocument,
+    GenerationError,
     NoteWriter,
     Prompt,
     generate_document,
@@ -206,20 +208,36 @@ def generate_notes(
     writer: NoteWriter,
     layout: Layout,
     max_cost_usd: float,
+    pause_s: float = 0.0,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> float:
     """Write, validate and save every pending note. Returns dollars spent.
 
     Stops before a call once spend reaches ``max_cost_usd`` (CLAUDE.md: no surprise spend).
     Each attempt is appended to the generation log (tokens and dollars, never the text).
+    ``pause_s`` spaces notes out to stay under a low per-minute model quota.
     """
     layout.root.mkdir(parents=True, exist_ok=True)
     attempts = AttemptLog(layout.generation_log, writer)
-    for plan, spec in pending:
+    failures: list[str] = []
+    for index, (plan, spec) in enumerate(pending):
+        if index and pause_s:
+            sleep(pause_s)
         if attempts.spent >= max_cost_usd:
             raise BuildError(f"spend cap ${max_cost_usd:.2f} reached after ${attempts.spent:.4f}")
         hook = attempts.hook(plan.case.case_id, spec.document_id)
-        generated = generate_document(spec, plan.patient_id, writer, on_attempt=hook)
+        try:
+            generated = generate_document(spec, plan.patient_id, writer, on_attempt=hook)
+        except GenerationError as error:
+            # Keep going: one stubborn note shouldn't block the other notes. A rerun retries it.
+            failures.append(str(error))
+            continue
         save_note(layout, plan.case.case_id, generated)
+    if failures:
+        raise BuildError(
+            f"{len(failures)} note(s) failed validation (spent ${attempts.spent:.4f}); rerun to "
+            "retry them:\n- " + "\n- ".join(failures)
+        )
     return attempts.spent
 
 
@@ -543,6 +561,9 @@ def main(argv: list[str] | None = None) -> int:
     generate.add_argument(
         "--limit", type=int, default=None, help="write at most N notes (a trial run; no assembly)"
     )
+    generate.add_argument(
+        "--pause", type=float, default=2.0, help="seconds between notes (low model quotas)"
+    )
     sub.add_parser("assemble", help="write bundles, labels, index and review sample (free)")
     args = parser.parse_args(argv)
     configure_json_logging()
@@ -576,7 +597,8 @@ def main(argv: list[str] | None = None) -> int:
             print("Stopped before any model call.")
             return 1
         chat = BedrockChat(make_bedrock_client(settings), model)
-        spent = generate_notes(pending, BedrockNoteWriter(chat, prompt), layout, args.max_cost)
+        writer = BedrockNoteWriter(chat, prompt)
+        spent = generate_notes(pending, writer, layout, args.max_cost, pause_s=args.pause)
         print(f"generated {len(pending)} notes for ${spent:.4f}")
     remaining = len(pending_documents(plans, layout))
     if remaining:

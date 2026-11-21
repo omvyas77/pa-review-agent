@@ -1,0 +1,14 @@
+CPAP TITRATION STUDY REPORT
+Date: 2026-05-16
+Patient: pt-X-2c-01 (47-year-old female)
+Author: Interpreting sleep physician, hospital sleep laboratory
+
+CPAP Titration Study Report
+
+Study Type: The patient underwent an in-laboratory CPAP titration study following completion of a prior diagnostic sleep study. This was a treatment study to determine optimal CPAP settings.
+
+Titration Results: During CPAP titration, pressure settings were systematically adjusted to identify the optimal therapeutic level. At the optimal pressure of 9 cm H2O, the residual AHI 3 events/hour was achieved, indicating an adequate therapeutic response.
+
+Clinical Impression: The CPAP titration study was successfully completed. The patient demonstrated appropriate response to positive airway pressure therapy at the tested pressure setting.
+
+Recommendation: CPAP therapy is recommended at a pressure setting of 9 cm H2O for ongoing treatment. The patient should obtain a CPAP device with this prescription and establish regular use as directed by the treating physician.

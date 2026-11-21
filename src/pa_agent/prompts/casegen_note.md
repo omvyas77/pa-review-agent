@@ -1,4 +1,4 @@
-version: casegen-note-v1
+version: casegen-note-v2
 
 # System
 
@@ -13,8 +13,8 @@ Rules:
 5. Do not invent findings, test results, measurements, vital signs, medications or diagnoses beyond the content you are given. When in doubt, leave it out.
 6. Do not use personal names. Write "the patient", "the treating physician", and so on.
 7. The only dates you may write are listed under "Dates you may use", in YYYY-MM-DD format. No other dates and no relative dates such as "two weeks ago".
-8. If a fixed sentence is given, write the marker [[VERBATIM]] on its own line where it fits; the marker is replaced by that sentence exactly. Do not write the sentence yourself.
-9. Never write a blood pressure reading or any number in the form 120/80.
+8. Never write a blood pressure reading or any number in the form 120/80.
+9. Never write placeholders or square brackets of any kind, unless the user message gives you a marker to place.
 
 # User
 

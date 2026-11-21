@@ -1,0 +1,9 @@
+{
+  "doc-X-3-03-visit": {
+    "spec_sha256": "296b20c6008c4a07ab121593ae6c83066908fcad1d22869ecd905dbd5bd940fd",
+    "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "prompt_version": "casegen-note-v2",
+    "attempts": 1,
+    "cost_usd": 0.002085
+  }
+}

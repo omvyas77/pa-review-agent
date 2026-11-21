@@ -1,0 +1,23 @@
+ARTERIAL BLOOD GAS REPORT
+Date: 2026-04-15
+Patient: pt-O-E2-02 (55-year-old male)
+Author: Hospital clinical laboratory
+
+Specimen Collection:
+
+Arterial blood gas specimen was drawn at rest while the patient breathed room air with an FiO2 of 21%.
+
+Results:
+
+pH: 7.42
+PaCO2: 39 mm Hg
+PaO2 62 mm Hg
+Bicarbonate: 25 mEq/L
+
+Interpretation:
+
+The arterial blood gas demonstrates mildly reduced arterial oxygen tension while breathing room air at rest. The pH, PaCO2, and bicarbonate are within normal limits.
+
+Clinical Information:
+
+This test was ordered by the patient's treating physician. The specimen was drawn and analyzed by the hospital clinical laboratory in the outpatient setting.

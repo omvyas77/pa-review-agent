@@ -1,0 +1,18 @@
+HOSPITAL DISCHARGE SUMMARY
+Date: 2026-04-06
+Patient: pt-O-A1-02 (53-year-old male)
+Author: Attending hospitalist (treating physician)
+
+HOSPITAL COURSE:
+
+The patient was admitted on 2026-04-01 for an exacerbation of chronic obstructive pulmonary disease. During the hospital stay, the patient was treated with bronchodilators and corticosteroids. The patient's respiratory status improved with treatment.
+
+An arterial blood gas at rest on room air was obtained on 2026-04-05. Results of this study are reported separately.
+
+DISCHARGE DIAGNOSIS:
+
+Exacerbation of chronic obstructive pulmonary disease.
+
+DISCHARGE PLAN:
+
+The patient is discharged home on 2026-04-06 in stable condition. The treating physician orders home oxygen for use at home. The patient has been instructed on the use of prescribed medications including bronchodilators and corticosteroids. The patient is to follow up with the treating physician within one week of discharge. The patient is advised to seek immediate medical attention if experiencing increased shortness of breath, chest pain, or other acute symptoms.

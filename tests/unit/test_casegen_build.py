@@ -25,7 +25,8 @@ from pa_agent.casegen.build import (
     make_plans,
     pending_documents,
 )
-from pa_agent.casegen.notes import load_prompt
+from pa_agent.casegen.documents import DocumentSpec
+from pa_agent.casegen.notes import Draft, load_prompt
 from pa_agent.casegen.overlay import CasePlan
 from pa_agent.casegen.timeline import case_rng, make_timeline
 from pa_agent.config import load_models
@@ -188,3 +189,35 @@ def test_case_charts_load_into_the_warehouse(built: Layout, tmp_path: Path) -> N
         assert ahi.value_num == 6.0
     finally:
         warehouse.close()
+
+
+def test_notes_are_spaced_out_when_asked(plans: list[CasePlan], tmp_path: Path) -> None:
+    pauses: list[float] = []
+    pending = pending_documents(plans[:2], Layout(tmp_path))
+    generate_notes(
+        pending, TemplateWriter(), Layout(tmp_path), 5.0, pause_s=2.0, sleep=pauses.append
+    )
+    assert pauses == [2.0] * (len(pending) - 1)  # no pause before the first note
+
+
+class FailsOne(TemplateWriter):
+    """Valid notes, except one document that never passes validation."""
+
+    def __init__(self, bad_id: str) -> None:
+        super().__init__()
+        self.bad_id = bad_id
+
+    def write(self, spec: DocumentSpec, feedback: list[str]) -> Draft:
+        if spec.document_id == self.bad_id:
+            return Draft(body="Too short.")
+        return super().write(spec, feedback)
+
+
+def test_one_failing_note_does_not_stop_the_others(plans: list[CasePlan], tmp_path: Path) -> None:
+    layout = Layout(tmp_path)
+    pending = pending_documents(plans[:3], layout)
+    bad = pending[0][1].document_id
+    with pytest.raises(BuildError, match=f"(?s)1 note\\(s\\) failed validation.*{bad}"):
+        generate_notes(pending, FailsOne(bad), layout, 5.0)
+    # Every other note was saved; only the failing one is still pending.
+    assert [spec.document_id for _, spec in pending_documents(plans[:3], layout)] == [bad]

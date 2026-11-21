@@ -1,0 +1,16 @@
+PULSE OXIMETRY REPORT
+Date: 2026-08-30
+Patient: pt-O-E1-04 (74-year-old female)
+Author: Hospital clinical laboratory
+
+Resting Pulse Oximetry Report:
+
+Resting pulse oximetry was performed on the patient while breathing room air at rest. The test was ordered by the patient's treating physician and was performed by the hospital clinical laboratory on an outpatient basis.
+
+Results:
+
+The oxygen saturation 89% was measured at rest on room air. Heart rate was 91 beats per minute.
+
+Interpretation:
+
+The measured oxygen saturation at rest on room air is consistent with hypoxemia. The result is abnormal and indicates reduced oxygen saturation in the patient's blood.

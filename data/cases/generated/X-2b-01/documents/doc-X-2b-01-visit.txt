@@ -1,0 +1,28 @@
+CLINIC VISIT NOTE
+Date: 2026-08-25
+Patient: pt-X-2b-01 (51-year-old female)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Shortness of breath on exertion.
+
+History of Present Illness:
+
+The patient is a 51-year-old female with chronic obstructive pulmonary disease presenting for evaluation for home oxygen therapy. She reports experiencing shortness of breath with exertion during her daily activities. The treating physician has assessed her clinical status and respiratory function to determine the appropriateness of home oxygen therapy.
+
+Physical Examination:
+
+The patient was examined in the office today. Resting pulse oximetry on room air was performed and the result is reported separately.
+
+Assessment:
+
+The patient has chronic obstructive pulmonary disease with dyspnea on exertion. Based on today's clinical evaluation, home oxygen therapy is being considered.
+
+Plan:
+
+Home oxygen therapy is recommended for the patient. The patient will require instruction on the proper use and care of home oxygen equipment.
+
+Once home oxygen is started, titrate it to keep the oxygen saturation between 88 and 92%.
+
+The patient should follow up with the treating physician to monitor response to therapy and to assess for any complications or need for adjustment of the oxygen prescription.

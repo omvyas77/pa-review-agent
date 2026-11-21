@@ -1,0 +1,24 @@
+CLINIC VISIT NOTE
+Date: 2026-08-19
+Patient: pt-C-P1-02 (72-year-old female)
+Author: Treating physician, internal medicine
+
+Reason for Visit:
+
+The patient presents for clinical evaluation by the treating physician for suspected obstructive sleep apnea.
+
+History of Present Illness:
+
+The patient reports loud habitual snoring and pauses in breathing during sleep, as witnessed by a household member. The patient reports excessive daytime sleepiness.
+
+Physical Examination:
+
+Examination of body habitus reveals an obese habitus. Neck examination shows a short, thick neck. Upper airway examination reveals a narrowed oropharyngeal airway with mild tonsillar enlargement and a posteriorly positioned soft palate.
+
+Assessment:
+
+Suspected obstructive sleep apnea based on clinical presentation of snoring, witnessed apneic episodes, and excessive daytime sleepiness.
+
+Plan:
+
+A diagnostic sleep test will be ordered to confirm the diagnosis of obstructive sleep apnea. The patient will be instructed on the use of continuous positive airway pressure therapy and a CPAP device will be requested. Follow-up will be arranged after completion of diagnostic testing to review results and optimize therapy.

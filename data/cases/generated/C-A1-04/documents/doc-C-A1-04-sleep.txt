@@ -1,0 +1,24 @@
+SLEEP STUDY REPORT
+Date: 2026-04-22
+Patient: pt-C-A1-04 (32-year-old female)
+Author: Interpreting sleep physician, sleep center home testing program
+
+Study Type and Indication:
+
+A Type IV home sleep apnea test was performed as a diagnostic study on 2026-04-22. The study was indicated due to suspected obstructive sleep apnea, with clinical presentation of snoring and witnessed apneas.
+
+Technical Summary:
+
+The recording demonstrated adequate signal quality and sufficient recording time for analysis. The device recorded 4 channels during the study.
+
+Results:
+
+The apnea-hypopnea index measured AHI 31 events/hour, consistent with severe obstructive sleep apnea.
+
+Impression:
+
+Severe obstructive sleep apnea.
+
+Recommendation:
+
+Clinical correlation by the treating physician is recommended.

@@ -1,0 +1,18 @@
+PULSE OXIMETRY REPORT
+Date: 2026-04-30
+Patient: pt-O-A2-02 (58-year-old male)
+Author: Hospital clinical laboratory
+
+Resting Pulse Oximetry Report
+
+Clinical History:
+The patient is a 58-year-old male who underwent resting pulse oximetry testing ordered by the patient's treating physician.
+
+Test Performed:
+Resting pulse oximetry was performed while the patient breathed room air at rest. The study was conducted at the hospital clinical laboratory on an outpatient basis.
+
+Results:
+The oxygen saturation 85% was recorded. Heart rate was 77 beats per minute.
+
+Interpretation:
+The resting pulse oximetry study demonstrates hypoxemia on room air at rest. The measured oxygen saturation is reduced and indicates impaired oxygenation in the patient at rest while breathing room air.

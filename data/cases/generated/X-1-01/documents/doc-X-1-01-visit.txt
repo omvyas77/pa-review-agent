@@ -1,0 +1,28 @@
+CLINIC VISIT NOTE
+Date: 2026-05-07
+Patient: pt-X-1-01 (44-year-old male)
+Author: Treating physician, internal medicine
+
+Chief Complaint:
+
+Evaluation for suspected obstructive sleep apnea.
+
+History of Present Illness:
+
+The patient is a 44-year-old male presenting for clinical evaluation by the treating physician. The patient reports loud habitual snoring. A household member has witnessed pauses in breathing during sleep. The patient seeks evaluation to determine the cause of these sleep-related symptoms.
+
+Physical Examination:
+
+General: The patient has a large body habitus.
+
+Neck: Examination of the neck reveals increased circumference.
+
+Oropharynx and Upper Airway: The soft palate is elongated. Palatal tissue appears edematous. The uvula is enlarged. The lateral pharyngeal walls are narrowed. Tonsils are enlarged bilaterally. The tongue is large and positioned posteriorly.
+
+Assessment:
+
+Suspected obstructive sleep apnea based on clinical presentation and physical examination findings consistent with upper airway obstruction.
+
+Plan:
+
+A diagnostic sleep test has been ordered to evaluate for obstructive sleep apnea and to assess the severity of the condition. The patient will be scheduled for the study. Results will guide further management and treatment recommendations.

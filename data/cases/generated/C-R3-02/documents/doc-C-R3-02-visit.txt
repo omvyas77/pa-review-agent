@@ -1,0 +1,24 @@
+CLINIC VISIT NOTE
+Date: 2026-05-26
+Patient: pt-C-R3-02 (45-year-old male)
+Author: Treating physician, internal medicine
+
+Reason for Visit:
+
+The patient presents for clinical evaluation by the treating physician for suspected obstructive sleep apnea.
+
+History of Present Illness:
+
+The patient reports loud habitual snoring and pauses in breathing during sleep, as witnessed by a household member. The patient also reports excessive daytime sleepiness. A diagnostic sleep test was completed prior to this visit, with results filed separately.
+
+Physical Examination:
+
+General examination reveals body habitus consistent with increased neck circumference. Neck examination shows mild soft tissue hypertrophy. Upper airway examination demonstrates mild palatal edema and posterior pharyngeal narrowing.
+
+Assessment:
+
+The patient has obstructive sleep apnea based on clinical presentation and diagnostic testing completed prior to this visit.
+
+Plan:
+
+CPAP therapy will be initiated. The patient has been educated on the use and care of CPAP equipment. The patient is instructed to begin therapy and will be seen to assess tolerance and adherence to treatment.

@@ -1,0 +1,26 @@
+CLINIC VISIT NOTE
+Date: 2026-08-16
+Patient: pt-O-A3-01 (79-year-old female)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Shortness of breath on exertion and evaluation for home oxygen therapy.
+
+History of Present Illness:
+
+The patient is a 79-year-old female with chronic obstructive pulmonary disease presenting with shortness of breath that occurs with exertion. The treating physician performed an evaluation to determine the patient's candidacy for home oxygen therapy. The patient reports progressive dyspnea with activity over recent months.
+
+Physical Examination:
+
+On examination, the patient was found to have dependent edema suggesting congestive heart failure. General appearance and other pertinent findings were documented. Cardiovascular and pulmonary systems were assessed.
+
+Assessment:
+
+The patient has chronic obstructive pulmonary disease with exertional dyspnea. Physical examination findings are consistent with volume overload.
+
+Plan:
+
+The treating physician has ordered an arterial blood gas at rest on room air to be obtained at the hospital laboratory. This test will help guide further management and determination of oxygen therapy candidacy. The results will be reported separately once available from the laboratory.
+
+The patient was counseled regarding the evaluation process and next steps in care.

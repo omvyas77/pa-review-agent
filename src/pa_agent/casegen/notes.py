@@ -28,7 +28,9 @@ from pa_agent.llm.bedrock import BedrockChat, Usage
 PROMPT_PATH = REPO_ROOT / "src" / "pa_agent" / "prompts" / "casegen_note.md"
 MAX_ATTEMPTS = 3
 TEMPERATURE = 0.7  # BUILD_PLAN Phase 2: variety across 135 documents
-MAX_TOKENS = 1200  # 350 words is about 470 tokens; leaves room, caps cost
+# 350 words is about 470 tokens. Bedrock reserves max_tokens against the per-minute token
+# quota, so a tight cap also reduces throttling. Truncated drafts are rejected anyway.
+MAX_TOKENS = 900
 
 VERBATIM_WHERE = {
     "sleep_study_report": "as the very last line of the report, like a footer",
@@ -78,7 +80,8 @@ def render_prompt(prompt: Prompt, spec: DocumentSpec, feedback: list[str]) -> tu
     if spec.verbatim is not None:
         where = VERBATIM_WHERE.get(spec.kind, "on its own line")
         verbatim_block = (
-            f"\nFixed sentence: write the marker {PLACEHOLDER} {where}. It will be replaced by:\n"
+            f"\nFixed sentence: write the marker {PLACEHOLDER} exactly once, {where}. Code "
+            f"replaces the marker with this sentence, so do not write the sentence yourself:\n"
             f'"{spec.verbatim}"\n'
         )
     feedback_block = ""

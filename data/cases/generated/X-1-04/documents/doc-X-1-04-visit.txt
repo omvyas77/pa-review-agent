@@ -1,0 +1,30 @@
+CLINIC VISIT NOTE
+Date: 2026-05-19
+Patient: pt-X-1-04 (61-year-old female)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Evaluation for home oxygen therapy.
+
+History of Present Illness:
+
+The patient is a 61-year-old female presenting for evaluation of chronic obstructive pulmonary disease with shortness of breath on exertion. The patient reports progressive dyspnea with minimal physical activity. She describes difficulty with ambulation and activities of daily living due to respiratory symptoms. The treating physician is evaluating the patient for home oxygen therapy based on clinical presentation and symptomatology.
+
+Past Medical History:
+
+The patient has chronic obstructive pulmonary disease and pulmonary hypertension.
+
+Physical Examination:
+
+Lungs: Decreased breath sounds bilaterally. No acute respiratory distress noted at rest.
+
+Cardiovascular: Regular rate and rhythm. No murmurs appreciated.
+
+Assessment:
+
+The patient presents with chronic obstructive pulmonary disease and pulmonary hypertension. She is experiencing significant dyspnea on exertion that is limiting her functional capacity. Clinical evaluation supports consideration of home oxygen therapy to address symptomatic hypoxemia and improve exercise tolerance.
+
+Plan:
+
+Home oxygen therapy is recommended based on clinical symptoms and examination findings consistent with hypoxemia. The patient will be referred for home oxygen setup and initiation. The patient should follow up with the treating physician in two weeks to assess tolerance and response to therapy. Continued monitoring of respiratory status is warranted.

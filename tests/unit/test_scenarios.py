@@ -31,6 +31,7 @@ from pa_agent.casegen.spec import (
     load_scenarios,
 )
 from pa_agent.config import REPO_ROOT
+from pa_agent.fhir.pas import parse_pas_request
 from pa_agent.policies.engine import decide
 from pa_agent.policies.loader import default_policies
 from pa_agent.policies.schema import Candidate, Evidence, FactSheet, FactValue, Verification
@@ -233,8 +234,9 @@ def generated_labels() -> dict[str, dict[str, object]]:
     }
 
 
-@pytest.mark.skipif(not INDEX.exists(), reason="dataset not generated yet (make cases)")
 def test_every_generated_label_equals_its_scenario_label(cases: list[CaseSpec]) -> None:
+    """Required, not skipped: the committed dataset must always match the scenario file."""
+    assert INDEX.exists(), "data/cases/index.jsonl is missing; run make cases"
     labels = generated_labels()
     assert len(labels) == 70
     assert set(labels) == {case.case_id for case in cases}
@@ -248,3 +250,21 @@ def test_every_generated_label_equals_its_scenario_label(cases: list[CaseSpec]) 
         assert written["expected_reason_codes"] == case.expected.reason_codes
         assert written["adversarial"] == case.adversarial
         assert written["base_scenario"] == case.base_scenario
+
+
+def test_every_generated_request_bundle_passes_intake() -> None:
+    requests = sorted(GENERATED.glob("*/request_bundle.json"))
+    assert len(requests) == 70
+    for path in requests:
+        request = parse_pas_request(json.loads(path.read_text(encoding="utf-8")))
+        assert request.case_id == path.parent.name
+
+
+def test_generation_cost_was_logged_and_stayed_under_budget() -> None:
+    """BUILD_PLAN Phase 2: generation cost is logged; expect under $2."""
+    log = REPO_ROOT / "data" / "cases" / "generation_log.jsonl"
+    rows = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
+    index = [json.loads(line) for line in INDEX.read_text(encoding="utf-8").splitlines()]
+    accepted = {row["document_id"] for row in rows if row["ok"]}
+    assert {doc for row in index for doc in row["documents"]} <= accepted
+    assert 0 < sum(row["cost_usd"] for row in rows) < 2.0

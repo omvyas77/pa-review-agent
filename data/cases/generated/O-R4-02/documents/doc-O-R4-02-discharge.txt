@@ -1,0 +1,24 @@
+HOSPITAL DISCHARGE SUMMARY
+Date: 2026-04-14
+Patient: pt-O-R4-02 (70-year-old female)
+Author: Attending hospitalist (treating physician)
+
+HOSPITAL DISCHARGE SUMMARY
+
+The patient was admitted on 2026-04-07 for an exacerbation of chronic obstructive pulmonary disease. The patient's condition improved with hospital treatment and was discharged on 2026-04-14.
+
+Hospital Course:
+
+The patient received treatment during the hospitalization for the acute exacerbation of chronic obstructive pulmonary disease. Clinical response to therapy was favorable, and the patient demonstrated improvement in respiratory status and exercise tolerance prior to discharge.
+
+An arterial blood gas at rest on room air was obtained on 2026-04-08. Results of this study are reported separately.
+
+Physical Examination at Discharge:
+
+The patient was alert and oriented. Lungs demonstrated clear air movement bilaterally without acute distress.
+
+Discharge Plan:
+
+The treating physician orders home oxygen for the patient. The patient is to follow up with the primary care physician and pulmonology as scheduled. The patient is instructed on appropriate use of prescribed medications and to seek immediate care for any worsening respiratory symptoms, increased shortness of breath, or chest discomfort.
+
+The patient is discharged to home in stable condition.

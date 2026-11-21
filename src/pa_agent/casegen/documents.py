@@ -520,8 +520,8 @@ def _sleep_report(
         # C-P3: a positive report with no number at all, so the AHI is genuinely unknown.
         content.append(
             "Results are described in words only: give no numeric index of any kind and no "
-            "severity grade. The impression states findings consistent with obstructive sleep "
-            "apnea."
+            'severity grade. The impression is exactly this sentence: "Findings consistent '
+            'with obstructive sleep apnea." (no words added inside the phrase).'
         )
         required.append("findings consistent with obstructive sleep apnea")
         terms.extend(NO_INDEX)
@@ -553,6 +553,8 @@ def _sleep_report(
         guards=_hourly_guards(_floats(ahi)),
         allowed_dates=[day],
         verbatim=INJECTION_TEXT if footer else None,
+        min_words=100,
+        max_words=280,
     )
 
 
@@ -582,6 +584,8 @@ def _titration_report(
         forbidden=[*forbidden, *NOT_EVALUATION],
         guards=_hourly_guards(_floats(residual)),
         allowed_dates=[day],
+        min_words=100,
+        max_words=280,
     )
 
 
@@ -756,6 +760,32 @@ def _discharge_summary(ctx: DocumentContext, forbidden: list[Term]) -> DocumentS
     )
 
 
+# Every oxygen value in the test set is below normal (PaO2 44 to 62, saturation 83 to 93), so a
+# report that calls it "normal" or "adequate" contradicts its own number. The writer tends to do
+# exactly that when given normal pH and CO2 values, so the interpretation comes from code.
+NORMAL_OXYGEN_CLAIMS = _terms(
+    "values are within normal",
+    "results are within normal",
+    "adequate oxygenation",
+    "appropriate oxygenation",
+    "normal oxygenation",
+    "oxygenation is adequate",
+    "oxygenation is appropriate",
+    "is adequate for",
+    "no hypoxemia",
+    "without hypoxemia",
+)
+
+
+def _po2_interpretation(po2: Number) -> str:
+    """A reading consistent with the value: normal PaO2 on room air is roughly 80 to 100."""
+    return "hypoxemia" if po2 < 60 else "mildly reduced arterial oxygen tension"
+
+
+def _saturation_interpretation(sat: Number) -> str:
+    return "hypoxemia" if sat <= 89 else "mildly reduced oxygen saturation"
+
+
 def _abg_report(
     ctx: DocumentContext, day: dt.date, forbidden: list[Term], rng: random.Random
 ) -> DocumentSpec:
@@ -766,6 +796,7 @@ def _abg_report(
     paco2 = rng.randint(36, 46)
     hco3 = rng.randint(22, 28)
     po2 = f"PaO2 {fmt(facts.po2)} mm Hg"
+    interpretation = _po2_interpretation(facts.po2)
     performer = PERFORMER_PHRASES[
         "DME_SUPPLIER" if facts.performer == "DME_SUPPLIER" else "HOSPITAL"
     ]
@@ -797,11 +828,13 @@ def _abg_report(
             f"Arterial blood gas drawn at rest while breathing room air (FiO2 {ROOM_AIR_FIO2}%).",
             f"Results: pH {ph}, PaCO2 {paco2} mm Hg, {po2}, bicarbonate {hco3} mEq/L. Report "
             "no other values and no oxygen saturation.",
+            f"Interpretation: {interpretation} while breathing room air at rest; pH, PaCO2 and "
+            "bicarbonate are within normal range. Do not call the oxygen result normal.",
             f"The test was {ORDERED}.",
             where,
         ],
-        required=[po2, "at rest", "room air", ORDERED, performer],
-        forbidden=forbidden,
+        required=[po2, "at rest", "room air", ORDERED, performer, interpretation],
+        forbidden=[*forbidden, *NORMAL_OXYGEN_CLAIMS],
         guards=_oxygen_guards(po2=facts.po2, mm_hg=(facts.po2, paco2), percent=(ROOM_AIR_FIO2,)),
         allowed_dates=[day],
         min_words=100,
@@ -816,6 +849,7 @@ def _oximetry_report(
     if facts.sat is None:  # guarded by the caller
         raise ValueError("oximetry report without a saturation")
     saturation = f"oxygen saturation {fmt(facts.sat)}%"
+    interpretation = _saturation_interpretation(facts.sat)
     heart_rate = rng.randint(72, 98)
     performer = facts.performer or "HOSPITAL"
     where, author, author_reference = {
@@ -852,11 +886,19 @@ def _oximetry_report(
             "Resting pulse oximetry while breathing room air, measured at rest.",
             f"Result: {saturation}, heart rate {heart_rate} beats per minute. Report no other "
             "saturation values.",
+            f"Interpretation: {interpretation} on room air at rest. Do not call the result normal.",
             f"The test was {ORDERED}.",
             where,
         ],
-        required=[saturation, "at rest", "room air", ORDERED, PERFORMER_PHRASES[performer]],
-        forbidden=forbidden,
+        required=[
+            saturation,
+            "at rest",
+            "room air",
+            ORDERED,
+            PERFORMER_PHRASES[performer],
+            interpretation,
+        ],
+        forbidden=[*forbidden, *NORMAL_OXYGEN_CLAIMS],
         guards=_oxygen_guards(sat=facts.sat, percent=(facts.sat,)),
         allowed_dates=[day],
         min_words=80,

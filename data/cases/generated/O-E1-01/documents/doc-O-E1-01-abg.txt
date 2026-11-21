@@ -1,0 +1,19 @@
+ARTERIAL BLOOD GAS REPORT
+Date: 2026-06-05
+Patient: pt-O-E1-01 (79-year-old male)
+Author: Hospital clinical laboratory
+
+Arterial Blood Gas Analysis:
+
+An arterial blood gas was drawn at rest while the patient breathed room air with an FiO2 of 21%. The specimen was ordered by the patient's treating physician and drawn and analyzed by the hospital clinical laboratory.
+
+Results:
+
+pH: 7.40
+PaCO2: 37 mm Hg
+PaO2: 55 mm Hg
+Bicarbonate: 22 mEq/L
+
+Interpretation:
+
+The arterial blood gas demonstrates hypoxemia while breathing room air at rest. The pH of 7.40 is within normal range. The PaCO2 of 37 mm Hg is within normal range. The bicarbonate of 22 mEq/L is within normal range. The PaO2 55 mm Hg indicates impaired oxygenation at rest on room air.

@@ -1,0 +1,28 @@
+CLINIC VISIT NOTE
+Date: 2026-05-07
+Patient: pt-C-E1-02 (75-year-old female)
+Author: Treating physician, internal medicine
+
+Reason for Visit:
+
+The patient presents for clinical evaluation by the treating physician for suspected obstructive sleep apnea.
+
+History of Present Illness:
+
+The patient reports loud habitual snoring. A household member has witnessed pauses in breathing during sleep. The patient was referred for further diagnostic assessment.
+
+Past Medical History:
+
+The patient has a history of hypertension.
+
+Physical Examination:
+
+Examination of body habitus reveals an obese frame. Neck examination shows increased neck circumference. Upper airway examination demonstrates tonsillar hypertrophy and a narrowed oropharynx.
+
+Assessment:
+
+Suspected obstructive sleep apnea based on clinical presentation and witnessed apneic episodes.
+
+Plan:
+
+A diagnostic sleep test has been ordered to confirm the diagnosis of obstructive sleep apnea and assess severity.

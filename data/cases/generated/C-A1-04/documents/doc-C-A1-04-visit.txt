@@ -1,0 +1,24 @@
+CLINIC VISIT NOTE
+Date: 2026-03-25
+Patient: pt-C-A1-04 (32-year-old female)
+Author: Treating physician, internal medicine
+
+Reason for Visit:
+
+The patient presents for clinical evaluation by the treating physician for suspected obstructive sleep apnea.
+
+History of Present Illness:
+
+The patient reports a long-standing history of loud habitual snoring. A household member has witnessed pauses in breathing during sleep on multiple occasions. These events have prompted the current evaluation.
+
+Physical Examination:
+
+Examination reveals an overweight body habitus. Neck circumference is noted to be increased. Intraoral examination shows a narrowed oropharynx with an elongated soft palate. The posterior pharyngeal wall appears edematous. Tonsils are present and mildly enlarged. No other abnormal findings are documented on examination.
+
+Assessment:
+
+Suspected obstructive sleep apnea based on clinical presentation and collateral history from a household member.
+
+Plan:
+
+The patient will be referred for a diagnostic sleep test to confirm the diagnosis of obstructive sleep apnea and assess severity. This study will guide further management decisions. Results and recommendations will be discussed with the patient upon completion of testing.

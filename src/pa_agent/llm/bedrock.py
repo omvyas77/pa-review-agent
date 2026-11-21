@@ -8,9 +8,11 @@ Design choices:
 * **The client is injected.** Business code never creates a boto3 client; tests pass a fake
   with a ``converse`` method, so unit tests never touch the network.
 * **``max_tokens`` is required** on every call (CLAUDE.md): no call can run away on cost.
-* **Retries live in botocore**, configured in ``make_bedrock_client``: "standard" retry mode
-  backs off exponentially with jitter on throttling, 5xx errors and timeouts. A second retry
-  layer on top would multiply attempts. Errors that retrying can't fix (access denied, a bad
+* **Retries live in botocore**, configured in ``make_bedrock_client``: "adaptive" retry mode
+  backs off exponentially with jitter on throttling, 5xx errors and timeouts, and also slows
+  the client down after a throttle (a client-side rate limiter), which a new account with a
+  low requests-per-minute quota needs. A second retry layer on top would multiply attempts.
+  Throttled calls are not billed. Errors that retrying can't fix (access denied, a bad
   model id) propagate to the caller unchanged.
 * **Cost is computed per call** from ``config/models.yaml`` prices, so every log line and
   eval row carries dollars, not just tokens.
@@ -142,7 +144,7 @@ def make_bedrock_client(settings: Settings) -> ConverseClient:
     from botocore.config import Config
 
     config = Config(
-        retries={"mode": "standard", "total_max_attempts": 4},
+        retries={"mode": "adaptive", "total_max_attempts": 10},
         connect_timeout=5,
         read_timeout=90,
     )

@@ -1,0 +1,28 @@
+CLINIC VISIT NOTE
+Date: 2026-04-07
+Patient: pt-C-A3-02 (36-year-old female)
+Author: Treating physician, internal medicine
+
+Chief Complaint:
+
+Clinical evaluation for suspected obstructive sleep apnea.
+
+History of Present Illness:
+
+The patient presents to the clinic for evaluation of suspected obstructive sleep apnea. She reports loud habitual snoring. A household member has witnessed pauses in breathing during sleep. The patient seeks clinical assessment of these sleep-related symptoms.
+
+Past Medical History:
+
+The patient has a significant history of ischemic heart disease.
+
+Physical Examination:
+
+General examination reveals body habitus consistent with increased neck circumference. Neck examination shows mild soft tissue prominence. Upper airway examination reveals a narrowed oropharyngeal space with mild tonsillar enlargement. The uvula is midline. No acute findings are noted on inspection of the oral cavity.
+
+Assessment:
+
+The patient is a 36-year-old female presenting with clinical features concerning for obstructive sleep apnea, including loud habitual snoring and witnessed breathing pauses during sleep. Given her significant past medical history of ischemic heart disease, further diagnostic evaluation is warranted to assess for the presence and severity of obstructive sleep apnea.
+
+Plan:
+
+A diagnostic sleep test is ordered to evaluate for obstructive sleep apnea and to guide further management. The patient will be provided with instructions for scheduling and preparation. Results will be reviewed with the patient at a follow-up visit, and recommendations for treatment will be discussed based on the findings.

@@ -225,3 +225,23 @@ def test_noise_cases_get_42_clean_notes_dated_before_the_case(plans: dict[str, C
         assert len(plan.noise) == 42
         assert all(note.date[:10] < plan.timeline.first_event.isoformat() for note in plan.noise)
         assert not any("hypertension" in note.text or "Oxygen" in note.text for note in plan.noise)
+
+
+def test_oxygen_reports_interpret_their_value_and_never_call_it_normal(
+    plans: dict[str, CasePlan],
+) -> None:
+    """Found in the first generation run: blood gas reports called PaO2 48 'adequate'."""
+    seen = {}
+    for plan in plans.values():
+        for document in plan.documents:
+            if document.kind not in ("abg_report", "oximetry_report"):
+                continue
+            words = {term.text for term in document.forbidden}
+            assert {"adequate oxygenation", "values are within normal"} <= words
+            seen[document.document_id] = [
+                p for p in document.required if "hypox" in p or "mildly" in p
+            ]
+    assert seen["doc-O-A1-01-abg"] == ["hypoxemia"]  # PaO2 44
+    assert seen["doc-O-R2-01-abg"] == ["mildly reduced arterial oxygen tension"]  # PaO2 62
+    assert seen["doc-O-E1-04-oximetry"] == ["hypoxemia"]  # saturation 89
+    assert seen["doc-O-R2-02-oximetry"] == ["mildly reduced oxygen saturation"]  # saturation 92

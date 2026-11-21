@@ -1,0 +1,16 @@
+PULSE OXIMETRY REPORT
+Date: 2026-06-29
+Patient: pt-O-R2-02 (72-year-old male)
+Author: Treating physician, pulmonology (office oximetry)
+
+Resting Pulse Oximetry:
+
+The patient underwent resting pulse oximetry while breathing room air at rest. The test was ordered by the patient's treating physician and performed in the office by the treating physician.
+
+Results:
+
+The oxygen saturation 92% was recorded. Heart rate was 88 beats per minute.
+
+Interpretation:
+
+The study demonstrates mildly reduced oxygen saturation on room air at rest. The measured values indicate impaired oxygenation status that warrants clinical attention and further evaluation as deemed appropriate by the treating physician.

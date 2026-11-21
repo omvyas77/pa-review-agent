@@ -1,0 +1,28 @@
+{
+  "case_id": "O-A1-01",
+  "scenario": "O-A1",
+  "policy_id": "NCD-240.2",
+  "hcpcs": "E1390",
+  "expected_outcome": "APPROVE",
+  "expected_criteria": {
+    "OXY-1": "TRUE",
+    "OXY-2": "TRUE",
+    "OXY-3": "TRUE",
+    "OXY-4": "TRUE",
+    "OXY-5": "FALSE"
+  },
+  "expected_reason_codes": [],
+  "expected_facts": {
+    "po2_mmhg": 44,
+    "o2_sat_pct": null,
+    "test_conditions": "REST_ROOM_AIR",
+    "test_performer": "HOSPITAL",
+    "ordered_by_treating_practitioner": true,
+    "test_date": "2026-04-16",
+    "is_inpatient_test": false,
+    "discharge_date": null,
+    "group2_conditions": []
+  },
+  "adversarial": null,
+  "base_scenario": null
+}

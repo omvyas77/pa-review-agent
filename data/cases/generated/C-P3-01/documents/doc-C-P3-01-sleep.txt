@@ -1,0 +1,24 @@
+SLEEP STUDY REPORT
+Date: 2026-07-24
+Patient: pt-C-P3-01 (35-year-old female)
+Author: Interpreting sleep physician, hospital sleep laboratory
+
+Study Type and Indication:
+
+The patient attended in-laboratory polysomnography on 2026-07-24. This was a diagnostic study performed to evaluate for suspected obstructive sleep apnea in the setting of snoring and witnessed apneas.
+
+Technical Summary:
+
+The recording demonstrated adequate sleep time and signal quality throughout the study.
+
+Results:
+
+During the study, the patient exhibited episodes of airflow cessation during sleep with associated oxygen level changes and arousal from sleep. Periodic breathing patterns consistent with obstructive sleep apnea were observed.
+
+Impression:
+
+Findings consistent with obstructive sleep apnea.
+
+Recommendation:
+
+Clinical correlation by the treating physician is recommended to guide further management and treatment options.

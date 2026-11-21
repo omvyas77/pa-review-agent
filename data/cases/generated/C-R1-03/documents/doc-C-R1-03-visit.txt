@@ -1,0 +1,24 @@
+CLINIC VISIT NOTE
+Date: 2026-05-03
+Patient: pt-C-R1-03 (43-year-old female)
+Author: Treating physician, internal medicine
+
+Chief Complaint:
+
+Clinical evaluation for suspected obstructive sleep apnea.
+
+History of Present Illness:
+
+The patient is a 43-year-old female presenting for evaluation of suspected obstructive sleep apnea. She reports a long-standing history of loud habitual snoring during sleep. A household member has witnessed pauses in breathing during sleep on multiple occasions. The patient seeks diagnostic evaluation at this time.
+
+Physical Examination:
+
+General: The patient demonstrates a larger body habitus. Neck examination reveals a neck circumference consistent with her body habitus. Upper airway examination shows mild posterior pharyngeal narrowing. No other focal abnormalities are noted on examination.
+
+Assessment:
+
+Suspected obstructive sleep apnea based on clinical history of snoring and witnessed breathing pauses during sleep.
+
+Plan:
+
+A diagnostic sleep test has been ordered to further evaluate for obstructive sleep apnea and to determine the severity of any sleep-related breathing disorder. The patient will be contacted with scheduling information for the sleep study. Results will be reviewed with the patient upon completion of testing, and further management recommendations will be provided based on study findings.
