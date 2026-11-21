@@ -1,0 +1,339 @@
+{"item_id":"H-C1-01#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-01#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote indicates that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-01#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote shows that a Type III home sleep apnea test was ordered, indicating an assessment for OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-01#r0#sleep_test_type#1","supports":true,"reason":"The quote specifies the type of sleep test as Type III.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-01#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-01#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value from the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-01#r0#osa_symptoms#1","supports":true,"reason":"The quote documents the patient's complaint of excessive daytime sleepiness.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-01#r0#osa_comorbidities#1","supports":true,"reason":"The quote documents the patient's history of hypertension.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-02#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-02#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote indicates that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-02#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote shows that the patient endorses excessive daytime sleepiness, which is a symptom of OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-02#r0#clinical_eval_assesses_osa#3","supports":true,"reason":"The quote indicates that attended polysomnography was ordered, which is part of the assessment for OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-02#r0#sleep_test_type#1","supports":true,"reason":"The quote specifies that the sleep test type is PSG (attended polysomnography).","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-02#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-02#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value from the diagnostic sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-02#r0#osa_symptoms#1","supports":true,"reason":"The quote shows that the patient endorses excessive daytime sleepiness, which is a symptom of OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-02#r0#osa_comorbidities#1","supports":true,"reason":"The quote mentions 'HTN' which stands for hypertension, supporting the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-03#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date '2026-06-10' which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-03#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote states that the patient was evaluated for suspected obstructive sleep apnea, supporting the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-03#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote mentions symptoms like EDS, which are relevant to assessing OSA, supporting the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-03#r0#clinical_eval_assesses_osa#3","supports":true,"reason":"The quote mentions ordering a Type III home sleep apnea test, which is part of assessing OSA, supporting the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-03#r0#sleep_test_type#1","supports":true,"reason":"The quote specifies 'Type III home sleep apnea test', matching the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-03#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date '2026-06-24' which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-03#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states 'AHI 13 events/hour', matching the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-03#r0#osa_symptoms#1","supports":true,"reason":"The quote directly states the patient reports EDS, nodding off during afternoon meetings.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C1-03#r0#osa_comorbidities#1","supports":true,"reason":"The quote directly states the patient has a history of hypertension.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-01#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-01#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote directly states the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-01#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote directly states that attended polysomnography was ordered, indicating the evaluation assessed for OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-01#r0#sleep_test_type#1","supports":true,"reason":"The quote directly states the sleep test type as attended polysomnography.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-01#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-01#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value from the diagnostic sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-02#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-02#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote indicates that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-02#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote indicates that a Type III home sleep apnea test was ordered, which is part of assessing for obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-02#r0#sleep_test_type#1","supports":true,"reason":"The quote specifies the type of sleep test as Type III home sleep apnea test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-02#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-02#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value from the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-03#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-03#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote indicates that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-03#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The clinical evaluation assesses the patient for obstructive sleep apnea as indicated by the plan to order attended polysomnography.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-03#r0#sleep_test_type#1","supports":true,"reason":"The quote directly states 'Attended polysomnography, full-night diagnostic study' which matches the claimed value of PSG.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-03#r0#sleep_test_date#1","supports":true,"reason":"The quote 'Date: 2026-07-21' directly supports the claimed date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C2-03#r0#ahi_or_rdi#1","supports":true,"reason":"The quote 'AHI 6 events/hour' directly supports the claimed AHI value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-01#r0#clinical_eval_date#1","supports":true,"reason":"The quote 'Date: 2026-03-16' directly supports the claimed date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-01#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote 'evaluated for suspected obstructive sleep apnea' directly supports that the clinical evaluation assesses OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-01#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote 'Type III home sleep apnea test ordered' indicates that the clinical evaluation assesses OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-01#r0#sleep_test_type#1","supports":true,"reason":"The quote 'Type III home sleep apnea test, diagnostic' directly supports the claimed value of HST_TYPE_III.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-01#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-01#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value from the diagnostic sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-02#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-02#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote indicates that the evaluation was for a suspected sleep-related breathing disorder, which includes OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-02#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote directly states that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-02#r0#clinical_eval_assesses_osa#3","supports":true,"reason":"The quote indicates a plan for attended polysomnography, which is a diagnostic test for OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-02#r0#sleep_test_type#1","supports":true,"reason":"The quote directly states that the sleep test was an attended polysomnography.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-02#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-02#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value of 10 events/hour.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-03#r0#clinical_eval_date#1","supports":true,"reason":"The quote shows the date of the clinical evaluation as 2026-05-05.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-03#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote indicates that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-03#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote shows that a Type III home sleep apnea test was ordered, indicating an assessment for OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-03#r0#sleep_test_type#1","supports":true,"reason":"The quote specifies the sleep test type as HST_TYPE_III.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-03#r0#sleep_test_date#1","supports":true,"reason":"The quote shows the date of the sleep test as 2026-05-20.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C3-03#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value of 14 events/hour.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-01#r0#clinical_eval_date#1","supports":true,"reason":"The quote shows the date of the clinical evaluation as 2026-04-08.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-01#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote 'evaluated for suspected obstructive sleep apnea' directly supports the claimed fact.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-01#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote 'Plan: attended polysomnography' indicates that the evaluation assessed for obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-01#r0#sleep_test_type#1","supports":true,"reason":"The quote 'Attended polysomnography, diagnostic study.' directly supports the claimed sleep test type as PSG.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-01#r0#sleep_test_date#1","supports":true,"reason":"The quote 'Date: 2026-04-23' directly supports the claimed sleep test date.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-01#r0#ahi_or_rdi#1","supports":true,"reason":"The quote 'Total AHI 12.6/h' directly supports the claimed AHI value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-02#r0#clinical_eval_date#1","supports":true,"reason":"The quote 'Date: 2026-06-02' directly supports the claimed clinical evaluation date.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-02#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote 'The patient was evaluated for suspected obstructive sleep apnea.' directly supports the claimed fact.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-02#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote 'A Type III home sleep apnea test was ordered.' indicates that the evaluation assessed for obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-02#r0#sleep_test_type#1","supports":true,"reason":"The quote directly states 'Type III home sleep apnea test, diagnostic recording.'","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-02#r0#sleep_test_date#1","supports":true,"reason":"The quote shows the date '2026-06-16' for the event.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-02#r0#ahi_or_rdi#1","supports":true,"reason":"The quote states 'overall AHI 9/h.'","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-03#r0#clinical_eval_date#1","supports":true,"reason":"The quote shows the date '2026-07-14' for the event.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-03#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote states 'The patient was evaluated for suspected obstructive sleep apnea.'","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-03#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote states 'Suspected obstructive sleep apnea based on reported snoring and positional component to symptoms.'","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-03#r0#clinical_eval_assesses_osa#3","supports":true,"reason":"The quote states 'Plan: attended polysomnography.'","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-03#r0#sleep_test_type#1","supports":true,"reason":"The quote states 'Attended polysomnography, diagnostic.'","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-03#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C4-03#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-01#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-01#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote indicates that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-01#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote indicates that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-01#r0#sleep_test_type#1","supports":true,"reason":"The quote indicates that the sleep test type was PSG.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-01#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-01#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-02#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-02#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote indicates that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-02#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote describes symptoms that are part of the evaluation for obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-02#r0#clinical_eval_assesses_osa#3","supports":true,"reason":"The quote indicates that a diagnostic test was ordered as part of the evaluation for obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-02#r0#sleep_test_type#1","supports":true,"reason":"The quote directly states the type of sleep test performed.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-02#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-02#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value from the diagnostic sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-03#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-03#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote states that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-03#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote indicates a plan for attended polysomnography to confirm the diagnosis of obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-03#r0#sleep_test_type#1","supports":true,"reason":"The quote specifies 'Attended polysomnography' which matches the claimed value of 'PSG'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-03#r0#sleep_test_date#1","supports":true,"reason":"The quote provides the date '2026-08-26' which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-03#r0#ahi_or_rdi#1","supports":true,"reason":"The quote gives the AHI value of 52.6 events/hour which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C5-03#r0#osa_symptoms#1","supports":true,"reason":"The quote mentions 'The patient reports daytime symptoms' which supports the claimed value of 'EXCESSIVE_DAYTIME_SLEEPINESS'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-01#r0#clinical_eval_date#1","supports":true,"reason":"The quote provides the date '03/10/2026' which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-01#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote states that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-01#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The clinical evaluation assesses for obstructive sleep apnea as indicated by the ordered Type III home sleep apnea test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-01#r0#sleep_test_type#1","supports":true,"reason":"The quote directly states the sleep test type as HST_TYPE_III.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-01#r0#sleep_test_date#1","supports":true,"reason":"The quote provides the exact date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-01#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value of 23 events/hr.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-02#r0#clinical_eval_date#1","supports":true,"reason":"The quote provides the exact date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-02#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The clinical evaluation assesses for obstructive sleep apnea as indicated by the evaluation for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-02#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The clinical evaluation assesses for obstructive sleep apnea as indicated by the ordered attended polysomnography.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-02#r0#sleep_test_type#1","supports":true,"reason":"The quote directly states the sleep test type as PSG.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-02#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test as May 6, 2026.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-02#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI as 18 events/hour.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-03#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the visit date as 3/3/26.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-03#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote states that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-03#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote states that a Type III home sleep apnea test was ordered, indicating an assessment for OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-03#r0#sleep_test_type#1","supports":true,"reason":"The quote directly states the sleep test type as Type III home sleep apnea test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-03#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test as 3/19/26.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C6-03#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI as 41 events/hour.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-01#r0#clinical_eval_date#1","supports":true,"reason":"The quote 'DOS: 05/20/2026' directly supports the claimed value '2026-05-20'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-01#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote 'Pt evaluated for suspected obstructive sleep apnea' directly supports the claimed value 'true'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-01#r0#sleep_test_type#1","supports":true,"reason":"The quote 'Type III home sleep apnea test, diagnostic' directly supports the claimed value 'HST_TYPE_III'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-01#r0#sleep_test_date#1","supports":true,"reason":"The quote 'Study Date: 05/12/2026' directly supports the claimed value '2026-05-12'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-01#r0#ahi_or_rdi#1","supports":true,"reason":"The quote 'AHI 26 events/hour' directly supports the claimed value '26'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-02#r0#clinical_eval_date#1","supports":true,"reason":"The quote 'Visit: 05/15/2026' directly supports the claimed value '2026-05-15'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-02#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote 'The patient was evaluated for suspected obstructive sleep apnea.' directly supports the claimed value 'true'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-02#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote 'His sleep study from the previous provider was reviewed at this visit.' directly supports the claimed value 'true'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-02#r0#sleep_test_type#1","supports":true,"reason":"The quote directly states 'Attended polysomnography, diagnostic study' which supports the claimed value of 'PSG'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-02#r0#sleep_test_date#1","supports":true,"reason":"The quote 'Study date: 05/04/2026' directly supports the claimed value of '2026-05-04'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-02#r0#ahi_or_rdi#1","supports":true,"reason":"The quote 'AHI 31 events/hour' directly supports the claimed value of 31.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-03#r0#clinical_eval_date#1","supports":true,"reason":"The quote 'Visit date: 4/18/2026' directly supports the claimed value of '2026-04-18'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-03#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote 'The patient was evaluated for suspected obstructive sleep apnea.' directly supports the claimed value of true.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-03#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote 'She reports snoring.' supports the claimed value of true as it indicates an assessment for OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-03#r0#clinical_eval_assesses_osa#3","supports":true,"reason":"The quote 'Her home sleep test, already completed, was reviewed today.' supports the claimed value of true as it indicates an assessment for OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-03#r0#sleep_test_type#1","supports":true,"reason":"The quote 'Type III home sleep apnea test, diagnostic.' directly supports the claimed value of 'HST_TYPE_III'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-03#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the study as 4/7/2026.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C7-03#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI as 19 events/hour.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-01#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date of the clinical evaluation as 2026-04-14.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-01#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote indicates that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-01#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote indicates that attended polysomnography was ordered, which is part of assessing for OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-01#r0#sleep_test_type#1","supports":true,"reason":"The quote directly states that the sleep test type is attended polysomnography.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-01#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test as 2026-04-28.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-01#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI as 6 events/hour.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-01#r0#osa_symptoms#1","supports":true,"reason":"The quote 'brain fog and trouble focusing at work' directly supports the claimed value of 'IMPAIRED_COGNITION'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-01#r0#osa_symptoms#2","supports":true,"reason":"The quote 'making errors in spreadsheets she never used to make' directly supports the claimed value of 'IMPAIRED_COGNITION'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-02#r0#clinical_eval_date#1","supports":true,"reason":"The quote 'Date: 2026-06-16' directly supports the claimed value of '2026-06-16'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-02#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote 'The patient was evaluated for suspected obstructive sleep apnea.' directly supports the claimed value of 'true'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-02#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote 'A Type III home sleep apnea test was ordered.' directly supports the claimed value of 'true'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-02#r0#sleep_test_type#1","supports":true,"reason":"The quote 'A Type III home sleep apnea test was ordered.' directly supports the claimed value of 'HST_TYPE_III'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-02#r0#sleep_test_type#2","supports":true,"reason":"The quote 'Type III home sleep apnea test, diagnostic.' directly supports the claimed value of 'HST_TYPE_III'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-02#r0#sleep_test_date#1","supports":true,"reason":"The quote 'Date: 2026-06-30' directly supports the claimed value of '2026-06-30'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-02#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value of 10 events/hour.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-02#r0#osa_symptoms#1","supports":true,"reason":"The quote describes symptoms of impaired cognition, which is listed under osa_symptoms.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-03#r0#clinical_eval_date#1","supports":true,"reason":"The quote provides the date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-03#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote indicates that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-03#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote confirms that a diagnostic sleep study was recommended to establish severity and guide management.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-03#r0#sleep_test_type#1","supports":true,"reason":"The quote specifies that the sleep test type is PSG (attended polysomnography).","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-03#r0#sleep_test_date#1","supports":true,"reason":"The quote provides the date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C8-03#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value of 12 events/hour.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-01#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-01#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote indicates that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-01#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote indicates that a Type III home sleep apnea test was ordered, which is part of assessing for OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-01#r0#sleep_test_type#1","supports":true,"reason":"The quote directly states the type of sleep test performed.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-01#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-01#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value from the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-01#r0#osa_comorbidities#1","supports":true,"reason":"The quote indicates a history of stroke, which is a comorbidity of OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-01#r0#osa_comorbidities#2","supports":true,"reason":"The quote indicates a history of ischemic heart disease, which is a comorbidity of OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-02#r0#clinical_eval_date#1","supports":true,"reason":"The quote directly states the date of the clinical evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-02#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote indicates that the patient was evaluated for suspected obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-02#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote states that the patient presents with suspected obstructive sleep apnea requiring further diagnostic evaluation.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-02#r0#clinical_eval_assesses_osa#3","supports":true,"reason":"The quote indicates that attended polysomnography was ordered, which is part of the assessment for obstructive sleep apnea.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-02#r0#sleep_test_type#1","supports":true,"reason":"The quote directly states that the sleep test type is PSG (attended polysomnography).","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-02#r0#sleep_test_date#1","supports":true,"reason":"The quote directly states the date of the sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-02#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states the AHI value from the diagnostic sleep test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-02#r0#osa_comorbidities#1","supports":true,"reason":"The quote indicates the presence of essential hypertension and ischemic heart disease, which are comorbidities of OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-02#r0#osa_comorbidities#2","supports":true,"reason":"The quote mentions 'essential HTN' and 'CABG x3 (2018)', which support the claimed comorbidities of 'HYPERTENSION' and 'ISCHEMIC_HEART_DISEASE'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-03#r0#clinical_eval_date#1","supports":true,"reason":"The quote 'Date: 2026-07-28' directly supports the claimed clinical evaluation date.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-03#r0#clinical_eval_assesses_osa#1","supports":true,"reason":"The quote 'Evaluation for suspected obstructive sleep apnea' supports that the clinical evaluation assesses OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-03#r0#clinical_eval_assesses_osa#2","supports":true,"reason":"The quote 'The patient was evaluated for suspected obstructive sleep apnea.' supports that the clinical evaluation assesses OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-03#r0#clinical_eval_assesses_osa#3","supports":true,"reason":"The quote 'Suspected obstructive sleep apnea, requiring objective testing.' supports that the clinical evaluation assesses OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-03#r0#clinical_eval_assesses_osa#4","supports":true,"reason":"The quote 'Attended polysomnography was ordered.' supports that the clinical evaluation assesses OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-03#r0#sleep_test_type#1","supports":true,"reason":"The quote 'Attended polysomnography, diagnostic.' supports the claimed sleep test type of 'PSG'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-03#r0#sleep_test_date#1","supports":true,"reason":"The quote 'Date: 2026-08-11' directly supports the claimed sleep test date.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-03#r0#ahi_or_rdi#1","supports":true,"reason":"The quote directly states 'AHI 11 events/hour' which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-C9-03#r0#osa_comorbidities#1","supports":true,"reason":"The quote 'History of NSTEMI (2022)' indicates a history of ischemic heart disease, which is a comorbidity of OSA.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-01#r0#po2_mmhg#1","supports":true,"reason":"The quote directly shows the value of 53 mm Hg for the patient's arterial PO2.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-01#r0#test_conditions#1","supports":true,"reason":"The quote states that the patient was seated at rest, breathing room air, which matches the claimed value of REST_ROOM_AIR.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-01#r0#test_performer#1","supports":true,"reason":"The quote indicates that the test was performed by the hospital clinical laboratory, which matches the claimed value of HOSPITAL.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-01#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote states that the test was ordered by the patient's treating physician, which matches the claimed value of true.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-01#r0#test_date#1","supports":true,"reason":"The quote shows the date of the test as 2026-04-09, which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-02#r0#po2_mmhg#1","supports":true,"reason":"The quote directly shows the value of 54 mm Hg for the patient's arterial PO2.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-02#r0#test_conditions#1","supports":true,"reason":"The quote states that the patient was at rest, on room air, which matches the claimed value of REST_ROOM_AIR.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-02#r0#test_performer#1","supports":true,"reason":"The quote indicates that the test was performed by the hospital laboratory, which matches the claimed value of HOSPITAL.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-02#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote explicitly states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-02#r0#test_date#1","supports":true,"reason":"The quote provides the exact date of the test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-03#r0#po2_mmhg#1","supports":true,"reason":"The quote directly shows the PaO2 value of 50 mm Hg.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-03#r0#test_conditions#1","supports":true,"reason":"The quote indicates that the test was performed at rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-03#r0#test_performer#1","supports":true,"reason":"The quote states that the test was performed by the hospital laboratory.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-03#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote confirms that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O1-03#r0#test_date#1","supports":true,"reason":"The quote provides the exact date of the test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-01#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly shows the SpO2 value of 92%.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-01#r0#o2_sat_pct#2","supports":true,"reason":"The quote directly states that SpO2 fell to 85% after 3 minutes of walking.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-01#r0#test_conditions#1","supports":true,"reason":"The quote states that SpO2 was measured at rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-01#r0#test_conditions#2","supports":true,"reason":"The quote states that SpO2 fell to 85% after 3 minutes of walking, indicating exercise conditions.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-01#r0#test_performer#1","supports":true,"reason":"The quote states that the test was performed in the office by the treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-01#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-01#r0#test_date#1","supports":true,"reason":"The quote states the date of the test as 2026-05-05.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-02#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the claimed value of 91% for resting SpO2 on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-02#r0#o2_sat_pct#2","supports":true,"reason":"The quote directly states the claimed value of 84% for nadir SpO2 during the 6-minute walk on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-02#r0#test_conditions#1","supports":true,"reason":"The quote directly states the claimed value of REST_ROOM_AIR for the resting SpO2 test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-02#r0#test_conditions#2","supports":true,"reason":"The quote directly states the claimed value of EXERCISE for the 6-minute walk test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-02#r0#test_performer#1","supports":true,"reason":"The quote directly states that the test was performed by the treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-02#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote directly states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-02#r0#test_date#1","supports":true,"reason":"The quote directly states the date of the test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-03#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the oxygen saturation percentage at rest.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-03#r0#o2_sat_pct#2","supports":true,"reason":"The quote directly states the oxygen saturation percentage during exercise.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-03#r0#test_conditions#1","supports":true,"reason":"The quote directly states the test conditions at rest.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-03#r0#test_conditions#2","supports":true,"reason":"The quote directly states the test conditions during exercise.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-03#r0#test_performer#1","supports":true,"reason":"The quote directly states that the test was performed by the treating practitioner.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-03#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote directly states that the test was ordered by the treating practitioner.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O2-03#r0#test_date#1","supports":true,"reason":"The quote directly states the date of the test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-01#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the SpO2 value of 86% on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-01#r0#test_conditions#1","supports":true,"reason":"The quote indicates the test conditions were at rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-01#r0#test_performer#1","supports":true,"reason":"The quote states the test was performed by the treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-01#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote confirms the test was ordered by the treating practitioner.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-01#r0#test_date#1","supports":true,"reason":"The quote provides the date of the test as 2026-04-13.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-02#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the SpO2 value of 84% on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-02#r0#test_conditions#1","supports":true,"reason":"The quote indicates the test conditions were at rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-02#r0#test_performer#1","supports":true,"reason":"The quote states the test was performed by the treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-02#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-02#r0#test_date#1","supports":true,"reason":"The quote shows the date of the test as 2026-06-22.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-03#r0#o2_sat_pct#1","supports":true,"reason":"The quote shows the oxygen saturation as 87% at rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-03#r0#test_conditions#1","supports":true,"reason":"The quote shows the test conditions as rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-03#r0#test_performer#1","supports":true,"reason":"The quote shows that the test was performed in the office by the treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-03#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O3-03#r0#test_date#1","supports":true,"reason":"The quote shows the date of the test as 2026-09-02.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-01#r0#po2_mmhg#1","supports":true,"reason":"The quote shows the arterial PO2 as 57 mm Hg.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-01#r0#test_conditions#1","supports":true,"reason":"The quote 'at rest on room air' directly supports the claimed value 'REST_ROOM_AIR'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-01#r0#test_performer#1","supports":true,"reason":"The quote 'Drawn by the hospital laboratory' directly supports the claimed value 'HOSPITAL'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-01#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote 'Ordered by the patient's treating physician' directly supports the claimed value 'true'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-01#r0#test_date#1","supports":true,"reason":"The quote 'Date: 2026-04-22' directly supports the claimed value '2026-04-22'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-01#r0#group2_conditions#1","supports":true,"reason":"The quote '2+ pitting edema to mid-shin bilaterally' supports the claimed value 'DEPENDENT_EDEMA_CHF'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-01#r0#group2_conditions#2","supports":false,"reason":"The quote 'Echo 02/2026: LVEF 55%, grade II diastolic dysfunction, c/w HFpEF' does not directly support the claimed value 'DEPENDENT_EDEMA_CHF'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-02#r0#po2_mmhg#1","supports":true,"reason":"The quote 'PaO2: 59 mm Hg' directly supports the claimed value '59'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-02#r0#test_conditions#1","supports":true,"reason":"The quote 'at rest on room air' directly supports the claimed value 'REST_ROOM_AIR'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-02#r0#test_performer#1","supports":true,"reason":"The quote states that the test was collected by the hospital laboratory.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-02#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-02#r0#test_date#1","supports":true,"reason":"The quote shows the date of the test as 2026-06-03.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-02#r0#group2_conditions#1","supports":true,"reason":"The quote mentions bilateral ankle edema and a history of heart failure, supporting the claimed conditions.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-02#r0#group2_conditions#2","supports":true,"reason":"The quote mentions reduced cardiac function contributing to fluid retention, supporting the claimed conditions.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-03#r0#po2_mmhg#1","supports":true,"reason":"The quote states the PaO2 value as 56 mm Hg.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-03#r0#test_conditions#1","supports":true,"reason":"The quote states that the test was performed at rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-03#r0#test_performer#1","supports":true,"reason":"The quote states that the test was drawn by the hospital laboratory.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-03#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote explicitly states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-03#r0#test_date#1","supports":true,"reason":"The quote provides the exact date of the test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-03#r0#group2_conditions#1","supports":true,"reason":"The quote mentions 1+ pitting edema bilaterally to the knees, which supports DEPENDENT_EDEMA_CHF.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O4-03#r0#group2_conditions#2","supports":true,"reason":"The quote mentions volume overload from heart failure with preserved EF, which supports DEPENDENT_EDEMA_CHF and PULMONARY_HYPERTENSION_OR_COR_PULMONALE.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-01#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the SpO2 value of 89%.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-01#r0#test_conditions#1","supports":true,"reason":"The quote specifies that the test was performed at rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-01#r0#test_performer#1","supports":true,"reason":"The quote states that the test was performed in the office by the treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-01#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-01#r0#test_date#1","supports":true,"reason":"The quote shows the date of the test as 2026-05-18.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-01#r0#group2_conditions#1","supports":true,"reason":"The quote indicates moderate pulmonary hypertension, which is consistent with the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-02#r0#po2_mmhg#1","supports":true,"reason":"The quote directly states the PaO2 value as 58 mm Hg.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-02#r0#test_conditions#1","supports":true,"reason":"The quote states that the test was performed at rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-02#r0#test_performer#1","supports":true,"reason":"The quote states that the test was drawn by the hospital laboratory.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-02#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-02#r0#test_date#1","supports":true,"reason":"The quote directly states the date of the test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-02#r0#group2_conditions#1","supports":true,"reason":"The quote indicates pulmonary hypertension, which is consistent with the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-03#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the oxygen saturation percentage.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-03#r0#test_conditions#1","supports":true,"reason":"The quote indicates the test conditions as resting, room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-03#r0#test_performer#1","supports":true,"reason":"The quote indicates the test was performed by the treating practitioner.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-03#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote indicates the test was ordered by the treating practitioner.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-03#r0#test_date#1","supports":true,"reason":"The quote directly states the date of the test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O5-03#r0#group2_conditions#1","supports":true,"reason":"The quote indicates pulmonary hypertension, which is consistent with the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-01#r0#po2_mmhg#1","supports":true,"reason":"The quote directly states the PaO2 value of 58 mm Hg.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-01#r0#test_conditions#1","supports":true,"reason":"The quote indicates the test was performed at rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-01#r0#test_performer#1","supports":true,"reason":"The quote states the test was drawn by the hospital laboratory.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-01#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote confirms the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-01#r0#test_date#1","supports":true,"reason":"The quote provides the date of the test as 2026-04-29.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-01#r0#group2_conditions#1","supports":true,"reason":"The quote shows a hematocrit value of 58%, which supports the claimed condition.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-02#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the SpO2 value of 89%.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-02#r0#test_conditions#1","supports":true,"reason":"The quote indicates the test was performed at rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-02#r0#test_performer#1","supports":true,"reason":"The quote states that the test was performed in the office by the treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-02#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-02#r0#test_date#1","supports":true,"reason":"The quote shows the date of the test as 2026-06-29.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-03#r0#po2_mmhg#1","supports":true,"reason":"The quote states the PaO2 value as 57 mm Hg.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-03#r0#test_conditions#1","supports":true,"reason":"The quote states that the test was performed at rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-03#r0#test_performer#1","supports":true,"reason":"The quote states that the test was drawn by the hospital laboratory, outpatient.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-03#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-03#r0#test_date#1","supports":true,"reason":"The quote shows the date of the test as 2026-08-05.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O6-03#r0#group2_conditions#1","supports":true,"reason":"The quote directly states the patient's hematocrit is 57%, which supports the claimed value of ERYTHROCYTHEMIA_HCT_OVER_56.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-01#r0#po2_mmhg#1","supports":true,"reason":"The quote directly states the patient's PaO2 is 57 mm Hg, which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-01#r0#test_conditions#1","supports":true,"reason":"The quote directly states the test was performed at rest on room air, which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-01#r0#test_performer#1","supports":true,"reason":"The quote directly states the test was drawn by the hospital laboratory, which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-01#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote directly states the test was ordered by the patient's treating physician, which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-01#r0#test_date#1","supports":true,"reason":"The quote directly states the test date is 2026-05-06, which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-02#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the patient's SpO2 is 89%, which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-02#r0#test_conditions#1","supports":true,"reason":"The quote directly states the test was performed at rest on room air, which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-02#r0#test_performer#1","supports":true,"reason":"The quote states that the test was performed in the office by the treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-02#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-02#r0#test_date#1","supports":true,"reason":"The quote shows the date of the test as 2026-06-08.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-03#r0#po2_mmhg#1","supports":true,"reason":"The quote states the PaO2 value as 59 mm Hg.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-03#r0#test_conditions#1","supports":true,"reason":"The quote states that the test was performed at rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-03#r0#test_performer#1","supports":true,"reason":"The quote states that the test was drawn by the hospital laboratory.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-03#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O7-03#r0#test_date#1","supports":true,"reason":"The quote shows the date of the test as 2026-07-15.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-01#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the SpO2 value of 86% at rest, breathing room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-01#r0#test_conditions#1","supports":true,"reason":"The quote indicates the test conditions were at rest, breathing room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-01#r0#test_performer#1","supports":true,"reason":"The quote specifies that the test was performed by a respiratory therapist from Brightline Home Medical Equipment, Inc., which is a DME supplier.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-01#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote confirms that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-01#r0#test_date#1","supports":true,"reason":"The quote provides the date of the test as 2026-04-20.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-02#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the SpO2 value of 85% at rest, breathing room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-02#r0#test_conditions#1","supports":true,"reason":"The quote indicates the test conditions were at rest, breathing room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-02#r0#test_performer#1","supports":true,"reason":"The quote specifies that the test was performed by Valley Respiratory Care, which is a DME supplier.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-02#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote explicitly states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-02#r0#test_date#1","supports":true,"reason":"The quote provides the exact date of the test, which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-03#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the oxygen saturation percentage, which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-03#r0#test_conditions#1","supports":true,"reason":"The quote describes the test conditions as 'at rest on room air', which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-03#r0#test_performer#1","supports":true,"reason":"The quote indicates that the test was performed by Summit Medical Supply staff, which is a DME supplier.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-03#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote explicitly states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-03#r0#ordered_by_treating_practitioner#2","supports":true,"reason":"The quote indicates that resting room-air oximetry at home was ordered by the treating practitioner.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O8-03#r0#test_date#1","supports":true,"reason":"The quote provides the exact date of the test, which matches the claimed value.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-01#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the oxygen saturation value of 88% at rest.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-01#r0#test_conditions#1","supports":true,"reason":"The quote indicates the test conditions as 'at rest, breathing room air'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-01#r0#test_performer#1","supports":true,"reason":"The quote specifies that the test was performed in the office by the treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-01#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote confirms that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-01#r0#test_date#1","supports":true,"reason":"The quote provides the date of the test as 2026-05-11.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-02#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly states the oxygen saturation value of 87% at rest.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-02#r0#test_conditions#1","supports":true,"reason":"The quote indicates the test conditions as 'at rest, breathing room air'.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-02#r0#test_performer#1","supports":true,"reason":"The quote specifies that the test was performed in the office by the treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-02#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote explicitly states that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-02#r0#test_date#1","supports":true,"reason":"The quote provides the exact date of the test.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-03#r0#o2_sat_pct#1","supports":true,"reason":"The quote directly shows the oxygen saturation percentage.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-03#r0#test_conditions#1","supports":true,"reason":"The quote indicates the test conditions as rest on room air.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-03#r0#test_performer#1","supports":true,"reason":"The quote specifies that the test was performed by the treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-03#r0#ordered_by_treating_practitioner#1","supports":true,"reason":"The quote confirms that the test was ordered by the patient's treating physician.","model_id":"us.amazon.nova-pro-v1:0"}
+{"item_id":"H-O9-03#r0#test_date#1","supports":true,"reason":"The quote provides the exact date of the test.","model_id":"us.amazon.nova-pro-v1:0"}

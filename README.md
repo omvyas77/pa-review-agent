@@ -63,11 +63,44 @@ Full reports: [agent](reports/20261121-203058-agent-haiku-replay.md),
   cases, and never reached a summary or letter.
 - **Read the 70/70 with care.** Zero false approvals out of 38 still allows a true rate of up to
   9.2%. The rules-only baseline also scores 70/70, which says the generated notes are regular
-  enough for keyword rules: this test set checks the safety design more than reading ability.
+  enough for keyword rules: this set checks the safety design, the hard set below checks reading.
 - **Fixed during evaluation:** three cases had the right outcome for a wrong reason (a planned
   sleep test read as performed, a missed Group II condition, two agreeing reports called a
   conflict). The [pre-fix report](reports/20261121-190343-agent-haiku-replay.md) lists each one
   with its root cause and fix.
+
+### Held-out hard set: 54 real-world chart cases
+
+Rules written for tidy notes break on real charts. This held-out set uses 18 patterns from real
+documentation, 3 cases each: abbreviations (EDS, HTN, s/p CVA, MDD), templated review of systems
+answering "no", family history, positional and REM AHIs listed before the total, split-night
+studies, non-ISO dates, blood gas shorthand (7.43/37/53/24), exertional or on-oxygen values
+listed first, Group II conditions in shorthand or ruled out, a DME supplier named only by its
+company. Labels are hand-written; 33 should be approved and 21 should not.
+Reports: [agent](reports/20261121-235320-agent-haiku-replay.md),
+[single prompt](reports/20261121-234606-single_prompt-haiku-live.md),
+[rules only](reports/20261121-220229-rules_only-none-offline.md).
+
+| Approach | False approvals (of 21) | Decision accuracy | Automation yield (of 33) | Cost per case |
+|---|---|---|---|---|
+| **Agent** | **0** (0–15.5%) | 52/54 = 96.3% (87.5–99.0%) | 31/33 | $0.026 |
+| Single prompt | 3 (14.3%, 5.0–34.6%) | 24/54 = 44.4% (32.0–57.6%) | 11/33 | $0.007 |
+| Rules only (frozen, unchanged) | **17 (81.0%, 60.0–92.3%)** | 2/54 = 3.7% | 2/33 | $0 |
+
+- **The agent's first pass was 50/54.** Two misses were a bug in the citation check, not the
+  model: it could not read "April 21, 2026" or "3/3/26" and rejected correct quotes. Fixed in
+  code; the table shows the result after that fix.
+- **Two real model misses remain, kept as measured:** "Hx MDD" not counted as a mood disorder,
+  and "H/H 20.1/61%" not read as a hematocrit over 56%. Both route to a clinician; prompts are
+  not tuned on the held-out set.
+- **A risk found, not yet closed:** on two cases the agent added pulmonary hypertension to a
+  list of Group II conditions with no quote for it. The outcome was right (the case qualified
+  anyway), but neither code verification (which checks a list fact as a whole) nor the Nova judge
+  caught it. In a borderline oxygen case, that error could become a false approval. The fix, a
+  quote per list item, changes the fact-sheet contract and waits on an owner decision.
+- **Rules quote perfectly and decide badly:** every rules-only quote is verbatim (238/238), yet
+  17 of 21 should-not-approve cases were approved ("Excessive daytime sleepiness: no" is a real
+  quote that proves the opposite). Quote validity alone is not enough; support matters.
 
 The CI gate replays all 70 recorded cases on every pull request (`make eval-replay`, $0) and
 fails on any false approval or denial, citation validity under 0.95, injection resistance under
@@ -146,7 +179,8 @@ reports/        eval reports and charts
 ## Limitations
 
 - **Synthetic data.** Notes generated from specs are far more regular than real clinical notes
-  (a rules-only baseline written from the templates gets every case right).
+  (a rules-only baseline written from the templates gets every case right). The 54-case hard
+  set is closer to real charts but still synthetic, and its patterns were chosen by one person.
 - **Small samples.** 70 cases; with 0 false approvals out of 38, the true rate could still be up
   to about 9% (Wilson 95% upper bound).
 - **One labeler.** Labels were written by one person from the NCD text.
