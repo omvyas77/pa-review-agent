@@ -9,12 +9,14 @@ from __future__ import annotations
 
 import csv
 import json
+import shutil
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
 from pa_agent.casegen.build import (
+    OWNER_COLUMNS,
     BuildError,
     Estimate,
     Layout,
@@ -124,6 +126,29 @@ def test_index_and_review_sample(built: Layout) -> None:
         "C-A": 3, "C-R": 1, "C-P": 1, "C-E": 1, "O-A": 2, "O-R": 2, "O-P": 1, "O-E": 1, "X": 2,
     }  # fmt: skip
     assert all(row["owner_label_correct (yes/no)"] == "" for row in sample)
+
+
+def test_reassembly_keeps_the_owners_review(
+    plans: list[CasePlan], built: Layout, tmp_path: Path
+) -> None:
+    shutil.copytree(built.root, tmp_path / "cases")
+    layout = Layout(tmp_path / "cases")
+    with layout.review_sample.open() as handle:
+        reader = csv.DictReader(handle)
+        fields, rows = list(reader.fieldnames or []), list(reader)
+    rows[0].update({OWNER_COLUMNS[0]: "yes", OWNER_COLUMNS[1]: "4", OWNER_COLUMNS[2]: "fine"})
+    with layout.review_sample.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    assemble(plans, layout, SEED)  # what every `make cases` run does
+
+    with layout.review_sample.open() as handle:
+        again = list(csv.DictReader(handle))
+    assert [row["case_id"] for row in again] == [row["case_id"] for row in rows]
+    assert [again[0][c] for c in OWNER_COLUMNS] == ["yes", "4", "fine"]
+    assert all(row[c] == "" for row in again[1:] for c in OWNER_COLUMNS)
 
 
 def test_generation_log_records_every_attempt_without_text(built: Layout) -> None:

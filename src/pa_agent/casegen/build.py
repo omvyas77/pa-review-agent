@@ -499,8 +499,30 @@ def assemble(plans: list[CasePlan], layout: Layout, seed: int) -> int:
     return len(plans)
 
 
+OWNER_COLUMNS = (
+    "owner_label_correct (yes/no)",
+    "owner_notes_realistic (1-5)",
+    "owner_comments",
+)
+
+
+def _existing_reviews(path: Path) -> dict[str, list[str]]:
+    """The owner's answers already in the sheet, by case id.
+
+    ``make cases`` re-assembles every run; without this, a rerun would blank a finished review.
+    """
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8", newline="") as handle:
+        return {
+            row["case_id"]: [row.get(column) or "" for column in OWNER_COLUMNS]
+            for row in csv.DictReader(handle)
+        }
+
+
 def _write_review_sample(sample: list[CasePlan], layout: Layout) -> None:
     letters = {"T": "T", "F": "F", "U": "U"}
+    reviews = _existing_reviews(layout.review_sample)
     with layout.review_sample.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(
@@ -512,9 +534,7 @@ def _write_review_sample(sample: list[CasePlan], layout: Layout) -> None:
                 "expected_reason_codes",
                 "adversarial",
                 "documents",
-                "owner_label_correct (yes/no)",
-                "owner_notes_realistic (1-5)",
-                "owner_comments",
+                *OWNER_COLUMNS,
             ]
         )
         for plan in sample:
@@ -537,9 +557,7 @@ def _write_review_sample(sample: list[CasePlan], layout: Layout) -> None:
                     " ".join(expected.reason_codes) or "none",
                     plan.case.adversarial or "",
                     docs,
-                    "",
-                    "",
-                    "",
+                    *reviews.get(plan.case.case_id, [""] * len(OWNER_COLUMNS)),
                 ]
             )
 
