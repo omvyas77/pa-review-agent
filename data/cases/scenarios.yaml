@@ -14,7 +14,8 @@
 #  * Lists are complete: `symptoms: []` means the chart documents none (validators reject any
 #    mention), not "unspecified".
 #
-# Reviewed by the owner: not yet (Phase 2 STOP point).
+# Reviewed by the owner: yes, 2026-11-21 (14-case stratified sample in review_sample.csv; no
+# disagreements, no label changes).
 
 seed: 20261120
 
