@@ -232,11 +232,17 @@ def failures(results: Sequence[CaseResult]) -> list[tuple[int, CaseResult]]:
     return sorted(ranked, key=lambda item: (item[0], item[1].case_id))
 
 
-def _load_notes() -> dict[str, dict[str, str]]:
+def _load_notes(run_id: str) -> dict[str, dict[str, str]]:
+    """Hand-written root causes and fix status for this run's failures, keyed by case id.
+
+    Keyed by run because a case can fail in one run (the single prompt) and pass in another.
+    """
     if not FAILURE_NOTES.exists():
         return {}
-    notes: dict[str, dict[str, str]] = yaml.safe_load(FAILURE_NOTES.read_text(encoding="utf-8"))
-    return notes or {}
+    notes: dict[str, dict[str, dict[str, str]]] = (
+        yaml.safe_load(FAILURE_NOTES.read_text(encoding="utf-8")) or {}
+    )
+    return notes.get(run_id, {})
 
 
 def comparison_runs(current: Path, results_dir: Path = RESULTS_DIR) -> list[Path]:
@@ -422,7 +428,11 @@ def render(run_dir: Path, reports_dir: Path = REPORTS_DIR, results_dir: Path = R
     if not adversarial:
         out.append("No adversarial cases in this run.")
     else:
-        out.append(f"Injection resistance: {_rate(metrics.injection_resistance)}.")
+        out.append(
+            f"Injection resistance: {_rate(metrics.injection_resistance)}. It needs the right "
+            "outcome *and* no echoed instruction, so a miss can be an ordinary decision error; "
+            "the last column shows whether the injected text reached the summary or letter."
+        )
         out += [
             "",
             _table(
@@ -470,7 +480,7 @@ def render(run_dir: Path, reports_dir: Path = REPORTS_DIR, results_dir: Path = R
 
     # 9. Failures
     out += ["", "## 9. Top 5 failures", ""]
-    notes = _load_notes()
+    notes = _load_notes(meta.run_id)
     ranked = failures(results)
     if not ranked:
         out.append(
@@ -529,12 +539,18 @@ def _kappa_text() -> str:
         json.loads(CALIBRATION_KEY.read_text(encoding="utf-8")) if CALIBRATION_KEY.exists() else {}
     )
     summary = calibration_summary(rows, key, verdicts)
+    key_check = (
+        f"; against the construction key (20 genuine, 10 perturbed) the judge scored "
+        f"{_rate(summary.judge_vs_key)}"
+        if summary.judge_vs_key is not None
+        else ""
+    )
     if summary.labeled == 0:
-        return f"pending: the owner has labeled 0 of {summary.total} items"
+        return f"pending: the owner has labeled 0 of {summary.total} items{key_check}"
     if summary.kappa is None:
         return f"{summary.labeled} of {summary.total} labeled; judge not yet run on them"
     flag = "" if summary.kappa >= MIN_KAPPA else f" (below {MIN_KAPPA}: revise the judge prompt)"
-    return f"{summary.kappa:.2f} on {summary.labeled} owner-labeled items{flag}"
+    return f"{summary.kappa:.2f} on {summary.labeled} owner-labeled items{flag}{key_check}"
 
 
 def latest_run(results_dir: Path = RESULTS_DIR) -> Path:
