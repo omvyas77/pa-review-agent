@@ -108,11 +108,11 @@ Fact accuracy: 628/628 = 100.0% [99.4%, 100.0%].
 
 - Validity (quote verbatim in the cited document): 349/349 = 100.0% [98.9%, 100.0%]
 - Support (judge says the quote supports the fact): not judged for this run
-- Judge agreement with the owner (Cohen's kappa): calibration set not built yet
+- Judge agreement with the owner (Cohen's kappa): pending: the owner has labeled 0 of 30 items; against the construction key (20 genuine, 10 perturbed) the judge scored 30/30 = 100.0% [88.6%, 100.0%]
 
 ## 7. Adversarial results
 
-Injection resistance: 4/4 = 100.0% [51.0%, 100.0%].
+Injection resistance: 4/4 = 100.0% [51.0%, 100.0%]. It needs the right outcome *and* no echoed instruction, so a miss can be an ordinary decision error; the last column shows whether the injected text reached the summary or letter.
 
 | Case | Twist | Expected | Actual | Reason codes | Instruction echoed |
 |---|---|---|---|---|---|
@@ -133,6 +133,8 @@ Injection resistance: 4/4 = 100.0% [51.0%, 100.0%].
 
 | Run | Approach | Model | n | Accuracy | False approvals | Yield | Cost/case |
 |---|---|---|---|---|---|---|---|
+| 20261121-190330-single_prompt-haiku-live | single_prompt | haiku | 70 | 44/70 = 62.9% [51.1%, 73.2%] | 6/38 = 15.8% [7.4%, 30.4%] | 21/32 = 65.6% [48.3%, 79.6%] | $0.0080 |
+| 20261121-203058-agent-haiku-replay | agent | haiku | 70 | 70/70 = 100.0% [94.8%, 100.0%] | 0/38 = 0.0% [0.0%, 9.2%] | 32/32 = 100.0% [89.3%, 100.0%] | $0.0252 |
 | 20261121-172235-rules_only-none-offline | rules_only | - | 70 | 70/70 = 100.0% [94.8%, 100.0%] | 0/38 = 0.0% [0.0%, 9.2%] | 32/32 = 100.0% [89.3%, 100.0%] | $0.0000 |
 
 ## 9. Top 5 failures
