@@ -52,11 +52,11 @@ from pa_agent.agent.graph import run_agent
 from pa_agent.agent.state import AgentState
 from pa_agent.citations import quote_in_document
 from pa_agent.config import REPO_ROOT, ModelSpec, Settings, load_models
-from pa_agent.data.flatten import case_chart_paths, flatten
+from pa_agent.data.flatten import build_case_warehouse
 from pa_agent.data.warehouse import Warehouse
 from pa_agent.evals.baselines.rules_only import run_rules
 from pa_agent.evals.baselines.single_prompt import build_prompt, run_single_prompt
-from pa_agent.evals.cases import CASES_DIR, Case, load_cases, select_cases
+from pa_agent.evals.cases import Case, load_cases, select_cases
 from pa_agent.evals.metrics import RunMetrics, check_gates, compute_metrics
 from pa_agent.evals.schema import Approach, CaseResult, CitationResult, FactResult, Mode, RunMeta
 from pa_agent.fhir.pas import parse_pas_request
@@ -81,7 +81,6 @@ from pa_agent.tools.backend import ToolBackend
 from pa_agent.tools.local import LocalToolBackend
 
 RESULTS_DIR = REPO_ROOT / "results"
-DEFAULT_CASE_WAREHOUSE = RESULTS_DIR / "tmp" / "case_warehouse"
 DEFAULT_MAX_USD = 5.0
 DEFAULT_RPM = 15.0  # model calls per minute; a new account's Bedrock quota is small
 DEFAULT_MAX_ERRORS = 5
@@ -568,16 +567,6 @@ def git_sha() -> str:
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
     return f"{sha}-dirty" if dirty else sha
-
-
-def build_case_warehouse(directory: Path = DEFAULT_CASE_WAREHOUSE) -> Path:
-    """A DuckDB warehouse of the 70 case charts only (about a second; no Java, no Synthea).
-
-    Case patients carry no Synthea history, so every tool output for them is identical to the
-    full ``make data`` warehouse (see ``tests/conftest.py``).
-    """
-    flatten([], directory, case_chart_paths(CASES_DIR))
-    return directory
 
 
 def run_cases(

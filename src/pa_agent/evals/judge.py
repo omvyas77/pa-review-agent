@@ -36,9 +36,10 @@ from pydantic import BaseModel, ConfigDict
 
 from pa_agent.agent.prompts import chat_prompt, fact_guide_name, text_prompt
 from pa_agent.config import REPO_ROOT, ModelSpec, Settings, load_models
+from pa_agent.data.flatten import build_case_warehouse
 from pa_agent.data.warehouse import Warehouse
 from pa_agent.evals.metrics import Rate, rate
-from pa_agent.evals.run import Estimate, build_case_warehouse, confirm, load_results
+from pa_agent.evals.run import Estimate, confirm, load_results
 from pa_agent.evals.schema import CaseResult
 from pa_agent.llm.bedrock import (
     BedrockChat,

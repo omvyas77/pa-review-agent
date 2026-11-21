@@ -27,6 +27,7 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from pa_agent.config import REPO_ROOT
 from pa_agent.data.tables import TABLES, Source, arrow_schema
 from pa_agent.fhir.parse import ParsedBundle, parse_bundle
 
@@ -80,6 +81,22 @@ def flatten(
         pq.write_table(table, output_dir / f"{name}.parquet", compression="zstd")
         counts[name] = table.num_rows
     return counts
+
+
+CASES_DIR = REPO_ROOT / "data" / "cases" / "generated"
+# The case-only warehouse lives with other scratch output (gitignored).
+DEFAULT_CASE_WAREHOUSE = REPO_ROOT / "results" / "tmp" / "case_warehouse"
+
+
+def build_case_warehouse(directory: Path = DEFAULT_CASE_WAREHOUSE) -> Path:
+    """A DuckDB warehouse of the 70 case charts only (about a second; no Java, no Synthea).
+
+    Case patients carry no Synthea history, so every tool output for them is identical to the
+    full ``make data`` warehouse (see ``tests/conftest.py``). The evals, CI and the CLI use it
+    when the full warehouse has not been built.
+    """
+    flatten([], directory, case_chart_paths(CASES_DIR))
+    return directory
 
 
 def checksums(directory: Path) -> dict[str, str]:

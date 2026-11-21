@@ -24,6 +24,7 @@ from pa_agent.agent.deps import AgentDeps
 from pa_agent.agent.graph import run_agent
 from pa_agent.agent.state import AgentState
 from pa_agent.config import REPO_ROOT, Settings, load_models
+from pa_agent.data.flatten import build_case_warehouse
 from pa_agent.data.warehouse import DEFAULT_WAREHOUSE_DIR, Warehouse
 from pa_agent.guardrails import NoopGuardrails
 from pa_agent.llm.bedrock import BedrockChat, ConverseClient, LlmTransport, make_bedrock_client
@@ -152,6 +153,15 @@ def report(state: AgentState, label: dict[str, Any], model: str, mode: str) -> s
     return "\n".join(lines)
 
 
+def default_warehouse(full: Path | None = None) -> Path:
+    """The full ``make data`` warehouse if it exists, else the case-only one (no Java needed)."""
+    full = full or DEFAULT_WAREHOUSE_DIR
+    if (full / "patients.parquet").exists():
+        return full
+    print("data/warehouse not built; using the case-only warehouse", file=sys.stderr)
+    return build_case_warehouse()
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="pa-agent", description="Run the PA review agent.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -161,7 +171,12 @@ def main(argv: list[str] | None = None) -> int:
     modes = run.add_mutually_exclusive_group()
     modes.add_argument("--record", action="store_true", help="call Bedrock and save replays")
     modes.add_argument("--replay", action="store_true", help="serve saved replays ($0)")
-    run.add_argument("--warehouse", type=Path, default=DEFAULT_WAREHOUSE_DIR)
+    run.add_argument(
+        "--warehouse",
+        type=Path,
+        default=None,
+        help="warehouse dir (default: data/warehouse, or the case-only warehouse if not built)",
+    )
     run.add_argument("--verbose", action="store_true", help="JSON logs on stderr")
     args = parser.parse_args(argv)
 
@@ -170,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
     model = args.model or settings.pa_model_default
     mode = "record" if args.record else "replay" if args.replay else settings.pa_llm_mode
     request, label = load_case(args.case)
-    warehouse = Warehouse(args.warehouse)
+    warehouse = Warehouse(args.warehouse or default_warehouse())
     try:
         transport = make_transport(mode, args.case, model, settings)
         state = run_agent(build_deps(transport, model, warehouse, settings), request, args.case)
