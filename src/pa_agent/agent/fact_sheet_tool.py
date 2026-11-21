@@ -117,12 +117,21 @@ def _fact_problems(name: str, fact: FactValue, spec: FactSpec) -> list[str]:
             problems.append(f"{name}: a found fact needs at least one quote")
         if (problem := _type_problem(fact.value, spec)) is not None:
             problems.append(f"{name}: value {problem}")
-    elif fact.status == "searched_none_found":
-        if spec.type != "enum_list":
+    else:
+        # A fact the model says is absent must not carry quotes: that contradiction means the
+        # model saw something and mislabeled it (O-P1-01: edema quoted, status "none found").
+        if fact.status != "conflict" and fact.evidence:
+            problems.append(
+                f"{name}: a {fact.status} fact takes no evidence; if a quote shows the fact, "
+                "use status found with that value"
+            )
+        if fact.status == "searched_none_found" and spec.type != "enum_list":
             problems.append(f"{name}: searched_none_found is only for list facts")
-        elif fact.value not in (None, []):
+        elif fact.status == "searched_none_found" and fact.value not in (None, []):
             problems.append(f"{name}: searched_none_found takes the value []")
-    elif fact.status == "conflict":
+        elif fact.status in ("not_found", "not_applicable") and fact.value is not None:
+            problems.append(f"{name}: a {fact.status} fact takes no value")
+    if fact.status == "conflict":
         for candidate in fact.candidates:
             if (problem := _type_problem(candidate.value, spec)) is not None:
                 problems.append(f"{name}: candidate value {problem}")
