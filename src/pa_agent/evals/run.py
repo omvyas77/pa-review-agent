@@ -71,6 +71,7 @@ from pa_agent.llm.replay import (
     DEFAULT_REPLAY_DIR,
     RecordingTransport,
     ReplayTransport,
+    ResumeRecordingTransport,
     StaleReplayError,
 )
 from pa_agent.policies.loader import PolicySet, default_policies
@@ -257,6 +258,7 @@ class RunContext:
     spec: ModelSpec | None = None
     max_usd: float = DEFAULT_MAX_USD
     max_errors: int | None = None  # live and record: stop after this many failed cases
+    resume: bool = False  # record: reuse each case's unchanged leading calls
     limiter: RateLimiter | None = None
     _spent: float = 0.0
     _errors: int = 0
@@ -314,6 +316,9 @@ def _transport(
     counter = RetryCountingClient(ctx.client)
     if ctx.mode == "record":
         assert staging is not None
+        if ctx.resume:
+            previous = ctx.replay_dir / case_id
+            return ResumeRecordingTransport(counter, staging, previous), counter
         return RecordingTransport(counter, staging), counter
     return counter, counter
 
@@ -717,6 +722,11 @@ def main(argv: list[str] | None = None) -> int:
         help="live/record: model calls per minute across all workers",
     )
     parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="record: replay each case's unchanged calls, pay only from the first changed one",
+    )
+    parser.add_argument(
         "--max-errors",
         type=int,
         default=DEFAULT_MAX_ERRORS,
@@ -774,6 +784,7 @@ def main(argv: list[str] | None = None) -> int:
         spec=spec,
         max_usd=args.max_usd,
         max_errors=args.max_errors if mode in ("live", "record") else None,
+        resume=args.resume and mode == "record",
         limiter=RateLimiter(args.rpm) if mode in ("live", "record") and args.rpm > 0 else None,
     )
     results, stopped = run_cases(

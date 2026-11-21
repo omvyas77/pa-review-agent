@@ -71,6 +71,7 @@ eval-replay:
 #   make eval-live N=10 MODEL=haiku                  first N cases of the smoke set
 #   make eval-live CASES=all MODEL=haiku RECORD=1    all 70, saving replays for the CI gate
 #   make eval-live CASES=all APPROACH=single_prompt  the single-prompt baseline
+#   make eval-live CASES=all RECORD=1 RESUME=1       re-record from each case's first changed call
 # One case at a time, model calls spaced to RPM per minute: three parallel workers hit this
 # account's Bedrock request quota and failed 62 of 70 cases (docs/PROGRESS.md).
 MODEL ?= haiku
@@ -81,7 +82,7 @@ RPM ?= 15
 eval-live:
 	$(UV_RUN) python -m pa_agent.evals.run --approach $(APPROACH) --model $(MODEL) \
 		--mode $(if $(RECORD),record,live) --cases $(CASES) $(if $(N),--limit $(N)) \
-		--workers $(WORKERS) --rpm $(RPM) $(if $(YES),--yes)
+		--workers $(WORKERS) --rpm $(RPM) $(if $(RESUME),--resume) $(if $(YES),--yes)
 
 # The rules-only baseline on all 70 cases (no model, $0), written to results/.
 eval-rules:

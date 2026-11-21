@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -85,3 +86,37 @@ def test_a_new_recording_replaces_the_old_files(tmp_path: Path) -> None:
 def test_hash_ignores_key_order() -> None:
     assert request_sha256({"a": 1, "b": [1, 2]}) == request_sha256({"b": [1, 2], "a": 1})
     assert request_sha256({"a": 1}) != request_sha256({"a": 2})
+
+
+def test_resume_reuses_matching_calls_and_records_from_the_first_change(tmp_path: Path) -> None:
+    from pa_agent.llm.replay import RecordingTransport, ResumeRecordingTransport
+
+    old_dir, new_dir = tmp_path / "old", tmp_path / "new"
+    first = {"messages": ["evidence"]}
+    second = {"messages": ["extract v1"]}
+
+    class Model:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def converse(self, **kwargs: Any) -> dict[str, Any]:
+            self.calls += 1
+            return {"output": {"n": self.calls}}
+
+    recorder = RecordingTransport(Model(), old_dir)
+    recorder.send("evidence_loop", first)
+    recorder.send("extract_facts", second)
+
+    model = Model()
+    resumed = ResumeRecordingTransport(model, new_dir, previous=old_dir)
+    assert resumed.send("evidence_loop", first) == {"output": {"n": 1}}  # served from old
+    assert resumed.send("extract_facts", {"messages": ["extract v2"]}) == {"output": {"n": 1}}
+    assert model.calls == 1 and resumed.replayed == 1  # only the changed call was paid for
+    assert sorted(p.name for p in new_dir.iterdir()) == [
+        "01-evidence_loop.json",
+        "02-extract_facts.json",
+    ]
+    replay = ReplayTransport(new_dir)
+    replay.send("evidence_loop", first)
+    replay.send("extract_facts", {"messages": ["extract v2"]})
+    assert replay.unused() == []

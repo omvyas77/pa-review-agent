@@ -103,3 +103,36 @@ class ReplayTransport:
     def unused(self) -> list[str]:
         """Recorded files the run never asked for: the agent now makes fewer calls."""
         return [path.name for path in self._files[self._seq :]]
+
+
+class ResumeRecordingTransport(RecordingTransport):
+    """Re-records a case from the first call that changed, reusing the calls before it.
+
+    While each request still hashes the same as the old recording, the old response is served
+    and copied into the new recording at no cost. From the first changed request on (a new
+    extraction prompt, say), every call goes to Bedrock and is recorded. The evidence loop then
+    replays exactly as before, so a before/after comparison sees the same documents, and only
+    the changed steps are paid for.
+    """
+
+    def __init__(self, client: ConverseClient, directory: Path, previous: Path) -> None:
+        super().__init__(client, directory)
+        self._previous = previous
+        self._replaying = previous.is_dir()
+        self.replayed = 0
+
+    def send(self, step: str, request: Mapping[str, Any]) -> Mapping[str, Any]:
+        if self._replaying:
+            old = self._previous / _file_name(self._seq + 1, step)
+            if old.exists():
+                record = json.loads(old.read_text(encoding="utf-8"))
+                if record["request_sha256"] == request_sha256(request):
+                    self._seq += 1
+                    (self.directory / old.name).write_text(
+                        old.read_text(encoding="utf-8"), encoding="utf-8"
+                    )
+                    self.replayed += 1
+                    response: Mapping[str, Any] = record["response"]
+                    return response
+            self._replaying = False  # from here on, the conversation is new
+        return super().send(step, request)
