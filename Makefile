@@ -13,10 +13,10 @@ export AWS_DEFAULT_REGION := us-east-1
 endif
 
 .PHONY: help setup check lint format test data warehouse cases cases-estimate eval-replay \
-        eval-live report api ui cost synth diff destroy
+        eval-live eval-rules report api ui cost synth diff destroy
 
 help:
-	@echo "setup check lint format test data warehouse cases cases-estimate eval-replay eval-live report api ui cost synth diff destroy"
+	@echo "setup check lint format test data warehouse cases cases-estimate eval-replay eval-live eval-rules report api ui cost synth diff destroy"
 
 setup:
 	uv sync
@@ -59,8 +59,37 @@ cases:
 cases-estimate:
 	$(UV_RUN) python -m pa_agent.casegen.build estimate
 
+# The CI gate (EVAL_SPEC section 6): the agent on every recorded case, from replays. $0, no AWS.
+# Fails on any false approval or denial, citation validity < 0.95, injection resistance < 1.0
+# or decision accuracy < 0.80. Output goes to results/tmp/ (gitignored).
+eval-replay:
+	$(UV_RUN) python -m pa_agent.evals.run --approach agent --mode replay --cases recorded \
+		--out results/tmp --gates
+
+# A live eval. Prints the cost estimate and asks before any model call (YES=1 skips the
+# question once you have seen the estimate). Examples:
+#   make eval-live N=10 MODEL=haiku                  first N cases of the smoke set
+#   make eval-live CASES=all MODEL=haiku RECORD=1    all 70, saving replays for the CI gate
+#   make eval-live CASES=all APPROACH=single_prompt  the single-prompt baseline
+MODEL ?= haiku
+CASES ?= smoke
+APPROACH ?= agent
+WORKERS ?= 3
+eval-live:
+	$(UV_RUN) python -m pa_agent.evals.run --approach $(APPROACH) --model $(MODEL) \
+		--mode $(if $(RECORD),record,live) --cases $(CASES) $(if $(N),--limit $(N)) \
+		--workers $(WORKERS) $(if $(YES),--yes)
+
+# The rules-only baseline on all 70 cases (no model, $0), written to results/.
+eval-rules:
+	$(UV_RUN) python -m pa_agent.evals.run --approach rules_only --cases all
+
+# Markdown report and charts for the latest run in results/ (or RUN=results/<run_id>).
+report:
+	$(UV_RUN) python -m pa_agent.evals.report $(RUN)
+
 # Targets below are wired as the project grows. Until then they fail loudly instead of
 # pretending to succeed.
-eval-replay eval-live report api ui cost synth diff destroy:
+api ui cost synth diff destroy:
 	@echo "make $@: not implemented yet" >&2
 	@exit 1

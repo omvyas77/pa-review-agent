@@ -10,12 +10,15 @@ from __future__ import annotations
 from pa_agent.agent.deps import AgentDeps
 from pa_agent.agent.state import AgentState
 from pa_agent.citations import OBSERVATION_CODES, CitationContext, verify_fact_sheet
-from pa_agent.tools.backend import DocumentText
+from pa_agent.policies.schema import FactSheet
+from pa_agent.tools.backend import DocumentText, ToolBackend
 
 
-def verify(state: AgentState, deps: AgentDeps) -> AgentState:
-    policy, request, sheet = state["policy"], state["request"], state["fact_sheet"]
-    assert policy is not None
+def citation_context(sheet: FactSheet, patient_id: str, backend: ToolBackend) -> CitationContext:
+    """Every cited document and the structured results the checks compare against.
+
+    Shared with the rules-only baseline, so both are verified by exactly the same code.
+    """
     cited = {
         item.document_id
         for fact in sheet.facts.values()
@@ -23,20 +26,24 @@ def verify(state: AgentState, deps: AgentDeps) -> AgentState:
     }
     documents: dict[str, DocumentText] = {}
     for document_id in sorted(cited):
-        document = deps.backend.read_document(document_id)
+        document = backend.read_document(document_id)
         if document is not None:
             documents[document_id] = document
     observations = {
         name: [
             obs.value_num
             for code in codes
-            for obs in deps.backend.get_observations(request.patient_id, code=code)
+            for obs in backend.get_observations(patient_id, code=code)
             if obs.value_num is not None
         ]
         for name, codes in OBSERVATION_CODES.items()
         if name in sheet.facts and sheet.facts[name].status == "found"
     }
-    context = CitationContext(
-        patient_id=request.patient_id, documents=documents, observations=observations
-    )
+    return CitationContext(patient_id=patient_id, documents=documents, observations=observations)
+
+
+def verify(state: AgentState, deps: AgentDeps) -> AgentState:
+    policy, request, sheet = state["policy"], state["request"], state["fact_sheet"]
+    assert policy is not None
+    context = citation_context(sheet, request.patient_id, deps.backend)
     return {"verification": verify_fact_sheet(sheet, policy, context)}
