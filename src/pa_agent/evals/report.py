@@ -138,7 +138,11 @@ def accuracy_cost_chart(rows: Sequence[tuple[RunMeta, RunMetrics]], path: Path) 
         ax.errorbar(
             x,
             y,
-            yerr=[[y - metrics.decision_accuracy.lo], [metrics.decision_accuracy.hi - y]],
+            # Clamp at 0: at 70/70 the upper bound is 1.0 minus a floating-point hair.
+            yerr=[
+                [max(0.0, y - metrics.decision_accuracy.lo)],
+                [max(0.0, metrics.decision_accuracy.hi - y)],
+            ],
             fmt="o",
             color=color,
             ecolor=color,
