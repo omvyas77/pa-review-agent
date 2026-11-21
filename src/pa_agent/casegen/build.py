@@ -534,11 +534,15 @@ def _write_review_sample(sample: list[CasePlan], layout: Layout) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("estimate", help="count pending notes and estimate their cost")
+    estimate_cmd = sub.add_parser("estimate", help="count pending notes and estimate their cost")
+    estimate_cmd.add_argument("--model", default=None, help="alias in config/models.yaml")
     generate = sub.add_parser("generate", help="write pending notes with the model, then assemble")
     generate.add_argument("--model", default=None, help="alias in config/models.yaml")
     generate.add_argument("--yes", action="store_true", help="skip the confirmation prompt")
     generate.add_argument("--max-cost", type=float, default=5.0, help="USD cap for this run")
+    generate.add_argument(
+        "--limit", type=int, default=None, help="write at most N notes (a trial run; no assembly)"
+    )
     sub.add_parser("assemble", help="write bundles, labels, index and review sample (free)")
     args = parser.parse_args(argv)
     configure_json_logging()
@@ -561,6 +565,8 @@ def main(argv: list[str] | None = None) -> int:
 
     prompt = load_prompt()
     pending = pending_documents(plans, layout)
+    if getattr(args, "limit", None) is not None:
+        pending = pending[: args.limit]
     estimate = estimate_cost([spec for _, spec in pending], prompt, model)
     print(f"{len(plans)} cases; {estimate.describe()}")
     if args.command == "estimate":
@@ -572,6 +578,10 @@ def main(argv: list[str] | None = None) -> int:
         chat = BedrockChat(make_bedrock_client(settings), model)
         spent = generate_notes(pending, BedrockNoteWriter(chat, prompt), layout, args.max_cost)
         print(f"generated {len(pending)} notes for ${spent:.4f}")
+    remaining = len(pending_documents(plans, layout))
+    if remaining:
+        print(f"{remaining} notes still pending; not assembling yet")
+        return 0
     count = assemble(plans, layout, seed)
     print(f"assembled {count} cases in {layout.generated}")
     return 0
