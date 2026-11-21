@@ -17,8 +17,10 @@ from pa_agent.evals.report import failures, render, root_cause
 from pa_agent.evals.run import (
     Estimate,
     MeteredTransport,
+    RateLimiter,
     RunContext,
     confirm,
+    keep_recording,
     load_results,
     main,
     recorded_case_costs,
@@ -235,3 +237,69 @@ def test_failures_rank_false_approvals_first_with_a_root_cause() -> None:
     assert root_cause(approve) == "fact mismatch: ahi_or_rdi: expected 6, got 16"
     assert root_cause(unverified) == "unverified fact: ahi_or_rdi (quote_in_document)"
     assert root_cause(_row(errors=["extract: Boom: x"])).startswith("error: extract")
+
+
+# --- rails for a small Bedrock quota (the 2026-11-21 throttled run) ------------------------
+
+
+def test_rate_limiter_spaces_calls_across_workers() -> None:
+    now = [100.0]
+    slept: list[float] = []
+
+    def sleep(seconds: float) -> None:
+        slept.append(seconds)
+        now[0] += seconds
+
+    limiter = RateLimiter(15, clock=lambda: now[0], sleep=sleep)  # one call every 4 s
+    waits = [limiter.wait() for _ in range(3)]
+    assert waits == [0.0, 4.0, 4.0] and slept == [4.0, 4.0]
+    now[0] += 10  # a slow model call: the next one may start at once
+    assert limiter.wait() == 0.0
+    with pytest.raises(ValueError):
+        RateLimiter(0)
+
+
+def test_rate_limit_waits_are_left_out_of_live_latency() -> None:
+    row = _row(latency_ms=60_000, rate_limit_wait_ms=45_000)
+    assert row.latency_estimate_ms == 15_000
+
+
+class _Throttled:
+    """A Bedrock client that refuses every call, like the throttled account did."""
+
+    def converse(self, **kwargs: Any) -> dict[str, Any]:
+        raise RuntimeError("ThrottlingException: Too many requests, please wait")
+
+
+def test_a_failed_recording_never_replaces_a_good_one(
+    tmp_path: Path, case_warehouse_dir: Path
+) -> None:
+    replay_dir = _copy_case(tmp_path, "C-A2-01")
+    before = {p.name: p.read_bytes() for p in (replay_dir / "C-A2-01").glob("*.json")}
+    ctx = context(replay_dir, mode="record", client=_Throttled(), max_errors=5)
+    cases = select_cases(load_cases(), "C-A2-01", replay_dir)
+    results, _ = run_cases(ctx, cases, case_warehouse_dir)
+    row = results[0]
+    assert row.outcome == "ROUTE_TO_CLINICIAN" and row.reason_codes == ["PROCESSING_ERROR"]
+    assert any("recording discarded" in e for e in row.errors)
+    after = {p.name: p.read_bytes() for p in (replay_dir / "C-A2-01").glob("*.json")}
+    assert after == before  # the good recording survived
+    assert ctx.error_count == 1 and ctx.spent == 0
+
+
+def test_a_clean_recording_replaces_the_old_one(tmp_path: Path) -> None:
+    target = tmp_path / "replays" / "C-X-01"
+    target.mkdir(parents=True)
+    (target / "01-old.json").write_text("{}")
+    staging = tmp_path / "staging"
+    staging.mkdir()
+    (staging / "01-new.json").write_text("{}")
+    assert keep_recording(staging, target, clean=True)
+    assert [p.name for p in target.iterdir()] == ["01-new.json"] and not staging.exists()
+
+
+def test_repeated_failures_stop_the_run(tmp_path: Path, case_warehouse_dir: Path) -> None:
+    ctx = context(tmp_path, mode="live", client=_Throttled(), max_errors=2)
+    cases = select_cases(load_cases(), "C-A1", DEFAULT_REPLAY_DIR)  # 6 cases
+    results, stopped = run_cases(ctx, cases, case_warehouse_dir)
+    assert len(results) == 2 and stopped is not None and "2 cases failed" in stopped

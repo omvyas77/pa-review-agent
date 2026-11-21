@@ -90,6 +90,9 @@ class CaseResult(_Row):
     # Bedrock-reported time of each recorded call (``metrics.latencyMs``) is kept separately.
     latency_ms: int = 0
     model_latency_ms: int = 0
+    # Live runs: time spent waiting on the client-side rate limiter (an artifact of a small
+    # account quota, not of the agent), left out of the latency estimate.
+    rate_limit_wait_ms: int = 0
 
     errors: list[str] = []
     prompt_versions: dict[str, str] = {}
@@ -100,10 +103,10 @@ class CaseResult(_Row):
 
     @property
     def latency_estimate_ms(self) -> int:
-        """Live runs: the wall clock. Replays: local time plus the recorded model time."""
+        """Live runs: the wall clock minus rate-limit waits. Replays: local plus recorded time."""
         if self.mode == "replay":
             return self.latency_ms + self.model_latency_ms
-        return self.latency_ms
+        return max(0, self.latency_ms - self.rate_limit_wait_ms)
 
 
 class RunMeta(_Row):

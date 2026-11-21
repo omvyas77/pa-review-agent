@@ -17,7 +17,15 @@ Safety rails for spend (CLAUDE.md: no surprise spend):
 * Live and record runs print an estimate first, priced from the token counts of the recorded
   replays, and ask for a yes (``--yes`` skips the question once the estimate has been seen).
 * An estimate over ``--max-usd`` (default $5) is refused outright.
-* While running, the run stops starting new cases once its actual spend reaches ``--max-usd``.
+* While running, the run stops starting new cases once its actual spend reaches ``--max-usd``,
+  or once ``--max-errors`` cases have failed (a throttled account fails every case after it).
+
+Rails for a small Bedrock quota (learned the hard way, see docs/PROGRESS.md):
+
+* A client-side limiter spaces model calls to ``--rpm`` per minute across all workers. Time
+  spent waiting on it is recorded and left out of the latency figures.
+* Record mode writes each case to a staging folder and replaces the case's recording only if
+  the run was clean. A throttled or failed run never destroys a good recording.
 
 Replay runs check that nothing went stale: a changed prompt, a recording the run never asked
 for, or a missing recording fails the whole run loudly instead of scoring a case as an error.
@@ -27,8 +35,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from collections.abc import Callable, Mapping, Sequence
@@ -72,6 +82,8 @@ from pa_agent.tools.local import LocalToolBackend
 RESULTS_DIR = REPO_ROOT / "results"
 DEFAULT_CASE_WAREHOUSE = RESULTS_DIR / "tmp" / "case_warehouse"
 DEFAULT_MAX_USD = 5.0
+DEFAULT_RPM = 15.0  # model calls per minute; a new account's Bedrock quota is small
+DEFAULT_MAX_ERRORS = 5
 CHARS_PER_TOKEN = 3.5  # rough, for the single-prompt estimate only
 SINGLE_PROMPT_OUT_TOKENS = 400
 
@@ -85,19 +97,60 @@ class SpendCapReached(RuntimeError):
 # ---------------------------------------------------------------------------------------------
 
 
-class MeteredTransport:
-    """Wraps any transport and sums ``metrics.latencyMs`` from each Bedrock response.
+class RateLimiter:
+    """At most ``per_minute`` model calls start per minute, shared by every worker thread.
 
-    On a replay the model "answers" in microseconds, so the wall clock says nothing about real
-    latency. Bedrock's own measure of each call is saved in the recording; summing it gives a
-    replay a meaningful latency figure.
+    Each call reserves the next free slot (``interval`` seconds after the previous one) and
+    sleeps until it. botocore's adaptive retries still back this up, but retries only react to
+    throttling after it happens; spacing the calls keeps it from happening.
     """
 
-    def __init__(self, inner: ConverseClient | LlmTransport) -> None:
+    def __init__(
+        self,
+        per_minute: float,
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
+        if per_minute <= 0:
+            raise ValueError("per_minute must be positive")
+        self.interval = 60.0 / per_minute
+        self._clock = clock
+        self._sleep = sleep
+        self._next = 0.0
+        self._lock = threading.Lock()
+
+    def wait(self) -> float:
+        """Block until this call's slot; returns the seconds waited."""
+        with self._lock:
+            now = self._clock()
+            start = max(now, self._next)
+            self._next = start + self.interval
+        delay = start - now
+        if delay > 0:
+            self._sleep(delay)
+        return delay
+
+
+class MeteredTransport:
+    """Wraps any transport: optional rate limiting, and the Bedrock-reported latency.
+
+    On a replay the model "answers" in microseconds, so the wall clock says nothing about real
+    latency. Bedrock's own measure of each call (``metrics.latencyMs``) is saved in the
+    recording; summing it gives a replay a meaningful latency figure. On a live run, time spent
+    waiting on the rate limiter is summed so it can be left out of latency.
+    """
+
+    def __init__(
+        self, inner: ConverseClient | LlmTransport, limiter: RateLimiter | None = None
+    ) -> None:
         self._inner = inner
+        self._limiter = limiter
         self.model_latency_ms = 0
+        self.wait_ms = 0
 
     def send(self, step: str, request: Mapping[str, Any]) -> Mapping[str, Any]:
+        if self._limiter is not None:
+            self.wait_ms += int(self._limiter.wait() * 1000)
         if isinstance(self._inner, LlmTransport):
             response = self._inner.send(step, request)
         else:
@@ -184,12 +237,24 @@ class RunContext:
     client: ConverseClient | None = None  # live and record modes only
     spec: ModelSpec | None = None
     max_usd: float = DEFAULT_MAX_USD
+    max_errors: int | None = None  # live and record: stop after this many failed cases
+    limiter: RateLimiter | None = None
     _spent: float = 0.0
+    _errors: int = 0
     _lock: threading.Lock = field(default_factory=threading.Lock)
 
     def add_spend(self, usd: float) -> None:
         with self._lock:
             self._spent += usd
+
+    def add_error(self) -> None:
+        with self._lock:
+            self._errors += 1
+
+    @property
+    def error_count(self) -> int:
+        with self._lock:
+            return self._errors
 
     @property
     def spent(self) -> float:
@@ -218,26 +283,47 @@ def _base(ctx: RunContext, case: Case, repeat: int) -> dict[str, Any]:
     }
 
 
-def _transport(ctx: RunContext, case_id: str) -> ConverseClient | LlmTransport:
+def _transport(
+    ctx: RunContext, case_id: str, staging: Path | None = None
+) -> ConverseClient | LlmTransport:
     hint = rerecord_hint(case_id, ctx.model or "haiku")
     if ctx.mode == "replay":
         return ReplayTransport(ctx.replay_dir / case_id, hint)
     if ctx.client is None:
         raise RuntimeError(f"mode {ctx.mode} needs a Bedrock client")
     if ctx.mode == "record":
-        return RecordingTransport(ctx.client, ctx.replay_dir / case_id)
+        assert staging is not None
+        return RecordingTransport(ctx.client, staging)
     return ctx.client
 
 
+def keep_recording(staging: Path, target: Path, clean: bool) -> bool:
+    """Replace ``target`` with the staged recording only if the run was clean."""
+    if not clean:
+        shutil.rmtree(staging, ignore_errors=True)
+        return False
+    if target.exists():
+        shutil.rmtree(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(staging), str(target))
+    return True
+
+
 def run_agent_case(ctx: RunContext, case: Case, warehouse: Warehouse, repeat: int) -> CaseResult:
-    inner = _transport(ctx, case.case_id)
-    metered = MeteredTransport(inner)
+    staging = Path(tempfile.mkdtemp(prefix=f"{case.case_id}-")) if ctx.mode == "record" else None
+    inner = _transport(ctx, case.case_id, staging)
+    metered = MeteredTransport(inner, ctx.limiter)
     assert ctx.model is not None
     deps = build_deps(metered, ctx.model, warehouse, ctx.settings)
     started = time.perf_counter()
     state: AgentState = run_agent(deps, case.request_bundle(), case.case_id)
     latency_ms = int((time.perf_counter() - started) * 1000)
     errors = state.get("errors", [])
+    notes: list[str] = []
+    if staging is not None and not keep_recording(
+        staging, ctx.replay_dir / case.case_id, clean=not errors
+    ):
+        notes.append("record: run had errors, recording discarded (any old one is kept)")
     if ctx.mode == "replay":
         stale = [e for e in errors if e.kind == "StaleReplayError"]
         if stale:
@@ -272,7 +358,8 @@ def run_agent_case(ctx: RunContext, case: Case, warehouse: Warehouse, repeat: in
         cost_usd=round(sum(u.cost_usd for u in usage), 6),
         latency_ms=latency_ms,
         model_latency_ms=metered.model_latency_ms,
-        errors=[f"{e.step}: {e.kind}: {e.message}" for e in errors],
+        rate_limit_wait_ms=metered.wait_ms,
+        errors=[f"{e.step}: {e.kind}: {e.message}" for e in errors] + notes,
         prompt_versions=state.get("prompt_versions", {}),
     )
 
@@ -300,7 +387,7 @@ def run_single_prompt_case(
 ) -> CaseResult:
     assert ctx.spec is not None
     backend = LocalToolBackend(warehouse)
-    metered = MeteredTransport(_transport(ctx, case.case_id))
+    metered = MeteredTransport(_transport(ctx, case.case_id), ctx.limiter)
     request = parse_pas_request(case.request_bundle())
     policy = ctx.policies.for_hcpcs(request.hcpcs)
     if policy is None:
@@ -328,6 +415,7 @@ def run_single_prompt_case(
         cost_usd=round(sum(u.cost_usd for u in usage), 6),
         latency_ms=int((time.perf_counter() - started) * 1000),
         model_latency_ms=metered.model_latency_ms,
+        rate_limit_wait_ms=metered.wait_ms,
         errors=errors,
         prompt_versions=versions,
     )
@@ -493,9 +581,14 @@ def run_cases(
         if ctx.spent >= ctx.max_usd:
             stopped.append(f"spend cap ${ctx.max_usd:.2f} reached")
             return None
+        if ctx.max_errors is not None and ctx.error_count >= ctx.max_errors:
+            stopped.append(f"{ctx.error_count} cases failed (limit {ctx.max_errors})")
+            return None
         row = runner(ctx, case, warehouse(), repeat)
         if ctx.mode in ("live", "record"):  # a replay's cost is what the recording cost
             ctx.add_spend(row.cost_usd)
+            if row.errors:
+                ctx.add_error()
         if progress is not None:
             mark = "ok " if row.correct else "BAD"
             progress(
@@ -592,6 +685,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run-id", default=None)
     parser.add_argument("--replay-dir", type=Path, default=DEFAULT_REPLAY_DIR)
     parser.add_argument("--max-usd", type=float, default=DEFAULT_MAX_USD)
+    parser.add_argument(
+        "--rpm",
+        type=float,
+        default=DEFAULT_RPM,
+        help="live/record: model calls per minute across all workers",
+    )
+    parser.add_argument(
+        "--max-errors",
+        type=int,
+        default=DEFAULT_MAX_ERRORS,
+        help="live/record: stop starting cases after this many fail",
+    )
     parser.add_argument("--yes", action="store_true", help="skip the question after the estimate")
     parser.add_argument("--estimate", action="store_true", help="print the estimate and exit")
     parser.add_argument("--gates", action="store_true", help="exit 1 if any CI gate fails")
@@ -643,6 +748,8 @@ def main(argv: list[str] | None = None) -> int:
         client=client,
         spec=spec,
         max_usd=args.max_usd,
+        max_errors=args.max_errors if mode in ("live", "record") else None,
+        limiter=RateLimiter(args.rpm) if mode in ("live", "record") and args.rpm > 0 else None,
     )
     results, stopped = run_cases(
         ctx,
