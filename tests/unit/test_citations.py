@@ -158,3 +158,16 @@ def test_short_paragraphs_merge_into_the_next_passage() -> None:
     passages = split_passages(text)
     assert passages[0].startswith("A. General\n\nLong sentence.")
     assert passages[-1] == "tail"
+
+
+def test_dates_the_way_clinics_write_them() -> None:
+    """Found by the hard set (H-C6-02, H-C6-03): correct quotes were rejected."""
+    assert dates_in("Date of service: April 21, 2026") == {date(2026, 4, 21)}
+    assert dates_in("Recording date: May 6, 2026") == {date(2026, 5, 6)}
+    assert dates_in("seen Apr. 9 2026 and 21 Sept 2026") == {date(2026, 4, 9), date(2026, 9, 21)}
+    assert dates_in("Visit date: 3/3/26") == {date(2026, 3, 3)}
+    assert dates_in("Study performed: 3/19/26.") == {date(2026, 3, 19)}
+    # Not dates: a fraction, a ratio of three numbers, an impossible day.
+    assert dates_in("H/H 20.1/61%") == set()
+    assert dates_in("7.43/37/53/24") == set()
+    assert dates_in("February 30, 2026") == set()

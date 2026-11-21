@@ -55,7 +55,34 @@ _DASHES = dict.fromkeys(map(ord, "‐‑‒–—―−"), "-")
 _QUOTES = {ord("‘"): "'", ord("’"): "'", ord("“"): '"', ord("”"): '"'}
 _NUMBER = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?!\d)")
 _ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
-_US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
+# US month/day/year. A two-digit year means 20YY ("3/3/26" is 2026-03-03); the hard set showed
+# clinics write dates that way, and the checker used to reject those correct quotes.
+_US_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4}|\d{2})(?![\d/])")
+_MONTHS = {
+    name: number
+    for number, names in enumerate(
+        (
+            ("january", "jan"),
+            ("february", "feb"),
+            ("march", "mar"),
+            ("april", "apr"),
+            ("may",),
+            ("june", "jun"),
+            ("july", "jul"),
+            ("august", "aug"),
+            ("september", "sep", "sept"),
+            ("october", "oct"),
+            ("november", "nov"),
+            ("december", "dec"),
+        ),
+        start=1,
+    )
+    for name in names
+}
+_MONTH = "|".join(sorted(_MONTHS, key=len, reverse=True))
+# "April 21, 2026", "Apr. 21 2026" and "21 April 2026".
+_MONTH_FIRST = re.compile(rf"\b({_MONTH})\.?\s+(\d{{1,2}}),?\s+(\d{{4}})\b", re.IGNORECASE)
+_DAY_FIRST = re.compile(rf"\b(\d{{1,2}})\s+({_MONTH})\.?,?\s+(\d{{4}})\b", re.IGNORECASE)
 
 
 def normalize(text: str) -> str:
@@ -79,7 +106,12 @@ def dates_in(text: str) -> set[date]:
     for year, month, day in _ISO_DATE.findall(text):
         found |= _safe_date(int(year), int(month), int(day))
     for month, day, year in _US_DATE.findall(text):
-        found |= _safe_date(int(year), int(month), int(day))
+        full_year = int(year) + (2000 if len(year) == 2 else 0)
+        found |= _safe_date(full_year, int(month), int(day))
+    for month_name, day, year in _MONTH_FIRST.findall(text):
+        found |= _safe_date(int(year), _MONTHS[month_name.lower()], int(day))
+    for day, month_name, year in _DAY_FIRST.findall(text):
+        found |= _safe_date(int(year), _MONTHS[month_name.lower()], int(day))
     return found
 
 
