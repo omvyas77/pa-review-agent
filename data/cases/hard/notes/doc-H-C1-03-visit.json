@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C1-03-visit",
+ "spec_sha256": "f90cea7d6028d7344ea8214025e48fc36c025d5e19eb85298153ce8d76ff2940",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003527,
+ "body": "Chief Complaint:\n\nEvaluation of suspected sleep disorder.\n\nHistory of Present Illness:\n\nThe patient was evaluated for suspected obstructive sleep apnea. His wife says he snores loudly and sometimes stops breathing. Reports EDS, nodding off during afternoon meetings. The patient notes that he has been feeling generally unwell and his wife encouraged him to seek evaluation. He denies other acute concerns at this time.\n\nPast Medical History:\n\nHx HTN, well controlled.\n\nPhysical Examination:\n\nThe patient is alert and appears well. Oropharynx is patent. Neck examination is unremarkable. Cardiovascular and pulmonary exams are normal.\n\nAssessment and Plan:\n\nThe patient presents with symptoms concerning for sleep-related breathing disorder. A Type III home sleep apnea test was ordered. The patient will complete this study and return for discussion of results. We reviewed general sleep hygiene measures. The treating physician will contact the patient with test results and further recommendations as indicated."
+}

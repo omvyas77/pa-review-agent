@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C7-03-visit",
+ "spec_sha256": "ca853486279037d98470047760677378843610199e8c4955810bf40410c57ab3",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.00327,
+ "body": "History of Present Illness:\n\nThe patient was evaluated for suspected obstructive sleep apnea. She reports snoring. Her home sleep test, already completed, was reviewed today. The patient denies any current gynecologic complaints and reports feeling well overall. She continues with her regular activities without significant limitation.\n\nPhysical Examination:\n\nGeneral appearance is well. Vital signs are stable. Cardiovascular and pulmonary exams are unremarkable. Abdomen is soft and nontender.\n\nAssessment:\n\nThe patient presents for evaluation and management of sleep-related concerns with testing completed as noted above.\n\nPlan:\n\nThe treating physician will review the test results in detail with the patient at the next visit. The patient is counseled on sleep hygiene and lifestyle measures. She will follow up in clinic to discuss findings and any further recommendations. The patient should contact the office if she develops any new symptoms or concerns prior to her next appointment."
+}

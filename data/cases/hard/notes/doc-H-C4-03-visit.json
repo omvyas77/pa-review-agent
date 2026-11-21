@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C4-03-visit",
+ "spec_sha256": "15492131584285800b82eaf03c9a3cf2e9d65ba38308aea1584ae6df855ca498",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003625,
+ "body": "Chief Complaint:\n\nThe patient was evaluated for suspected obstructive sleep apnea.\n\nHistory:\n\nThe patient presents with a chief complaint of loud snoring during sleep. His wife reports loud snoring, mostly when he sleeps on his back. She notes the snoring is frequent and disruptive. The patient denies any witnessed breathing pauses or choking episodes. He reports feeling generally well during the day. There is no significant past medical history of note. He denies current tobacco use.\n\nExam:\n\nGeneral: The patient is alert and conversant, in no acute distress. Vital signs are stable. Oropharynx is patent without significant obstruction. Neck examination reveals no masses or lymphadenopathy. Lungs are clear to auscultation bilaterally.\n\nImpression:\n\nSuspected obstructive sleep apnea based on reported snoring and positional component to symptoms.\n\nPlan:\n\nPlan: attended polysomnography. The patient will undergo formal sleep study to confirm the diagnosis and assess severity. Results will guide further management. Follow-up appointment will be scheduled to discuss findings and treatment options."
+}

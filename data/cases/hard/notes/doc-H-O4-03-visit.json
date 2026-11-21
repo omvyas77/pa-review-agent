@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O4-03-visit",
+ "spec_sha256": "a34c8f9df70aef30bc82a68d0fdb40ef29cd23981a1cd94c01077801b3a73be0",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 1,
+ "cost_usd": 0.001862,
+ "body": "Chief Complaint:\n\nEvaluation for home oxygen therapy.\n\nHistory of Present Illness:\n\nThe patient was evaluated by the treating physician for home oxygen therapy. She reports persistent shortness of breath that limits her daily activities. The patient denies chest pain or palpitations. She states her appetite is fair and she has been managing her medications at home.\n\nPhysical Examination:\n\nGeneral: The patient is alert and oriented, conversing without difficulty at rest.\n\nCardiovascular: Regular rate and rhythm, no murmurs appreciated.\n\nPulmonary: Clear to auscultation bilaterally.\n\nLegs: 1+ pitting edema bilaterally to the knees.\n\nAssessment:\n\nChronic obstructive pulmonary disease with dyspnea on exertion.\n\nAssessment: volume overload from heart failure with preserved EF.\n\nPlan:\n\nAn arterial blood gas at rest on room air was ordered. The patient will continue her current medications. She was counseled on fluid restriction and advised to elevate her legs when resting. Close follow-up will be arranged to review test results and reassess her symptoms. The treating physician discussed the possibility of home oxygen therapy pending further evaluation."
+}

@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O1-03-visit",
+ "spec_sha256": "120192f562588aecfe557bdcd1b46d4e87e86c2c8fc15ebc2f491cf4cae06720",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003701,
+ "body": "CHIEF COMPLAINT:\n\nEvaluation for respiratory support.\n\nHISTORY OF PRESENT ILLNESS:\n\nThe patient was evaluated by the treating physician for home oxygen therapy. He reports progressive difficulty with breathing that limits his ability to perform household tasks. His spouse notes that he has become more dependent on assistance with activities of daily living over recent months. The patient denies acute illness or recent infections. He continues to manage his medications with caregiver support.\n\nPAST MEDICAL HISTORY:\n\nChronic obstructive pulmonary disease with dyspnea on exertion.\n\nPHYSICAL EXAMINATION:\n\nGeneral: The patient is alert and oriented, in mild respiratory distress at rest. Lungs: Decreased breath sounds bilaterally. Cardiovascular: Regular rate and rhythm. Extremities: No cyanosis noted.\n\nASSESSMENT:\n\nThe patient is an elderly gentleman with progressive respiratory symptoms requiring evaluation for therapeutic intervention. An arterial blood gas at rest on room air was ordered.\n\nPLAN:\n\nObtain testing as outlined. Results will guide recommendations for respiratory support. The treating physician will discuss findings with the patient and spouse. Follow-up appointment to be scheduled to review test results and establish treatment plan."
+}

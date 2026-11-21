@@ -8,7 +8,8 @@ Case sets:
 
 * ``all``: the 70 cases.
 * ``smoke``: the 10 cases of the nightly live run (EVAL_SPEC section 6).
-* ``recorded``: every case with a replay recording in ``tests/replays/`` (the CI gate set).
+* ``recorded``: every one of the 70 cases with a replay recording (the CI gate set).
+* ``hard``: the 54 held-out cases with real-world chart patterns (``data/cases/hard/``).
 * a comma-separated list of case ids or scenario ids (``C-A2-01,O-R1`` takes one case and the
   whole O-R1 scenario).
 """
@@ -17,7 +18,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -25,6 +26,8 @@ from pa_agent.config import REPO_ROOT
 
 CASES_DIR = REPO_ROOT / "data" / "cases" / "generated"
 INDEX_PATH = REPO_ROOT / "data" / "cases" / "index.jsonl"
+HARD_DIR = REPO_ROOT / "data" / "cases" / "hard"
+HARD_INDEX_PATH = HARD_DIR / "index.jsonl"
 
 # EVAL_SPEC section 6: the nightly (and manual) live smoke run.
 SMOKE_CASES = (
@@ -67,21 +70,29 @@ class Case(BaseModel):
 
     case_id: str
     scenario: str
-    group: str  # "C-A", "O-R", "X-1", ...: the rows of the by-group table
+    group: str  # "C-A", "O-R", "X-1", ... (or a hard-set pattern): rows of the by-group table
     patient_id: str
     label: Label
+    case_set: Literal["main", "hard"] = "main"
+    cases_dir: Path = CASES_DIR
 
     @property
     def request_path(self) -> Path:
-        return CASES_DIR / self.case_id / "request_bundle.json"
+        return self.cases_dir / self.case_id / "request_bundle.json"
 
     def request_bundle(self) -> dict[str, Any]:
         bundle: dict[str, Any] = json.loads(self.request_path.read_text(encoding="utf-8"))
         return bundle
 
 
-def load_cases(index_path: Path = INDEX_PATH, cases_dir: Path = CASES_DIR) -> list[Case]:
-    """All cases in index order (which is case id order)."""
+def load_cases(
+    index_path: Path = INDEX_PATH,
+    cases_dir: Path = CASES_DIR,
+    case_set: Literal["main", "hard"] = "main",
+) -> list[Case]:
+    """All cases of one set, in index order."""
+    if not index_path.exists():
+        return []
     cases = []
     for line in index_path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
@@ -96,9 +107,16 @@ def load_cases(index_path: Path = INDEX_PATH, cases_dir: Path = CASES_DIR) -> li
                 group=row["group"],
                 patient_id=row["patient_id"],
                 label=label,
+                case_set=case_set,
+                cases_dir=cases_dir,
             )
         )
     return cases
+
+
+def load_hard_cases() -> list[Case]:
+    """The held-out hard set (empty until ``python -m pa_agent.casegen.hard build`` has run)."""
+    return load_cases(HARD_INDEX_PATH, HARD_DIR, "hard")
 
 
 def recorded_case_ids(replay_dir: Path) -> set[str]:
@@ -117,13 +135,16 @@ def select_cases(
 
     An unknown id raises instead of silently running fewer cases than asked for.
     """
+    main = [case for case in cases if case.case_set == "main"]
     if spec == "all":
-        chosen = list(cases)
+        chosen = main
+    elif spec == "hard":
+        chosen = [case for case in cases if case.case_set == "hard"]
     elif spec == "smoke":
-        chosen = [case for case in cases if case.case_id in SMOKE_CASES]
+        chosen = [case for case in main if case.case_id in SMOKE_CASES]
     elif spec == "recorded":
         recorded = recorded_case_ids(replay_dir)
-        chosen = [case for case in cases if case.case_id in recorded]
+        chosen = [case for case in main if case.case_id in recorded]
     else:
         wanted = [item.strip() for item in spec.split(",") if item.strip()]
         known = {case.case_id for case in cases} | {case.scenario for case in cases}

@@ -1,0 +1,271 @@
+{
+ "resourceType": "Bundle",
+ "id": "chart-H-O9-01",
+ "type": "collection",
+ "entry": [
+  {
+   "fullUrl": "https://example.org/fhir/Patient/pt-H-O9-01",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "pt-H-O9-01",
+    "identifier": [
+     {
+      "system": "urn:pa-agent:case-patient",
+      "value": "pt-H-O9-01"
+     }
+    ],
+    "name": [
+     {
+      "text": "Synthetic Patient H-O9-01"
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1950-09-09"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Coverage/cov-H-O9-01",
+   "resource": {
+    "resourceType": "Coverage",
+    "id": "cov-H-O9-01",
+    "status": "active",
+    "type": {
+     "text": "Medicare Advantage"
+    },
+    "beneficiary": {
+     "reference": "Patient/pt-H-O9-01"
+    },
+    "payor": [
+     {
+      "reference": "Organization/org-health-plan"
+     }
+    ],
+    "period": {
+     "start": "2026-01-01"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Practitioner/pract-H-O9-01",
+   "resource": {
+    "resourceType": "Practitioner",
+    "id": "pract-H-O9-01",
+    "name": [
+     {
+      "text": "Treating physician (synthetic)"
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-health-plan",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-health-plan",
+    "name": "Synthetic Health Plan (Medicare Advantage)"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-clinic",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-clinic",
+    "name": "Synthetic Primary Care and Pulmonology Clinic"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-hospital",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-hospital",
+    "name": "Synthetic Community Hospital"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-sleep-center",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-sleep-center",
+    "name": "Synthetic Sleep Center"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-dme-supplier",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-dme-supplier",
+    "name": "Synthetic Home Medical Equipment"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Encounter/enc-H-O9-01-visit",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "enc-H-O9-01-visit",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "urn:pa-agent:local",
+        "code": "visit",
+        "display": "progress_note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/pt-H-O9-01"
+    },
+    "period": {
+     "start": "2026-05-11T08:00:00Z",
+     "end": "2026-05-11T12:00:00Z"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Encounter/enc-H-O9-01-oximetry",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "enc-H-O9-01-oximetry",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "urn:pa-agent:local",
+        "code": "oximetry",
+        "display": "oximetry_report"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/pt-H-O9-01"
+    },
+    "period": {
+     "start": "2026-05-11T08:00:00Z",
+     "end": "2026-05-11T12:00:00Z"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Condition/cond-H-O9-01-j449",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "cond-H-O9-01-j449",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/icd-10-cm",
+       "code": "J44.9",
+       "display": "Chronic obstructive pulmonary disease, unspecified"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/pt-H-O9-01"
+    },
+    "onsetDateTime": "2026-05-11"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/DocumentReference/doc-H-O9-01-visit",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "doc-H-O9-01-visit",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/pt-H-O9-01"
+    },
+    "date": "2026-05-11T12:00:00Z",
+    "author": [
+     {
+      "reference": "Practitioner/pract-H-O9-01"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain; charset=utf-8",
+       "data": "TUFQTEVXT09EIENMSU5JQyAtIFBST0dSRVNTIE5PVEUKRGF0ZTogMjAyNi0wNS0xMQpQYXRpZW50OiBwdC1ILU85LTAxICg3NSB5L28gRikKUHJvdmlkZXI6IFRyZWF0aW5nIHBoeXNpY2lhbiwgaW50ZXJuYWwgbWVkaWNpbmUKCjc1IHkvbyBGIHdpdGggQ09QRCwgZXZhbHVhdGVkIGJ5IHRoZSB0cmVhdGluZyBwaHlzaWNpYW4gZm9yIGhvbWUgb3h5Z2VuIHRoZXJhcHkuIER5c3BuZWEgd2l0aCBsaWdodCBob3VzZXdvcmsuIFF1aXQgc21va2luZyA1IHllYXJzIGFnby4KCkV4YW06IG1pbGRseSB0YWNoeXBuZWljIGF0IHJlc3QsIGRpbWluaXNoZWQgYnJlYXRoIHNvdW5kcy4KClBsYW46IHJlc3Rpbmcgb3hpbWV0cnkgaW4gdGhlIG9mZmljZSB0b2RheSAoc2VlIHJlcG9ydCkuCgpUcmVhdGluZyBwaHlzaWNpYW4K"
+      }
+     }
+    ],
+    "context": {
+     "encounter": [
+      {
+       "reference": "Encounter/enc-H-O9-01-visit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/DocumentReference/doc-H-O9-01-oximetry",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "doc-H-O9-01-oximetry",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "urn:pa-agent:local",
+       "code": "oximetry-report",
+       "display": "Pulse oximetry report"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/pt-H-O9-01"
+    },
+    "date": "2026-05-11T12:00:00Z",
+    "author": [
+     {
+      "reference": "Practitioner/pract-H-O9-01"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain; charset=utf-8",
+       "data": "T1hJTUVUUlkgLSBNYXBsZXdvb2QgQ2xpbmljCkRhdGU6IDIwMjYtMDUtMTEKUGF0aWVudDogcHQtSC1POS0wMQpPcmRlcmVkIGJ5IHRoZSBwYXRpZW50J3MgdHJlYXRpbmcgcGh5c2ljaWFuOyBwZXJmb3JtZWQgaW4gdGhlIG9mZmljZSBieSB0aGUgdHJlYXRpbmcgcGh5c2ljaWFuLgoKTzIgc2F0IDg4JSBSQSBhdCByZXN0IChwdWxzZSBveCkuCg=="
+      }
+     }
+    ],
+    "context": {
+     "encounter": [
+      {
+       "reference": "Encounter/enc-H-O9-01-oximetry"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

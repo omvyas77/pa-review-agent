@@ -112,8 +112,11 @@ def test_cli_replays_a_case(case_warehouse_dir: object, capsys: pytest.CaptureFi
     assert "Decision  APPROVE" in out
 
 
+# The 70-case set only; the hard set is a measurement, scored in its own report.
 ALL_RECORDED = sorted(
-    p.name for p in DEFAULT_REPLAY_DIR.iterdir() if p.is_dir() and any(p.glob("*.json"))
+    p.name
+    for p in DEFAULT_REPLAY_DIR.iterdir()
+    if p.is_dir() and any(p.glob("*.json")) and not p.name.startswith("H-")
 )
 
 

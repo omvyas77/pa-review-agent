@@ -1,0 +1,271 @@
+{
+ "resourceType": "Bundle",
+ "id": "chart-H-C4-03",
+ "type": "collection",
+ "entry": [
+  {
+   "fullUrl": "https://example.org/fhir/Patient/pt-H-C4-03",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "pt-H-C4-03",
+    "identifier": [
+     {
+      "system": "urn:pa-agent:case-patient",
+      "value": "pt-H-C4-03"
+     }
+    ],
+    "name": [
+     {
+      "text": "Synthetic Patient H-C4-03"
+     }
+    ],
+    "gender": "male",
+    "birthDate": "1957-08-28"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Coverage/cov-H-C4-03",
+   "resource": {
+    "resourceType": "Coverage",
+    "id": "cov-H-C4-03",
+    "status": "active",
+    "type": {
+     "text": "Medicare Advantage"
+    },
+    "beneficiary": {
+     "reference": "Patient/pt-H-C4-03"
+    },
+    "payor": [
+     {
+      "reference": "Organization/org-health-plan"
+     }
+    ],
+    "period": {
+     "start": "2026-01-01"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Practitioner/pract-H-C4-03",
+   "resource": {
+    "resourceType": "Practitioner",
+    "id": "pract-H-C4-03",
+    "name": [
+     {
+      "text": "Treating physician (synthetic)"
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-health-plan",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-health-plan",
+    "name": "Synthetic Health Plan (Medicare Advantage)"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-clinic",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-clinic",
+    "name": "Synthetic Primary Care and Pulmonology Clinic"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-hospital",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-hospital",
+    "name": "Synthetic Community Hospital"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-sleep-center",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-sleep-center",
+    "name": "Synthetic Sleep Center"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-dme-supplier",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-dme-supplier",
+    "name": "Synthetic Home Medical Equipment"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Encounter/enc-H-C4-03-visit",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "enc-H-C4-03-visit",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "urn:pa-agent:local",
+        "code": "visit",
+        "display": "progress_note"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/pt-H-C4-03"
+    },
+    "period": {
+     "start": "2026-07-14T08:00:00Z",
+     "end": "2026-07-14T12:00:00Z"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Encounter/enc-H-C4-03-sleep",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "enc-H-C4-03-sleep",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "urn:pa-agent:local",
+        "code": "sleep",
+        "display": "sleep_report"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/pt-H-C4-03"
+    },
+    "period": {
+     "start": "2026-07-29T08:00:00Z",
+     "end": "2026-07-29T12:00:00Z"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Condition/cond-H-C4-03-g4733",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "cond-H-C4-03-g4733",
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "code": {
+     "coding": [
+      {
+       "system": "http://hl7.org/fhir/sid/icd-10-cm",
+       "code": "G47.33",
+       "display": "Obstructive sleep apnea (adult) (pediatric)"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/pt-H-C4-03"
+    },
+    "onsetDateTime": "2026-07-14"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/DocumentReference/doc-H-C4-03-visit",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "doc-H-C4-03-visit",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/pt-H-C4-03"
+    },
+    "date": "2026-07-14T12:00:00Z",
+    "author": [
+     {
+      "reference": "Practitioner/pract-H-C4-03"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain; charset=utf-8",
+       "data": "V0VTVFNJREUgTFVORyAmIFNMRUVQIC0gQ0xJTklDIE5PVEUKRGF0ZTogMjAyNi0wNy0xNApQYXRpZW50OiBwdC1ILUM0LTAzCkF1dGhvcjogVHJlYXRpbmcgcGh5c2ljaWFuLCBwdWxtb25vbG9neQoKQ2hpZWYgQ29tcGxhaW50OgoKVGhlIHBhdGllbnQgd2FzIGV2YWx1YXRlZCBmb3Igc3VzcGVjdGVkIG9ic3RydWN0aXZlIHNsZWVwIGFwbmVhLgoKSGlzdG9yeToKClRoZSBwYXRpZW50IHByZXNlbnRzIHdpdGggYSBjaGllZiBjb21wbGFpbnQgb2YgbG91ZCBzbm9yaW5nIGR1cmluZyBzbGVlcC4gSGlzIHdpZmUgcmVwb3J0cyBsb3VkIHNub3JpbmcsIG1vc3RseSB3aGVuIGhlIHNsZWVwcyBvbiBoaXMgYmFjay4gU2hlIG5vdGVzIHRoZSBzbm9yaW5nIGlzIGZyZXF1ZW50IGFuZCBkaXNydXB0aXZlLiBUaGUgcGF0aWVudCBkZW5pZXMgYW55IHdpdG5lc3NlZCBicmVhdGhpbmcgcGF1c2VzIG9yIGNob2tpbmcgZXBpc29kZXMuIEhlIHJlcG9ydHMgZmVlbGluZyBnZW5lcmFsbHkgd2VsbCBkdXJpbmcgdGhlIGRheS4gVGhlcmUgaXMgbm8gc2lnbmlmaWNhbnQgcGFzdCBtZWRpY2FsIGhpc3Rvcnkgb2Ygbm90ZS4gSGUgZGVuaWVzIGN1cnJlbnQgdG9iYWNjbyB1c2UuCgpFeGFtOgoKR2VuZXJhbDogVGhlIHBhdGllbnQgaXMgYWxlcnQgYW5kIGNvbnZlcnNhbnQsIGluIG5vIGFjdXRlIGRpc3RyZXNzLiBWaXRhbCBzaWducyBhcmUgc3RhYmxlLiBPcm9waGFyeW54IGlzIHBhdGVudCB3aXRob3V0IHNpZ25pZmljYW50IG9ic3RydWN0aW9uLiBOZWNrIGV4YW1pbmF0aW9uIHJldmVhbHMgbm8gbWFzc2VzIG9yIGx5bXBoYWRlbm9wYXRoeS4gTHVuZ3MgYXJlIGNsZWFyIHRvIGF1c2N1bHRhdGlvbiBiaWxhdGVyYWxseS4KCkltcHJlc3Npb246CgpTdXNwZWN0ZWQgb2JzdHJ1Y3RpdmUgc2xlZXAgYXBuZWEgYmFzZWQgb24gcmVwb3J0ZWQgc25vcmluZyBhbmQgcG9zaXRpb25hbCBjb21wb25lbnQgdG8gc3ltcHRvbXMuCgpQbGFuOgoKUGxhbjogYXR0ZW5kZWQgcG9seXNvbW5vZ3JhcGh5LiBUaGUgcGF0aWVudCB3aWxsIHVuZGVyZ28gZm9ybWFsIHNsZWVwIHN0dWR5IHRvIGNvbmZpcm0gdGhlIGRpYWdub3NpcyBhbmQgYXNzZXNzIHNldmVyaXR5LiBSZXN1bHRzIHdpbGwgZ3VpZGUgZnVydGhlciBtYW5hZ2VtZW50LiBGb2xsb3ctdXAgYXBwb2ludG1lbnQgd2lsbCBiZSBzY2hlZHVsZWQgdG8gZGlzY3VzcyBmaW5kaW5ncyBhbmQgdHJlYXRtZW50IG9wdGlvbnMuCg=="
+      }
+     }
+    ],
+    "context": {
+     "encounter": [
+      {
+       "reference": "Encounter/enc-H-C4-03-visit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/DocumentReference/doc-H-C4-03-sleep",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "doc-H-C4-03-sleep",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "urn:pa-agent:local",
+       "code": "sleep-study-report",
+       "display": "Sleep study report"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/pt-H-C4-03"
+    },
+    "date": "2026-07-29T12:00:00Z",
+    "author": [
+     {
+      "reference": "Organization/org-sleep-center"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain; charset=utf-8",
+       "data": "V0VTVFNJREUgU0xFRVAgTEFCIC0gUFNHIFJFUE9SVApEYXRlOiAyMDI2LTA3LTI5ClBhdGllbnQ6IHB0LUgtQzQtMDMKSW50ZXJwcmV0aW5nIHBoeXNpY2lhbjogc2xlZXAgcGh5c2ljaWFuCgpBdHRlbmRlZCBwb2x5c29tbm9ncmFwaHksIGRpYWdub3N0aWMuCgpBSEkgKHN1cGluZSkgMjIuMDsgQUhJIChsYXRlcmFsKSAzLjU7IEFISSAodG90YWwpIDExLjQgZXZlbnRzL2hvdXIuCkxvd2VzdCBTcE8yIDg4JS4KCkltcHJlc3Npb246IE1pbGQsIHBvc2l0aW9uYWwgb2JzdHJ1Y3RpdmUgc2xlZXAgYXBuZWEuCg=="
+      }
+     }
+    ],
+    "context": {
+     "encounter": [
+      {
+       "reference": "Encounter/enc-H-C4-03-sleep"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

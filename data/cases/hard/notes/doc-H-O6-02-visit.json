@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O6-02-visit",
+ "spec_sha256": "ea9ac52fc137e6fa5728201ee683af8431074b9f1bdc178136df0ba66930e7b6",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 3,
+ "cost_usd": 0.004852,
+ "body": "Chief Complaint: Dyspnea evaluation.\n\nHistory of Present Illness:\nThe patient was evaluated by the treating physician for home oxygen therapy. Chronic obstructive pulmonary disease with dyspnea on exertion. Patient reports shortness of breath with usual activities and requests assistance with oxygen at home. Denies acute illness or recent infections.\n\nPhysical Examination:\nGeneral: Alert, oriented, conversant. Lungs: Diminished breath sounds bilaterally. Cardiovascular: Regular rate and rhythm. Extremities: No cyanosis.\n\nAssessment:\nChronic obstructive pulmonary disease, stable on current regimen. Dyspnea limiting function. Candidate for supplemental oxygen therapy at home.\n\nPlan:\nLabs: H/H 20.1/61%. Pulse oximetry was performed in the office today. Results support consideration of home oxygen prescription. Patient counseled on use, safety, and follow-up. Will coordinate with pulmonary services regarding oxygen initiation and equipment setup. Recheck labs in appropriate timeframe. Patient to return for follow-up visit to assess tolerance and symptom response."
+}

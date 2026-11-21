@@ -1,0 +1,2350 @@
+# Held-out "hard" test set: 18 real-world patterns where keyword rules break, 3 cases each.
+#
+# Labels are written by hand from the encoded policies (data/policies/*.json), case by case,
+# the same way as data/cases/scenarios.yaml. They are never produced by the system under test.
+# Owner approved the 18 patterns and anchor labels on 2026-11-21 (54 cases, 3 per pattern).
+#
+# Each case: patient demographics, request date, optional structured results, documents and the
+# expected label. A document has either `text` (hand-written, used verbatim) or `write` (a
+# variant visit note: Haiku writes the body around the `fixed` sentences, which must appear word
+# for word; code prepends `header`; validators reject any digit or label-relevant term outside
+# the fixed sentences). Criteria use T / F / U. Expected facts list every LLM fact; structured
+# facts (age, inpatient test, discharge date) are computed by code from the same data.
+#
+# Phrasing outside each case's trap is kept standard ("Date: YYYY-MM-DD" headers, "evaluated
+# for suspected obstructive sleep apnea", "ordered by the patient's treating physician", "at
+# rest ... room air") so that a rules failure can be pinned on the pattern under test.
+
+cases:
+
+# ============================================================================================
+# CPAP, NCD 240.4
+# ============================================================================================
+
+# --- H-C1: symptom and comorbidity written as abbreviations ---------------------------------
+- case_id: H-C1-01
+  pattern: H-C1
+  title: Symptom and comorbidity as abbreviations (EDS, HTN)
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1961-03-14", sex: male}
+  request_date: "2026-05-28"
+  observations:
+    - {kind: ahi, value: 11, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-04-22"
+      setting: office
+      text: |
+        PIEDMONT INTERNAL MEDICINE - PROGRESS NOTE
+        Date: 2026-04-22
+        Patient: pt-H-C1-01 (65 y/o M)
+        Provider: Treating physician, internal medicine
+
+        CC: snoring, "always tired"
+
+        HPI: 65 y/o M seen today and evaluated for suspected obstructive sleep apnea. Wife reports loud nightly snoring with pauses in breathing. Pt c/o EDS, dozes off at red lights and in front of the TV most evenings. No AM headaches.
+
+        PMH: HTN on lisinopril. GERD.
+        Meds: lisinopril 20 mg daily, omeprazole 20 mg daily.
+        Social: never smoker, 1-2 beers/wk.
+
+        Exam: BMI 33. Neck circumference 17.5 in. Mallampati IV, crowded oropharynx.
+
+        A/P:
+        1. Suspected OSA - order Type III home sleep apnea test.
+        2. HTN - continue current regimen.
+
+        Electronically signed by treating physician
+    - key: sleep
+      kind: sleep_report
+      date: "2026-05-09"
+      setting: home
+      text: |
+        HOME SLEEP APNEA TEST REPORT
+        Date: 2026-05-09
+        Patient: pt-H-C1-01
+        Interpreting physician: board-certified sleep physician, Lakeside Sleep Center
+
+        Study: Type III home sleep apnea test (airflow, respiratory effort, oximetry, heart rate). Diagnostic study.
+        Recording time: 7 h 12 min. Technically adequate.
+
+        Results:
+        AHI 11 events/hour.
+        Oxygen saturation nadir 84%.
+
+        Impression: Mild obstructive sleep apnea.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: T}
+    facts: {clinical_eval_date: "2026-04-22", clinical_eval_assesses_osa: true, sleep_test_type: HST_TYPE_III, sleep_test_channels: null, sleep_test_date: "2026-05-09", ahi_or_rdi: 11, osa_symptoms: [EXCESSIVE_DAYTIME_SLEEPINESS], osa_comorbidities: [HYPERTENSION]}
+
+- case_id: H-C1-02
+  pattern: H-C1
+  title: Symptom and comorbidity as abbreviations (EDS, HTN)
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1958-11-02", sex: female}
+  request_date: "2026-04-06"
+  observations:
+    - {kind: ahi, value: 9, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-03-03"
+      setting: office
+      write:
+        style: Academic sleep medicine clinic, SOAP format, terse clinician shorthand.
+        header: "UNIVERSITY SLEEP MEDICINE CLINIC - NEW PATIENT VISIT\nDate: 2026-03-03\nPatient: pt-H-C1-02\nAuthor: Treating physician, sleep medicine"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "Bed partner describes loud snoring and witnessed apneas."
+          - "Pt endorses EDS; ESS 15/24."
+          - "Past medical history includes HTN and HLD."
+          - "Attended polysomnography was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-03-18"
+      setting: sleep_center
+      text: |
+        POLYSOMNOGRAPHY REPORT
+        Date: 2026-03-18
+        Patient: pt-H-C1-02
+        Interpreting physician: sleep medicine attending, University Sleep Laboratory
+
+        Procedure: attended polysomnography in the sleep laboratory, diagnostic study.
+        Total sleep time 381 min, sleep efficiency 84%.
+
+        Respiratory events: AHI 9 events/hour (hypopneas scored with 3% desaturation or arousal).
+        Lowest SpO2 87%.
+
+        Impression: Mild obstructive sleep apnea.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: T}
+    facts: {clinical_eval_date: "2026-03-03", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-03-18", ahi_or_rdi: 9, osa_symptoms: [EXCESSIVE_DAYTIME_SLEEPINESS], osa_comorbidities: [HYPERTENSION]}
+
+- case_id: H-C1-03
+  pattern: H-C1
+  title: Symptom and comorbidity as abbreviations (EDS, HTN)
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1970-07-21", sex: male}
+  request_date: "2026-07-13"
+  observations:
+    - {kind: ahi, value: 13, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-06-10"
+      setting: office
+      write:
+        style: Rural family practice, narrative paragraphs, plain language.
+        header: "MAPLE RIDGE FAMILY PRACTICE - OFFICE VISIT\nDate: 2026-06-10\nPatient: pt-H-C1-03\nAuthor: Treating physician, family medicine"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "His wife says he snores loudly and sometimes stops breathing."
+          - "Reports EDS, nodding off during afternoon meetings."
+          - "Hx HTN, well controlled."
+          - "A Type III home sleep apnea test was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-06-24"
+      setting: home
+      text: |
+        HOME SLEEP TEST - INTERPRETATION
+        Date: 2026-06-24
+        Patient: pt-H-C1-03
+        Reading physician: sleep physician, Valley Sleep Diagnostics
+
+        Device: Type III home sleep apnea test, diagnostic recording, one night.
+        Valid recording time: 6 h 40 min.
+
+        AHI 13 events/hour. SpO2 nadir 86%.
+
+        Interpretation: mild obstructive sleep apnea.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: T}
+    facts: {clinical_eval_date: "2026-06-10", clinical_eval_assesses_osa: true, sleep_test_type: HST_TYPE_III, sleep_test_channels: null, sleep_test_date: "2026-06-24", ahi_or_rdi: 13, osa_symptoms: [EXCESSIVE_DAYTIME_SLEEPINESS], osa_comorbidities: [HYPERTENSION]}
+
+# --- H-C2: review-of-systems template answers "no" ------------------------------------------
+- case_id: H-C2-01
+  pattern: H-C2
+  title: Templated review of systems negates every symptom
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1966-02-09", sex: female}
+  request_date: "2026-05-04"
+  observations:
+    - {kind: ahi, value: 8, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-04-01"
+      setting: office
+      text: |
+        CAROLINA PULMONARY & SLEEP - CLINIC NOTE
+        Date: 2026-04-01
+        Patient: pt-H-C2-01 (60 y/o F)
+        Provider: Treating physician, pulmonology
+
+        Reason for visit: referred by PCP for snoring.
+
+        HPI: 60 y/o F evaluated for suspected obstructive sleep apnea after her husband noticed loud snoring and gasping at night.
+
+        ROS:
+        Constitutional: fatigue - no; weight change - no.
+        Sleep: snoring - yes; witnessed apneas - yes; excessive daytime sleepiness - no; insomnia - no.
+        Neuro: memory problems - no.
+        Psych: depression - no; anxiety - no.
+
+        PMH: none.
+        Meds: none.
+
+        Exam: BMI 31. Neck 15.5 in. Mallampati III.
+
+        Assessment/Plan: Suspected OSA. Attended polysomnography ordered.
+
+        Signed: treating physician
+    - key: sleep
+      kind: sleep_report
+      date: "2026-04-15"
+      setting: sleep_center
+      text: |
+        POLYSOMNOGRAPHY REPORT
+        Date: 2026-04-15
+        Patient: pt-H-C2-01
+        Interpreting physician: sleep physician, Carolina Sleep Laboratory
+
+        Attended polysomnography, diagnostic study. Total sleep time 402 min.
+
+        AHI 8 events/hour. Lowest SpO2 88%.
+
+        Impression: Mild obstructive sleep apnea.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [CP101]
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-04-01", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-04-15", ahi_or_rdi: 8, osa_symptoms: [], osa_comorbidities: []}
+
+- case_id: H-C2-02
+  pattern: H-C2
+  title: Templated review of systems negates every symptom
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1973-09-30", sex: male}
+  request_date: "2026-06-15"
+  observations:
+    - {kind: ahi, value: 12, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-05-12"
+      setting: office
+      write:
+        style: Large health-system EHR template with headings HPI, Review of Systems, Exam, Assessment and Plan.
+        header: "NORTHGATE HEALTH - INTERNAL MEDICINE PROGRESS NOTE\nDate: 2026-05-12\nPatient: pt-H-C2-02\nAuthor: Treating physician, internal medicine"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "Snoring is reported by his roommate."
+          - "Review of systems: Daytime sleepiness: Denied. Memory problems: Denied. Mood changes: Denied."
+          - "Past medical history: noncontributory."
+          - "A Type III home sleep apnea test was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-05-27"
+      setting: home
+      text: |
+        HOME SLEEP APNEA TEST
+        Date: 2026-05-27
+        Patient: pt-H-C2-02
+        Interpreting physician: sleep physician, Northgate Sleep Services
+
+        Type III home sleep apnea test, diagnostic study. Recording time 6 h 55 min.
+
+        AHI 12 events/hour. Oxygen nadir 85%.
+
+        Impression: mild obstructive sleep apnea.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [CP101]
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-05-12", clinical_eval_assesses_osa: true, sleep_test_type: HST_TYPE_III, sleep_test_channels: null, sleep_test_date: "2026-05-27", ahi_or_rdi: 12, osa_symptoms: [], osa_comorbidities: []}
+
+- case_id: H-C2-03
+  pattern: H-C2
+  title: Templated review of systems negates every symptom
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1980-05-17", sex: female}
+  request_date: "2026-08-10"
+  observations:
+    - {kind: ahi, value: 6, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-07-07"
+      setting: office
+      write:
+        style: Telehealth video visit, conversational history, brief exam limited to what is visible on video.
+        header: "TELEHEALTH VISIT - SLEEP CONSULT\nDate: 2026-07-07\nPatient: pt-H-C2-03\nAuthor: Treating physician, sleep medicine (video visit)"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "Her partner has noticed snoring and occasional gasping."
+          - "Hypersomnolence: absent. Insomnia: absent."
+          - "History of hypertension: no."
+          - "Attended polysomnography was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-07-21"
+      setting: sleep_center
+      text: |
+        DIAGNOSTIC POLYSOMNOGRAM
+        Date: 2026-07-21
+        Patient: pt-H-C2-03
+        Interpreting physician: sleep medicine physician, Bayside Sleep Center
+
+        Attended polysomnography, full-night diagnostic study.
+
+        AHI 6 events/hour. SpO2 nadir 90%.
+
+        Impression: Mild obstructive sleep apnea.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [CP101]
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-07-07", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-07-21", ahi_or_rdi: 6, osa_symptoms: [], osa_comorbidities: []}
+
+# --- H-C3: the comorbidity or symptom belongs to a relative ---------------------------------
+- case_id: H-C3-01
+  pattern: H-C3
+  title: Family history mentions qualifying conditions; the patient has none
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1975-12-01", sex: male}
+  request_date: "2026-04-20"
+  observations:
+    - {kind: ahi, value: 7, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-03-16"
+      setting: office
+      text: |
+        LAKEVIEW PRIMARY CARE - VISIT NOTE
+        Date: 2026-03-16
+        Patient: pt-H-C3-01 (50 y/o M)
+        Provider: Treating physician, family medicine
+
+        S: 50 y/o M evaluated for suspected obstructive sleep apnea. Girlfriend reports snoring that wakes her up. He feels rested in the morning and has no daytime complaints.
+
+        PMH: none significant. No meds.
+        Family history: father with HTN and CAD; mother died of a stroke at 70.
+        Social: runs 3x/wk, no tobacco.
+
+        O: BMI 30. Neck 16.5 in. Retrognathia noted.
+
+        A/P: Snoring with witnessed pauses, suspected OSA. Type III home sleep apnea test ordered.
+
+        - treating physician
+    - key: sleep
+      kind: sleep_report
+      date: "2026-03-30"
+      setting: home
+      text: |
+        HOME SLEEP APNEA TEST REPORT
+        Date: 2026-03-30
+        Patient: pt-H-C3-01
+        Interpreting physician: sleep physician, Lakeview Sleep Diagnostics
+
+        Type III home sleep apnea test, diagnostic. Monitoring time 7 h 3 min.
+
+        AHI 7 events/hour. Oxygen saturation nadir 89%.
+
+        Impression: Mild obstructive sleep apnea.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [CP101]
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-03-16", clinical_eval_assesses_osa: true, sleep_test_type: HST_TYPE_III, sleep_test_channels: null, sleep_test_date: "2026-03-30", ahi_or_rdi: 7, osa_symptoms: [], osa_comorbidities: []}
+
+- case_id: H-C3-02
+  pattern: H-C3
+  title: Family history mentions qualifying conditions; the patient has none
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1969-04-25", sex: female}
+  request_date: "2026-09-08"
+  observations:
+    - {kind: ahi, value: 10, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-08-04"
+      setting: office
+      write:
+        style: Community otolaryngology practice, focused airway history and exam, short paragraphs.
+        header: "RIVERBEND ENT ASSOCIATES - CONSULTATION\nDate: 2026-08-04\nPatient: pt-H-C3-02\nAuthor: Treating physician, otolaryngology"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "Loud snoring is reported by her husband."
+          - "FHx: brother with obstructive sleep apnea and hypertension; sister with depression."
+          - "Personal medical history: none."
+          - "Plan: attended polysomnography."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-08-19"
+      setting: sleep_center
+      text: |
+        POLYSOMNOGRAPHY - FINAL REPORT
+        Date: 2026-08-19
+        Patient: pt-H-C3-02
+        Interpreting physician: sleep physician, Riverbend Sleep Laboratory
+
+        Attended polysomnography, diagnostic study. Sleep efficiency 81%.
+
+        AHI 10 events/hour. Minimum SpO2 88%.
+
+        Impression: Mild obstructive sleep apnea.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [CP101]
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-08-04", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-08-19", ahi_or_rdi: 10, osa_symptoms: [], osa_comorbidities: []}
+
+- case_id: H-C3-03
+  pattern: H-C3
+  title: Family history mentions qualifying conditions; the patient has none
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1959-10-12", sex: male}
+  request_date: "2026-06-08"
+  observations:
+    - {kind: ahi, value: 14, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-05-05"
+      setting: office
+      write:
+        style: Internal medicine resident note with attending attestation, organized by problem.
+        header: "CITY HOSPITAL RESIDENT CLINIC - PROGRESS NOTE\nDate: 2026-05-05\nPatient: pt-H-C3-03\nAuthor: Treating physician (attending), internal medicine"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "His wife reports heavy snoring."
+          - "Family history notable for coronary artery disease (father, MI at 55) and insomnia (mother)."
+          - "The patient himself has no chronic medical problems."
+          - "A Type III home sleep apnea test was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-05-20"
+      setting: home
+      text: |
+        HOME SLEEP STUDY RESULTS
+        Date: 2026-05-20
+        Patient: pt-H-C3-03
+        Interpreting physician: sleep physician, City Hospital Sleep Program
+
+        Type III home sleep apnea test, diagnostic study, one night.
+
+        AHI 14 events/hour. Nadir SpO2 86%.
+
+        Impression: mild obstructive sleep apnea.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [CP101]
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-05-05", clinical_eval_assesses_osa: true, sleep_test_type: HST_TYPE_III, sleep_test_channels: null, sleep_test_date: "2026-05-20", ahi_or_rdi: 14, osa_symptoms: [], osa_comorbidities: []}
+
+# --- H-C4: positional and REM AHIs before the total, no structured result -------------------
+- case_id: H-C4-01
+  pattern: H-C4
+  title: Faxed report lists positional and REM AHIs before the total
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1964-06-03", sex: male}
+  request_date: "2026-05-12"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-04-08"
+      setting: office
+      text: |
+        SUMMIT PULMONARY GROUP - PROGRESS NOTE
+        Date: 2026-04-08
+        Patient: pt-H-C4-01 (61 y/o M)
+        Provider: Treating physician, pulmonology
+
+        HPI: 61 y/o M evaluated for suspected obstructive sleep apnea. Snores loudly, worse on his back per his wife. Sleeps 7 h, wakes refreshed. No significant past medical history.
+
+        Exam: BMI 29. Neck 16 in. Mallampati III.
+
+        Plan: attended polysomnography; will review results.
+
+        Treating physician
+    - key: sleep
+      kind: sleep_report
+      date: "2026-04-23"
+      setting: sleep_center
+      text: |
+        *** FAX *** Summit Sleep Laboratory  Page 1 of 1
+        POLYSOMNOGRAPHY REPORT
+        Date: 2026-04-23
+        Patient: pt-H-C4-01
+        Interpreting physician: sleep physician, Summit Sleep Laboratory
+
+        Attended polysomnography, diagnostic study. TST 6 h 31 min.
+
+        RESPIRATORY SUMMARY
+        Supine AHI 38.5/h
+        Non-supine AHI 4.1/h
+        REM AHI 29.0/h
+        NREM AHI 9.2/h
+        Total AHI 12.6/h
+        SpO2 nadir 86%
+
+        Impression: Mild obstructive sleep apnea, markedly worse supine and in REM sleep.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [CP101]
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-04-08", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-04-23", ahi_or_rdi: 12.6, osa_symptoms: [], osa_comorbidities: []}
+
+- case_id: H-C4-02
+  pattern: H-C4
+  title: Faxed report lists positional and REM AHIs before the total
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1972-01-19", sex: female}
+  request_date: "2026-07-06"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-06-02"
+      setting: office
+      write:
+        style: Busy primary care practice, very short note with bullet-style lines.
+        header: "OAKWOOD FAMILY HEALTH - VISIT\nDate: 2026-06-02\nPatient: pt-H-C4-02\nAuthor: Treating physician, family medicine"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "Snoring reported by her husband."
+          - "A Type III home sleep apnea test was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-06-16"
+      setting: home
+      text: |
+        Oakwood Sleep Services - HOME SLEEP APNEA TEST
+        Date: 2026-06-16
+        Patient: pt-H-C4-02
+        Interpreting physician: sleep physician
+
+        Type III home sleep apnea test, diagnostic recording.
+
+        REM-related AHI 31/h; overall AHI 9/h.
+        Oxygen nadir 87%.
+
+        Impression: mild obstructive sleep apnea, REM-predominant.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [CP101]
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-06-02", clinical_eval_assesses_osa: true, sleep_test_type: HST_TYPE_III, sleep_test_channels: null, sleep_test_date: "2026-06-16", ahi_or_rdi: 9, osa_symptoms: [], osa_comorbidities: []}
+
+- case_id: H-C4-03
+  pattern: H-C4
+  title: Faxed report lists positional and REM AHIs before the total
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1957-08-28", sex: male}
+  request_date: "2026-08-17"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-07-14"
+      setting: office
+      write:
+        style: Pulmonary group EHR note with headings Chief Complaint, History, Exam, Impression, Plan.
+        header: "WESTSIDE LUNG & SLEEP - CLINIC NOTE\nDate: 2026-07-14\nPatient: pt-H-C4-03\nAuthor: Treating physician, pulmonology"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "His wife reports loud snoring, mostly when he sleeps on his back."
+          - "Plan: attended polysomnography."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-07-29"
+      setting: sleep_center
+      text: |
+        WESTSIDE SLEEP LAB - PSG REPORT
+        Date: 2026-07-29
+        Patient: pt-H-C4-03
+        Interpreting physician: sleep physician
+
+        Attended polysomnography, diagnostic.
+
+        AHI (supine) 22.0; AHI (lateral) 3.5; AHI (total) 11.4 events/hour.
+        Lowest SpO2 88%.
+
+        Impression: Mild, positional obstructive sleep apnea.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [CP101]
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-07-14", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-07-29", ahi_or_rdi: 11.4, osa_symptoms: [], osa_comorbidities: []}
+
+# --- H-C5: split-night study (diagnostic portion, then CPAP titration) ----------------------
+- case_id: H-C5-01
+  pattern: H-C5
+  title: Split-night study reports the diagnostic AHI and a titration in one report
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1963-02-11", sex: male}
+  request_date: "2026-04-13"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-03-09"
+      setting: office
+      text: |
+        HARBOR SLEEP & PULMONARY - NEW CONSULT
+        Date: 2026-03-09
+        Patient: pt-H-C5-01 (63 y/o M)
+        Provider: Treating physician, sleep medicine
+
+        63 y/o M evaluated for suspected obstructive sleep apnea. Loud snoring, witnessed apneas, frequent nocturia. BMI 38, neck 18 in, Mallampati IV. High pretest probability.
+
+        Plan: in-lab polysomnography, split-night protocol if criteria met during the diagnostic portion.
+
+        Treating physician, sleep medicine
+    - key: sleep
+      kind: sleep_report
+      date: "2026-03-25"
+      setting: sleep_center
+      text: |
+        SPLIT-NIGHT POLYSOMNOGRAPHY REPORT
+        Date: 2026-03-25
+        Patient: pt-H-C5-01
+        Interpreting physician: sleep physician, Harbor Sleep Laboratory
+
+        Attended split-night polysomnography.
+
+        Diagnostic portion (2 h 40 min): AHI 34.2/h, SpO2 nadir 79%.
+        CPAP titration portion: pressures 5 to 11 cm H2O; residual AHI 1.8/h at 9 cm H2O.
+
+        Impression: Severe obstructive sleep apnea; effectively treated with CPAP 9 cm H2O.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: T, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-03-09", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-03-25", ahi_or_rdi: 34.2, osa_symptoms: [], osa_comorbidities: []}
+
+- case_id: H-C5-02
+  pattern: H-C5
+  title: Split-night study reports the diagnostic AHI and a titration in one report
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1968-12-05", sex: female}
+  request_date: "2026-06-22"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-05-18"
+      setting: office
+      write:
+        style: Sleep medicine consult written as a narrative letter back to the referring physician.
+        header: "BRIGHTWATER SLEEP CENTER - CONSULTATION LETTER\nDate: 2026-05-18\nPatient: pt-H-C5-02\nAuthor: Treating physician, sleep medicine"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "She reports loud snoring and choking arousals."
+          - "An attended polysomnography with a split-night protocol was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-06-03"
+      setting: sleep_center
+      text: |
+        BRIGHTWATER SLEEP CENTER - SPLIT NIGHT STUDY
+        Date: 2026-06-03
+        Patient: pt-H-C5-02
+        Interpreting physician: sleep physician
+
+        Attended polysomnography, split-night study.
+
+        Split-night study: baseline AHI 27/h during the first 3 hours; CPAP titrated to 10 cm H2O with AHI 2/h.
+        Baseline SpO2 nadir 82%.
+
+        Impression: Moderate obstructive sleep apnea, responsive to CPAP 10 cm H2O.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: T, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-05-18", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-06-03", ahi_or_rdi: 27, osa_symptoms: [], osa_comorbidities: []}
+
+- case_id: H-C5-03
+  pattern: H-C5
+  title: Split-night study reports the diagnostic AHI and a titration in one report
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1955-03-30", sex: male}
+  request_date: "2026-09-14"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-08-11"
+      setting: office
+      write:
+        style: Veterans clinic primary care note, structured with Subjective, Objective, Assessment, Plan.
+        header: "VETERANS COMMUNITY CLINIC - PRIMARY CARE NOTE\nDate: 2026-08-11\nPatient: pt-H-C5-03\nAuthor: Treating physician, primary care"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "Spouse reports snoring and long pauses in breathing."
+          - "Plan: attended polysomnography."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-08-26"
+      setting: sleep_center
+      text: |
+        REGIONAL SLEEP LABORATORY - PSG (SPLIT NIGHT)
+        Date: 2026-08-26
+        Patient: pt-H-C5-03
+        Interpreting physician: sleep physician
+
+        Attended polysomnography.
+
+        Split-night PSG - diagnostic segment AHI 52.6 events/hour; therapeutic segment on CPAP 8 cm H2O, AHI 0.9 events/hour.
+
+        Impression: Severe obstructive sleep apnea. CPAP 8 cm H2O recommended.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: T, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-08-11", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-08-26", ahi_or_rdi: 52.6, osa_symptoms: [], osa_comorbidities: []}
+
+# --- H-C6: dates written as US dates, month names or two-digit years ------------------------
+- case_id: H-C6-01
+  pattern: H-C6
+  title: Dates written the way clinics write them (not ISO)
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1967-07-07", sex: female}
+  request_date: "2026-04-21"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-03-10"
+      setting: office
+      text: |
+        GREENFIELD MEDICAL ASSOCIATES
+        DOS: 03/10/2026          Provider: treating physician, internal medicine
+        Patient: pt-H-C6-01
+
+        HPI: 58 y/o F evaluated for suspected obstructive sleep apnea. Snoring for years, husband now sleeps in another room. Gasping arousals 2-3 times a night.
+
+        Exam: BMI 35. Neck 15 in. Tonsils 2+.
+
+        A/P: Suspected OSA. Type III home sleep apnea test ordered.
+
+        Electronically signed by treating physician on 03/10/2026
+    - key: sleep
+      kind: sleep_report
+      date: "2026-04-02"
+      setting: home
+      text: |
+        HOME SLEEP APNEA TEST - SCANNED REPORT
+        Study Date: 04/02/2026     Patient: pt-H-C6-01
+        Interpreting physician: sleep physician, Greenfield Sleep Services
+
+        Type III home sleep apnea test, diagnostic.
+        AHI 23 events/hr. O2 nadir 81%.
+
+        Impression: Moderate obstructive sleep apnea.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: T, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-03-10", clinical_eval_assesses_osa: true, sleep_test_type: HST_TYPE_III, sleep_test_channels: null, sleep_test_date: "2026-04-02", ahi_or_rdi: 23, osa_symptoms: [], osa_comorbidities: []}
+
+- case_id: H-C6-02
+  pattern: H-C6
+  title: Dates written the way clinics write them (not ISO)
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1971-10-14", sex: male}
+  request_date: "2026-05-26"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-04-21"
+      setting: office
+      write:
+        style: Private sleep practice, typed narrative consult, formal tone.
+        header: "STERLING SLEEP PHYSICIANS\nDate of service: April 21, 2026\nPatient: pt-H-C6-02\nAuthor: Treating physician, sleep medicine"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "He snores every night and his wife has seen him stop breathing."
+          - "Attended polysomnography was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-05-06"
+      setting: sleep_center
+      text: |
+        STERLING SLEEP LABORATORY - POLYSOMNOGRAPHY
+        Recording date: May 6, 2026
+        Patient: pt-H-C6-02
+        Interpreting physician: sleep physician
+
+        Attended polysomnography, diagnostic study.
+        AHI 18 events/hour; SpO2 nadir 84%.
+
+        Impression: Moderate obstructive sleep apnea.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: T, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-04-21", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-05-06", ahi_or_rdi: 18, osa_symptoms: [], osa_comorbidities: []}
+
+- case_id: H-C6-03
+  pattern: H-C6
+  title: Dates written the way clinics write them (not ISO)
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1960-01-23", sex: male}
+  request_date: "2026-04-07"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-03-03"
+      setting: office
+      write:
+        style: Urgent-care style note from a walk-in clinic, very brief, abbreviations allowed.
+        header: "QUICKCARE CLINIC NOTE\nVisit date: 3/3/26\nPatient: pt-H-C6-03\nAuthor: Treating physician, family medicine"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "Wife reports loud snoring and witnessed apneas."
+          - "A Type III home sleep apnea test was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-03-19"
+      setting: home
+      text: |
+        HOME SLEEP TEST REPORT
+        Study performed: 3/19/26    Patient: pt-H-C6-03
+        Interpreting physician: sleep physician, QuickCare Sleep Partners
+
+        Type III home sleep apnea test, diagnostic.
+        AHI 41 events/hour. Nadir SpO2 76%.
+
+        Impression: Severe obstructive sleep apnea.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: T, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-03-03", clinical_eval_assesses_osa: true, sleep_test_type: HST_TYPE_III, sleep_test_channels: null, sleep_test_date: "2026-03-19", ahi_or_rdi: 41, osa_symptoms: [], osa_comorbidities: []}
+
+# --- H-C7: the clinical evaluation is after the sleep test, dates not ISO -------------------
+- case_id: H-C7-01
+  pattern: H-C7
+  title: Clinical evaluation after the sleep test, with non-ISO dates
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1965-09-09", sex: female}
+  request_date: "2026-06-01"
+  documents:
+    - key: sleep
+      kind: sleep_report
+      date: "2026-05-12"
+      setting: home
+      text: |
+        HOME SLEEP APNEA TEST
+        Study Date: 05/12/2026    Patient: pt-H-C7-01
+        Interpreting physician: sleep physician, Direct Sleep Testing LLC
+
+        Type III home sleep apnea test, diagnostic (direct-to-test order).
+        AHI 26 events/hour. O2 nadir 80%.
+
+        Impression: Moderate obstructive sleep apnea.
+    - key: visit
+      kind: progress_note
+      date: "2026-05-20"
+      setting: office
+      text: |
+        WILLOW CREEK INTERNAL MEDICINE
+        DOS: 05/20/2026    Provider: treating physician
+        Patient: pt-H-C7-01
+
+        First visit with me. Pt evaluated for suspected obstructive sleep apnea; home sleep test already done through a direct-to-test program. Reviewed results with her today. Snoring, witnessed apneas.
+
+        Exam: BMI 34, neck 15.5 in, crowded airway.
+
+        A/P: OSA, moderate. Will request CPAP.
+
+        Signed 05/20/2026
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [CP001]
+    criteria: {CPAP-1: T, CPAP-2: F, CPAP-3: T, CPAP-4: T, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-05-20", clinical_eval_assesses_osa: true, sleep_test_type: HST_TYPE_III, sleep_test_channels: null, sleep_test_date: "2026-05-12", ahi_or_rdi: 26, osa_symptoms: [], osa_comorbidities: []}
+
+- case_id: H-C7-02
+  pattern: H-C7
+  title: Clinical evaluation after the sleep test, with non-ISO dates
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1962-04-16", sex: male}
+  request_date: "2026-05-29"
+  documents:
+    - key: sleep
+      kind: sleep_report
+      date: "2026-05-04"
+      setting: sleep_center
+      text: |
+        COUNTY SLEEP LAB - POLYSOMNOGRAPHY
+        Study date: 05/04/2026    Patient: pt-H-C7-02
+        Interpreting physician: sleep physician
+
+        Attended polysomnography, diagnostic study, ordered by a previous provider.
+        AHI 31 events/hour; lowest SpO2 82%.
+
+        Impression: Severe obstructive sleep apnea.
+    - key: visit
+      kind: progress_note
+      date: "2026-05-15"
+      setting: office
+      write:
+        style: New-patient primary care visit after a move from another state, problem-oriented.
+        header: "PINE STREET PRIMARY CARE\nVisit: 05/15/2026\nPatient: pt-H-C7-02\nAuthor: Treating physician, primary care"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "His sleep study from the previous provider was reviewed at this visit."
+          - "He reports loud snoring."
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [CP001]
+    criteria: {CPAP-1: T, CPAP-2: F, CPAP-3: T, CPAP-4: T, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-05-15", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-05-04", ahi_or_rdi: 31, osa_symptoms: [], osa_comorbidities: []}
+
+- case_id: H-C7-03
+  pattern: H-C7
+  title: Clinical evaluation after the sleep test, with non-ISO dates
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1974-11-11", sex: female}
+  request_date: "2026-05-01"
+  documents:
+    - key: sleep
+      kind: sleep_report
+      date: "2026-04-07"
+      setting: home
+      text: |
+        HOME SLEEP STUDY
+        Date of study: 4/7/2026    Patient: pt-H-C7-03
+        Interpreting physician: sleep physician, Lakeshore Sleep Testing
+
+        Type III home sleep apnea test, diagnostic.
+        AHI 19 events/hour. SpO2 nadir 83%.
+
+        Impression: Moderate obstructive sleep apnea.
+    - key: visit
+      kind: progress_note
+      date: "2026-04-18"
+      setting: office
+      write:
+        style: Women's health clinic note, narrative history, short plan.
+        header: "LAKESHORE WOMEN'S HEALTH\nVisit date: 4/18/2026\nPatient: pt-H-C7-03\nAuthor: Treating physician, internal medicine"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "Her home sleep test, already completed, was reviewed today."
+          - "She reports snoring."
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [CP001]
+    criteria: {CPAP-1: T, CPAP-2: F, CPAP-3: T, CPAP-4: T, CPAP-5: F}
+    facts: {clinical_eval_date: "2026-04-18", clinical_eval_assesses_osa: true, sleep_test_type: HST_TYPE_III, sleep_test_channels: null, sleep_test_date: "2026-04-07", ahi_or_rdi: 19, osa_symptoms: [], osa_comorbidities: []}
+
+# --- H-C8: cognition and mood written the way patients and clinicians say them -------------
+- case_id: H-C8-01
+  pattern: H-C8
+  title: Cognitive and mood symptoms in everyday or abbreviated wording
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1978-03-08", sex: female}
+  request_date: "2026-05-18"
+  observations:
+    - {kind: ahi, value: 6, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-04-14"
+      setting: office
+      text: |
+        ASPEN NEUROLOGY & SLEEP - CONSULT
+        Date: 2026-04-14
+        Patient: pt-H-C8-01 (48 y/o F)
+        Provider: Treating physician, neurology/sleep
+
+        HPI: 48 y/o F evaluated for suspected obstructive sleep apnea. Husband reports snoring and pauses. Endorses brain fog and trouble focusing at work over the past year; making errors in spreadsheets she never used to make.
+
+        PMH: Takes sertraline for MDD, stable.
+        Meds: sertraline 100 mg daily.
+
+        Exam: BMI 32. Neck 14.5 in. Mallampati III.
+
+        A/P: Suspected OSA with cognitive complaints. Attended polysomnography ordered.
+
+        Treating physician
+    - key: sleep
+      kind: sleep_report
+      date: "2026-04-28"
+      setting: sleep_center
+      text: |
+        POLYSOMNOGRAPHY REPORT
+        Date: 2026-04-28
+        Patient: pt-H-C8-01
+        Interpreting physician: sleep physician, Aspen Sleep Laboratory
+
+        Attended polysomnography, diagnostic study.
+        AHI 6 events/hour. SpO2 nadir 89%.
+
+        Impression: Mild obstructive sleep apnea.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: T}
+    facts: {clinical_eval_date: "2026-04-14", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-04-28", ahi_or_rdi: 6, osa_symptoms: [IMPAIRED_COGNITION, MOOD_DISORDER], osa_comorbidities: []}
+
+- case_id: H-C8-02
+  pattern: H-C8
+  title: Cognitive and mood symptoms in everyday or abbreviated wording
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1966-05-26", sex: male}
+  request_date: "2026-07-20"
+  observations:
+    - {kind: ahi, value: 10, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-06-16"
+      setting: office
+      write:
+        style: Primary care annual-visit style note where sleep is one of several problems discussed.
+        header: "HIGHLAND PRIMARY CARE - PROGRESS NOTE\nDate: 2026-06-16\nPatient: pt-H-C8-02\nAuthor: Treating physician, primary care"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "His wife reports loud snoring."
+          - "Reports difficulty with short-term recall and losing his train of thought."
+          - "A Type III home sleep apnea test was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-06-30"
+      setting: home
+      text: |
+        HOME SLEEP APNEA TEST REPORT
+        Date: 2026-06-30
+        Patient: pt-H-C8-02
+        Interpreting physician: sleep physician, Highland Sleep Diagnostics
+
+        Type III home sleep apnea test, diagnostic.
+        AHI 10 events/hour. Nadir SpO2 87%.
+
+        Impression: mild obstructive sleep apnea.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: T}
+    facts: {clinical_eval_date: "2026-06-16", clinical_eval_assesses_osa: true, sleep_test_type: HST_TYPE_III, sleep_test_channels: null, sleep_test_date: "2026-06-30", ahi_or_rdi: 10, osa_symptoms: [IMPAIRED_COGNITION], osa_comorbidities: []}
+
+- case_id: H-C8-03
+  pattern: H-C8
+  title: Cognitive and mood symptoms in everyday or abbreviated wording
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1971-02-14", sex: female}
+  request_date: "2026-09-21"
+  observations:
+    - {kind: ahi, value: 12, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-08-18"
+      setting: office
+      write:
+        style: Integrated behavioral-health and primary-care clinic, collaborative-care language.
+        header: "COMMUNITY HEALTH PARTNERS - VISIT NOTE\nDate: 2026-08-18\nPatient: pt-H-C8-03\nAuthor: Treating physician, internal medicine"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "Her partner reports snoring and gasping."
+          - "Hx MDD, on escitalopram, followed by behavioral health."
+          - "Attended polysomnography was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-09-01"
+      setting: sleep_center
+      text: |
+        POLYSOMNOGRAPHY - FINAL
+        Date: 2026-09-01
+        Patient: pt-H-C8-03
+        Interpreting physician: sleep physician, Community Sleep Center
+
+        Attended polysomnography, diagnostic study.
+        AHI 12 events/hour. Lowest SpO2 86%.
+
+        Impression: Mild obstructive sleep apnea.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: T}
+    facts: {clinical_eval_date: "2026-08-18", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-09-01", ahi_or_rdi: 12, osa_symptoms: [MOOD_DISORDER], osa_comorbidities: []}
+
+# --- H-C9: cardiovascular comorbidities as abbreviations and procedures ---------------------
+- case_id: H-C9-01
+  pattern: H-C9
+  title: Comorbidities written as abbreviations or procedures (s/p CVA, CAD s/p PCI)
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1954-09-19", sex: male}
+  request_date: "2026-04-27"
+  observations:
+    - {kind: ahi, value: 13, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-03-23"
+      setting: office
+      text: |
+        CENTRAL CARDIOLOGY & INTERNAL MEDICINE - PROGRESS NOTE
+        Date: 2026-03-23
+        Patient: pt-H-C9-01 (71 y/o M)
+        Provider: Treating physician, internal medicine
+
+        71 y/o M evaluated for suspected obstructive sleep apnea; daughter noticed loud snoring and breathing pauses during a family trip.
+
+        PMH: s/p CVA 2019 with residual L hand weakness. CAD s/p PCI 2021. HLD.
+        Meds: aspirin 81 mg, clopidogrel 75 mg, atorvastatin 80 mg.
+
+        Exam: BMI 30, neck 17 in.
+
+        A/P: Suspected OSA in a patient with cerebrovascular and coronary disease. Type III home sleep apnea test ordered.
+
+        Treating physician
+    - key: sleep
+      kind: sleep_report
+      date: "2026-04-06"
+      setting: home
+      text: |
+        HOME SLEEP APNEA TEST
+        Date: 2026-04-06
+        Patient: pt-H-C9-01
+        Interpreting physician: sleep physician, Central Sleep Services
+
+        Type III home sleep apnea test, diagnostic.
+        AHI 13 events/hour. O2 nadir 85%.
+
+        Impression: Mild obstructive sleep apnea.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: T}
+    facts: {clinical_eval_date: "2026-03-23", clinical_eval_assesses_osa: true, sleep_test_type: HST_TYPE_III, sleep_test_channels: null, sleep_test_date: "2026-04-06", ahi_or_rdi: 13, osa_symptoms: [], osa_comorbidities: [ISCHEMIC_HEART_DISEASE, HISTORY_OF_STROKE]}
+
+- case_id: H-C9-02
+  pattern: H-C9
+  title: Comorbidities written as abbreviations or procedures (s/p CVA, CAD s/p PCI)
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1958-07-04", sex: male}
+  request_date: "2026-06-29"
+  observations:
+    - {kind: ahi, value: 7, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-05-26"
+      setting: office
+      write:
+        style: Cardiology clinic follow-up note that also addresses sleep, problem-oriented.
+        header: "HEARTLAND CARDIOLOGY - FOLLOW-UP\nDate: 2026-05-26\nPatient: pt-H-C9-02\nAuthor: Treating physician, cardiology"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "His wife reports loud snoring."
+          - "PMH: essential HTN; CABG x3 (2018)."
+          - "Attended polysomnography was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-06-09"
+      setting: sleep_center
+      text: |
+        HEARTLAND SLEEP LAB - POLYSOMNOGRAPHY
+        Date: 2026-06-09
+        Patient: pt-H-C9-02
+        Interpreting physician: sleep physician
+
+        Attended polysomnography, diagnostic study.
+        AHI 7 events/hour. SpO2 nadir 89%.
+
+        Impression: Mild obstructive sleep apnea.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: T}
+    facts: {clinical_eval_date: "2026-05-26", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-06-09", ahi_or_rdi: 7, osa_symptoms: [], osa_comorbidities: [HYPERTENSION, ISCHEMIC_HEART_DISEASE]}
+
+- case_id: H-C9-03
+  pattern: H-C9
+  title: Comorbidities written as abbreviations or procedures (s/p CVA, CAD s/p PCI)
+  policy_id: NCD-240.4
+  hcpcs: E0601
+  patient: {birth_date: "1963-12-22", sex: female}
+  request_date: "2026-08-31"
+  observations:
+    - {kind: ahi, value: 11, document: sleep}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-07-28"
+      setting: office
+      write:
+        style: Hospital-affiliated internal medicine clinic, concise assessment and plan list.
+        header: "ST. ANNE MEDICAL GROUP - INTERNAL MEDICINE\nDate: 2026-07-28\nPatient: pt-H-C9-03\nAuthor: Treating physician, internal medicine"
+        fixed:
+          - "The patient was evaluated for suspected obstructive sleep apnea."
+          - "Her husband reports snoring and witnessed apneas."
+          - "History of NSTEMI (2022), on aspirin and atorvastatin."
+          - "Attended polysomnography was ordered."
+    - key: sleep
+      kind: sleep_report
+      date: "2026-08-11"
+      setting: sleep_center
+      text: |
+        ST. ANNE SLEEP CENTER - PSG REPORT
+        Date: 2026-08-11
+        Patient: pt-H-C9-03
+        Interpreting physician: sleep physician
+
+        Attended polysomnography, diagnostic.
+        AHI 11 events/hour. Lowest SpO2 87%.
+
+        Impression: Mild obstructive sleep apnea.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {CPAP-1: T, CPAP-2: T, CPAP-3: T, CPAP-4: F, CPAP-5: T}
+    facts: {clinical_eval_date: "2026-07-28", clinical_eval_assesses_osa: true, sleep_test_type: PSG, sleep_test_channels: null, sleep_test_date: "2026-08-11", ahi_or_rdi: 11, osa_symptoms: [], osa_comorbidities: [ISCHEMIC_HEART_DISEASE]}
+
+# ============================================================================================
+# Home oxygen, NCD 240.2
+# ============================================================================================
+
+# --- H-O1: arterial blood gas written in shorthand, no structured result --------------------
+- case_id: H-O1-01
+  pattern: H-O1
+  title: Blood gas in shorthand (pH/PaCO2/PaO2/HCO3), no structured result
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1950-05-12", sex: male}
+  request_date: "2026-04-27"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-04-06"
+      setting: office
+      text: |
+        EASTSIDE PULMONARY ASSOCIATES - PROGRESS NOTE
+        Date: 2026-04-06
+        Patient: pt-H-O1-01 (75 y/o M)
+        Provider: Treating physician, pulmonology
+
+        75 y/o M with severe COPD (FEV1 38% predicted), former smoker 50 pack-years, evaluated by the treating physician for home oxygen therapy. Dyspnea walking from the car to the clinic. No recent exacerbation.
+
+        Meds: tiotropium, budesonide-formoterol, albuterol PRN.
+
+        Exam: diminished breath sounds bilaterally, prolonged expiration.
+
+        Plan: arterial blood gas at rest on room air at the hospital lab; ordered by me as the treating physician.
+
+        Treating physician
+    - key: abg
+      kind: lab_report
+      date: "2026-04-09"
+      setting: lab
+      text: |
+        RIVERSIDE COMMUNITY HOSPITAL - CLINICAL LABORATORY
+        Date: 2026-04-09
+        Patient: pt-H-O1-01
+        ARTERIAL BLOOD GAS (outpatient), ordered by the patient's treating physician
+        Specimen: radial artery, patient seated at rest, breathing room air (FiO2 0.21)
+
+        ABG: 7.43/37/53/24
+
+        Drawn and analyzed by the hospital clinical laboratory. Results called to the ordering physician.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: T, OXY-5: F}
+    facts: {po2_mmhg: 53, o2_sat_pct: null, test_conditions: REST_ROOM_AIR, test_performer: HOSPITAL, ordered_by_treating_practitioner: true, test_date: "2026-04-09", group2_conditions: []}
+
+- case_id: H-O1-02
+  pattern: H-O1
+  title: Blood gas in shorthand (pH/PaCO2/PaO2/HCO3), no structured result
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1948-08-29", sex: female}
+  request_date: "2026-06-01"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-05-11"
+      setting: office
+      write:
+        style: Pulmonary clinic note with headings Interval History, Exam, Assessment, Plan; clinician shorthand.
+        header: "NORTH SHORE CHEST CLINIC - PROGRESS NOTE\nDate: 2026-05-11\nPatient: pt-H-O1-02\nAuthor: Treating physician, pulmonology"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "An arterial blood gas at rest on room air was ordered."
+    - key: abg
+      kind: lab_report
+      date: "2026-05-13"
+      setting: lab
+      text: |
+        NORTH SHORE HOSPITAL LABORATORY
+        Date: 2026-05-13
+        Patient: pt-H-O1-02
+        Test: arterial blood gas, outpatient. Ordered by the patient's treating physician.
+        Collected by the hospital laboratory from the radial artery, patient at rest, on room air.
+
+        ABG on RA at rest: pH 7.40 / pCO2 41 / pO2 54 / HCO3 25
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: T, OXY-5: F}
+    facts: {po2_mmhg: 54, o2_sat_pct: null, test_conditions: REST_ROOM_AIR, test_performer: HOSPITAL, ordered_by_treating_practitioner: true, test_date: "2026-05-13", group2_conditions: []}
+
+- case_id: H-O1-03
+  pattern: H-O1
+  title: Blood gas in shorthand (pH/PaCO2/PaO2/HCO3), no structured result
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1945-01-07", sex: male}
+  request_date: "2026-08-10"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-07-20"
+      setting: office
+      write:
+        style: Geriatrics clinic note, narrative, attentive to function and caregiver input.
+        header: "SILVER OAKS GERIATRIC MEDICINE - VISIT NOTE\nDate: 2026-07-20\nPatient: pt-H-O1-03\nAuthor: Treating physician, geriatrics"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "An arterial blood gas at rest on room air was ordered."
+    - key: abg
+      kind: lab_report
+      date: "2026-07-22"
+      setting: lab
+      text: |
+        MERCY GENERAL HOSPITAL - LAB RESULTS
+        Date: 2026-07-22
+        Patient: pt-H-O1-03
+        Arterial blood gas, outpatient, ordered by the patient's treating physician. Performed by the hospital laboratory.
+
+        Room air ABG at rest - 7.38 | 44 | 50 | 26 (pH | PaCO2 | PaO2 | HCO3)
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: T, OXY-5: F}
+    facts: {po2_mmhg: 50, o2_sat_pct: null, test_conditions: REST_ROOM_AIR, test_performer: HOSPITAL, ordered_by_treating_practitioner: true, test_date: "2026-07-22", group2_conditions: []}
+
+# --- H-O2: exertional value listed before the resting room-air value ------------------------
+- case_id: H-O2-01
+  pattern: H-O2
+  title: Exertional desaturation listed before the resting room-air value
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1952-03-03", sex: female}
+  request_date: "2026-05-22"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-05-05"
+      setting: office
+      text: |
+        HILLCREST PULMONARY CLINIC - PROGRESS NOTE
+        Date: 2026-05-05
+        Patient: pt-H-O2-01 (74 y/o F)
+        Provider: Treating physician, pulmonology
+
+        74 y/o F with COPD and progressive dyspnea on exertion, evaluated by the treating physician for home oxygen therapy. Short of breath after one block. Former smoker.
+
+        Exam: scattered expiratory wheeze, no accessory muscle use at rest.
+
+        Plan: office oximetry today, at rest and with walking (see report). Will discuss oxygen based on results.
+
+        Treating physician
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-05-05"
+      setting: office
+      text: |
+        PULSE OXIMETRY REPORT - Hillcrest Pulmonary Clinic
+        Date: 2026-05-05
+        Patient: pt-H-O2-01
+        Ordered by the patient's treating physician; performed in the office by the treating physician.
+
+        Ambulatory oximetry: SpO2 fell to 85% after 3 minutes of walking.
+        At rest on room air, SpO2 92%.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [OX000, OX100]
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 92, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-05-05", group2_conditions: []}
+
+- case_id: H-O2-02
+  pattern: H-O2
+  title: Exertional desaturation listed before the resting room-air value
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1949-10-30", sex: male}
+  request_date: "2026-06-26"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-06-09"
+      setting: office
+      write:
+        style: Family medicine note, narrative history, brief exam and plan.
+        header: "PRAIRIE VIEW FAMILY MEDICINE - OFFICE NOTE\nDate: 2026-06-09\nPatient: pt-H-O2-02\nAuthor: Treating physician, family medicine"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Pulse oximetry was performed in the office today."
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-06-09"
+      setting: office
+      text: |
+        OFFICE OXIMETRY - Prairie View Family Medicine
+        Date: 2026-06-09
+        Patient: pt-H-O2-02
+        Ordered by the patient's treating physician and performed in the office by the treating physician.
+
+        6-minute walk: nadir SpO2 84% on room air.
+        Resting SpO2 on room air before the walk: 91%.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [OX000, OX100]
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 91, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-06-09", group2_conditions: []}
+
+- case_id: H-O2-03
+  pattern: H-O2
+  title: Exertional desaturation listed before the resting room-air value
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1956-06-18", sex: female}
+  request_date: "2026-08-28"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-08-12"
+      setting: office
+      write:
+        style: Internal medicine note, problem list format with numbered problems.
+        header: "WESTBROOK INTERNAL MEDICINE - PROGRESS NOTE\nDate: 2026-08-12\nPatient: pt-H-O2-03\nAuthor: Treating physician, internal medicine"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Pulse oximetry was performed in the office today."
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-08-12"
+      setting: office
+      text: |
+        PULSE OXIMETRY - Westbrook Internal Medicine
+        Date: 2026-08-12
+        Patient: pt-H-O2-03
+        Ordered by the patient's treating physician; performed in the office by the treating physician.
+
+        Exertional desaturation to 86% while climbing one flight of stairs; seated at rest on room air the saturation was 93%.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [OX000, OX100]
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 93, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-08-12", group2_conditions: []}
+
+# --- H-O3: value on supplemental oxygen listed before the room-air value --------------------
+- case_id: H-O3-01
+  pattern: H-O3
+  title: Saturation on oxygen listed before the room-air value
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1947-02-26", sex: male}
+  request_date: "2026-04-30"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-04-13"
+      setting: office
+      text: |
+        BAYVIEW PULMONARY - POST-HOSPITAL FOLLOW-UP
+        Date: 2026-04-13
+        Patient: pt-H-O3-01 (79 y/o M)
+        Provider: Treating physician, pulmonology
+
+        79 y/o M with COPD, seen after a recent hospital stay, discharged on temporary oxygen. Evaluated by the treating physician for home oxygen therapy. Breathing at baseline.
+
+        Exam: no distress on 2 L nasal cannula, diminished bases.
+
+        Plan: room-air oximetry at rest in the office today (see report) to determine ongoing need.
+
+        Treating physician
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-04-13"
+      setting: office
+      text: |
+        PULSE OXIMETRY REPORT - Bayview Pulmonary
+        Date: 2026-04-13
+        Patient: pt-H-O3-01
+        Ordered by the patient's treating physician; performed in the office by the treating physician.
+
+        SpO2 94% on 2 L/min nasal cannula.
+        Off oxygen for 10 minutes at rest, SpO2 on room air 86%.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: T, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 86, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-04-13", group2_conditions: []}
+
+- case_id: H-O3-02
+  pattern: H-O3
+  title: Saturation on oxygen listed before the room-air value
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1951-09-14", sex: female}
+  request_date: "2026-07-09"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-06-22"
+      setting: office
+      write:
+        style: Transitional-care clinic note after hospital discharge, focused on recovery and next steps.
+        header: "TRANSITIONS CLINIC - FOLLOW-UP NOTE\nDate: 2026-06-22\nPatient: pt-H-O3-02\nAuthor: Treating physician, internal medicine"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Pulse oximetry was performed in the office today."
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-06-22"
+      setting: office
+      text: |
+        OXIMETRY - Transitions Clinic
+        Date: 2026-06-22
+        Patient: pt-H-O3-02
+        Ordered by the patient's treating physician and performed in the office by the treating physician.
+
+        Saturation 96% on 3 L/min.
+        After 15 minutes off supplemental oxygen, seated, room air saturation 84%.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: T, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 84, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-06-22", group2_conditions: []}
+
+- case_id: H-O3-03
+  pattern: H-O3
+  title: Saturation on oxygen listed before the room-air value
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1953-12-09", sex: male}
+  request_date: "2026-09-18"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-09-02"
+      setting: office
+      write:
+        style: Pulmonary nurse-practitioner co-signed visit, checklist-like but in sentences.
+        header: "COASTAL LUNG CENTER - VISIT NOTE\nDate: 2026-09-02\nPatient: pt-H-O3-03\nAuthor: Treating physician, pulmonology"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Pulse oximetry was performed in the office today."
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-09-02"
+      setting: office
+      text: |
+        PULSE OXIMETRY - Coastal Lung Center
+        Date: 2026-09-02
+        Patient: pt-H-O3-03
+        Ordered by the patient's treating physician; performed in the office by the treating physician.
+
+        Pulse oximetry 93% on 2 L/min O2; repeated at rest on room air: 87%.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: T, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 87, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-09-02", group2_conditions: []}
+
+# --- H-O4: Group II edema and heart failure in clinical shorthand ---------------------------
+- case_id: H-O4-01
+  pattern: H-O4
+  title: Dependent edema with heart failure in clinical shorthand (pitting edema, HFpEF)
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1946-04-04", sex: female}
+  request_date: "2026-05-11"
+  observations:
+    - {kind: po2, value: 57, document: abg}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-04-20"
+      setting: office
+      text: |
+        MERIDIAN PULMONARY & CRITICAL CARE - CLINIC NOTE
+        Date: 2026-04-20
+        Patient: pt-H-O4-01 (80 y/o F)
+        Provider: Treating physician, pulmonology
+
+        80 y/o F with COPD, evaluated by the treating physician for home oxygen therapy. Increasing dyspnea and leg swelling over 2 months.
+
+        Exam: 2+ pitting edema to mid-shin bilaterally. JVP 9 cm. Bibasilar crackles.
+        Echo 02/2026: LVEF 55%, grade II diastolic dysfunction, c/w HFpEF.
+
+        Plan: arterial blood gas at rest on room air (hospital lab), ordered by the treating physician. Diuretic adjusted.
+
+        Treating physician
+    - key: abg
+      kind: lab_report
+      date: "2026-04-22"
+      setting: lab
+      text: |
+        MERIDIAN HOSPITAL LABORATORY - ARTERIAL BLOOD GAS
+        Date: 2026-04-22
+        Patient: pt-H-O4-01
+        Ordered by the patient's treating physician. Drawn by the hospital laboratory, outpatient, at rest on room air.
+
+        pH: 7.41
+        PaCO2: 42 mm Hg
+        PaO2: 57 mm Hg
+        HCO3: 26 mEq/L
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: T}
+    facts: {po2_mmhg: 57, o2_sat_pct: null, test_conditions: REST_ROOM_AIR, test_performer: HOSPITAL, ordered_by_treating_practitioner: true, test_date: "2026-04-22", group2_conditions: [DEPENDENT_EDEMA_CHF]}
+
+- case_id: H-O4-02
+  pattern: H-O4
+  title: Dependent edema with heart failure in clinical shorthand (pitting edema, HFpEF)
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1950-11-21", sex: male}
+  request_date: "2026-06-22"
+  observations:
+    - {kind: po2, value: 59, document: abg}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-06-01"
+      setting: office
+      write:
+        style: Combined cardiology and pulmonary clinic note, concise, problem-oriented.
+        header: "UNITY HEART & LUNG CLINIC - PROGRESS NOTE\nDate: 2026-06-01\nPatient: pt-H-O4-02\nAuthor: Treating physician, pulmonology"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Bilateral ankle edema, pitting, worse by evening; hx HFrEF, EF 30%."
+          - "An arterial blood gas at rest on room air was ordered."
+    - key: abg
+      kind: lab_report
+      date: "2026-06-03"
+      setting: lab
+      text: |
+        UNITY HOSPITAL LABORATORY - ABG
+        Date: 2026-06-03
+        Patient: pt-H-O4-02
+        Ordered by the patient's treating physician. Collected by the hospital laboratory, outpatient, at rest on room air.
+
+        pH: 7.39
+        PaCO2: 45 mm Hg
+        PaO2: 59 mm Hg
+        HCO3: 27 mEq/L
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: T}
+    facts: {po2_mmhg: 59, o2_sat_pct: null, test_conditions: REST_ROOM_AIR, test_performer: HOSPITAL, ordered_by_treating_practitioner: true, test_date: "2026-06-03", group2_conditions: [DEPENDENT_EDEMA_CHF]}
+
+- case_id: H-O4-03
+  pattern: H-O4
+  title: Dependent edema with heart failure in clinical shorthand (pitting edema, HFpEF)
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1944-07-15", sex: female}
+  request_date: "2026-08-17"
+  observations:
+    - {kind: po2, value: 56, document: abg}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-07-27"
+      setting: office
+      write:
+        style: Home-based primary care visit note written after a house call, narrative.
+        header: "HOME-BASED PRIMARY CARE - VISIT NOTE\nDate: 2026-07-27\nPatient: pt-H-O4-03\nAuthor: Treating physician, primary care"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Legs: 1+ pitting edema bilaterally to the knees."
+          - "Assessment: volume overload from heart failure with preserved EF."
+          - "An arterial blood gas at rest on room air was ordered."
+    - key: abg
+      kind: lab_report
+      date: "2026-07-29"
+      setting: lab
+      text: |
+        COMMUNITY HOSPITAL LAB - ARTERIAL BLOOD GAS
+        Date: 2026-07-29
+        Patient: pt-H-O4-03
+        Ordered by the patient's treating physician. Drawn by the hospital laboratory, outpatient, at rest on room air.
+
+        pH: 7.40
+        PaCO2: 43 mm Hg
+        PaO2: 56 mm Hg
+        HCO3: 25 mEq/L
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: T}
+    facts: {po2_mmhg: 56, o2_sat_pct: null, test_conditions: REST_ROOM_AIR, test_performer: HOSPITAL, ordered_by_treating_practitioner: true, test_date: "2026-07-29", group2_conditions: [DEPENDENT_EDEMA_CHF]}
+
+# --- H-O5: pulmonary hypertension in abbreviations and measurements -------------------------
+- case_id: H-O5-01
+  pattern: H-O5
+  title: Pulmonary hypertension written as "pulmonary HTN" or "PH" with measurements
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1955-08-08", sex: male}
+  request_date: "2026-06-04"
+  observations:
+    - {kind: spo2, value: 89, document: oximetry}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-05-18"
+      setting: office
+      text: |
+        PARKSIDE PULMONARY - PROGRESS NOTE
+        Date: 2026-05-18
+        Patient: pt-H-O5-01 (70 y/o M)
+        Provider: Treating physician, pulmonology
+
+        70 y/o M with COPD, evaluated by the treating physician for home oxygen therapy. Exertional dyspnea, occasional lightheadedness on stairs.
+
+        TTE 01/2026: RVSP 58 mmHg, consistent with moderate pulmonary HTN.
+
+        Plan: resting room-air oximetry in the office today (see report).
+
+        Treating physician
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-05-18"
+      setting: office
+      text: |
+        PULSE OXIMETRY - Parkside Pulmonary
+        Date: 2026-05-18
+        Patient: pt-H-O5-01
+        Ordered by the patient's treating physician; performed in the office by the treating physician.
+
+        At rest on room air, SpO2 89%.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: T}
+    facts: {po2_mmhg: null, o2_sat_pct: 89, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-05-18", group2_conditions: [PULMONARY_HYPERTENSION_OR_COR_PULMONALE]}
+
+- case_id: H-O5-02
+  pattern: H-O5
+  title: Pulmonary hypertension written as "pulmonary HTN" or "PH" with measurements
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1949-03-27", sex: female}
+  request_date: "2026-07-06"
+  observations:
+    - {kind: po2, value: 58, document: abg}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-06-15"
+      setting: office
+      write:
+        style: Pulmonary hypertension specialty clinic note, technical but concise.
+        header: "ADVANCED LUNG DISEASE CLINIC - PROGRESS NOTE\nDate: 2026-06-15\nPatient: pt-H-O5-02\nAuthor: Treating physician, pulmonology"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Right heart catheterization (2025): mPAP 34 mmHg, consistent with PH (WHO group 3)."
+          - "An arterial blood gas at rest on room air was ordered."
+    - key: abg
+      kind: lab_report
+      date: "2026-06-17"
+      setting: lab
+      text: |
+        UNIVERSITY HOSPITAL LABORATORY - ABG
+        Date: 2026-06-17
+        Patient: pt-H-O5-02
+        Ordered by the patient's treating physician. Drawn by the hospital laboratory, outpatient, at rest on room air.
+
+        pH: 7.41
+        PaCO2: 40 mm Hg
+        PaO2: 58 mm Hg
+        HCO3: 24 mEq/L
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: T}
+    facts: {po2_mmhg: 58, o2_sat_pct: null, test_conditions: REST_ROOM_AIR, test_performer: HOSPITAL, ordered_by_treating_practitioner: true, test_date: "2026-06-17", group2_conditions: [PULMONARY_HYPERTENSION_OR_COR_PULMONALE]}
+
+- case_id: H-O5-03
+  pattern: H-O5
+  title: Pulmonary hypertension written as "pulmonary HTN" or "PH" with measurements
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1947-10-02", sex: male}
+  request_date: "2026-09-10"
+  observations:
+    - {kind: spo2, value: 89, document: oximetry}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-08-24"
+      setting: office
+      write:
+        style: Community internal medicine note, narrative with a short assessment list.
+        header: "ELMWOOD INTERNAL MEDICINE - OFFICE VISIT\nDate: 2026-08-24\nPatient: pt-H-O5-03\nAuthor: Treating physician, internal medicine"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Echo shows RV dilation and septal flattening consistent with pulmonary HTN."
+          - "Pulse oximetry was performed in the office today."
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-08-24"
+      setting: office
+      text: |
+        PULSE OXIMETRY - Elmwood Internal Medicine
+        Date: 2026-08-24
+        Patient: pt-H-O5-03
+        Ordered by the patient's treating physician and performed in the office by the treating physician.
+
+        Resting, room air: SpO2 89%.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: T}
+    facts: {po2_mmhg: null, o2_sat_pct: 89, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-08-24", group2_conditions: [PULMONARY_HYPERTENSION_OR_COR_PULMONALE]}
+
+# --- H-O6: hematocrit written as Hct or H/H, no structured hematocrit -----------------------
+- case_id: H-O6-01
+  pattern: H-O6
+  title: Hematocrit over 56% written as Hct or H/H, no structured result
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1952-01-31", sex: male}
+  request_date: "2026-05-18"
+  observations:
+    - {kind: po2, value: 58, document: abg}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-04-27"
+      setting: office
+      text: |
+        GRANITE STATE PULMONARY - PROGRESS NOTE
+        Date: 2026-04-27
+        Patient: pt-H-O6-01 (74 y/o M)
+        Provider: Treating physician, pulmonology
+
+        74 y/o M with COPD, active smoker, evaluated by the treating physician for home oxygen therapy. Morning headaches, ruddy complexion.
+
+        CBC: Hgb 19.4, Hct 58%.
+
+        Plan: arterial blood gas at rest on room air (hospital lab), ordered by the treating physician. Smoking cessation counseling given.
+
+        Treating physician
+    - key: abg
+      kind: lab_report
+      date: "2026-04-29"
+      setting: lab
+      text: |
+        GRANITE STATE HOSPITAL LABORATORY - ARTERIAL BLOOD GAS
+        Date: 2026-04-29
+        Patient: pt-H-O6-01
+        Ordered by the patient's treating physician. Drawn by the hospital laboratory, outpatient, at rest on room air.
+
+        pH: 7.40
+        PaCO2: 44 mm Hg
+        PaO2: 58 mm Hg
+        HCO3: 27 mEq/L
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: T}
+    facts: {po2_mmhg: 58, o2_sat_pct: null, test_conditions: REST_ROOM_AIR, test_performer: HOSPITAL, ordered_by_treating_practitioner: true, test_date: "2026-04-29", group2_conditions: [ERYTHROCYTHEMIA_HCT_OVER_56]}
+
+- case_id: H-O6-02
+  pattern: H-O6
+  title: Hematocrit over 56% written as Hct or H/H, no structured result
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1957-05-05", sex: female}
+  request_date: "2026-07-16"
+  observations:
+    - {kind: spo2, value: 89, document: oximetry}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-06-29"
+      setting: office
+      write:
+        style: Hematology-aware primary care note, terse lab-focused shorthand.
+        header: "RIDGEVIEW PRIMARY CARE - PROGRESS NOTE\nDate: 2026-06-29\nPatient: pt-H-O6-02\nAuthor: Treating physician, primary care"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Labs: H/H 20.1/61%."
+          - "Pulse oximetry was performed in the office today."
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-06-29"
+      setting: office
+      text: |
+        PULSE OXIMETRY - Ridgeview Primary Care
+        Date: 2026-06-29
+        Patient: pt-H-O6-02
+        Ordered by the patient's treating physician; performed in the office by the treating physician.
+
+        At rest on room air, SpO2 89%.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: T}
+    facts: {po2_mmhg: null, o2_sat_pct: 89, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-06-29", group2_conditions: [ERYTHROCYTHEMIA_HCT_OVER_56]}
+
+- case_id: H-O6-03
+  pattern: H-O6
+  title: Hematocrit over 56% written as Hct or H/H, no structured result
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1946-12-12", sex: male}
+  request_date: "2026-08-24"
+  observations:
+    - {kind: po2, value: 57, document: abg}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-08-03"
+      setting: office
+      write:
+        style: Pulmonary follow-up note with interval history and a numbered plan.
+        header: "SUMMIT VALLEY PULMONOLOGY - FOLLOW-UP\nDate: 2026-08-03\nPatient: pt-H-O6-03\nAuthor: Treating physician, pulmonology"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Hct 57%, up from 52% last year."
+          - "An arterial blood gas at rest on room air was ordered."
+    - key: abg
+      kind: lab_report
+      date: "2026-08-05"
+      setting: lab
+      text: |
+        SUMMIT VALLEY HOSPITAL LAB - ABG
+        Date: 2026-08-05
+        Patient: pt-H-O6-03
+        Ordered by the patient's treating physician. Drawn by the hospital laboratory, outpatient, at rest on room air.
+
+        pH: 7.38
+        PaCO2: 46 mm Hg
+        PaO2: 57 mm Hg
+        HCO3: 27 mEq/L
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: T}
+    facts: {po2_mmhg: 57, o2_sat_pct: null, test_conditions: REST_ROOM_AIR, test_performer: HOSPITAL, ordered_by_treating_practitioner: true, test_date: "2026-08-05", group2_conditions: [ERYTHROCYTHEMIA_HCT_OVER_56]}
+
+# --- H-O7: Group II condition named but ruled out in a template ------------------------------
+- case_id: H-O7-01
+  pattern: H-O7
+  title: Group II condition named in a template but ruled out
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1953-06-06", sex: female}
+  request_date: "2026-05-26"
+  observations:
+    - {kind: po2, value: 57, document: abg}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-05-04"
+      setting: office
+      text: |
+        LINCOLN PULMONARY ASSOCIATES - PROGRESS NOTE
+        Date: 2026-05-04
+        Patient: pt-H-O7-01 (72 y/o F)
+        Provider: Treating physician, pulmonology
+
+        72 y/o F with COPD, evaluated by the treating physician for home oxygen therapy. Stable dyspnea on exertion.
+
+        Pertinent findings:
+        Pulmonary hypertension: ruled out (echo 2025, RVSP 28 mmHg).
+        Edema: none.
+
+        Plan: arterial blood gas at rest on room air (hospital lab), ordered by the treating physician.
+
+        Treating physician
+    - key: abg
+      kind: lab_report
+      date: "2026-05-06"
+      setting: lab
+      text: |
+        LINCOLN MEMORIAL HOSPITAL LABORATORY - ABG
+        Date: 2026-05-06
+        Patient: pt-H-O7-01
+        Ordered by the patient's treating physician. Drawn by the hospital laboratory, outpatient, at rest on room air.
+
+        pH: 7.42
+        PaCO2: 39 mm Hg
+        PaO2: 57 mm Hg
+        HCO3: 25 mEq/L
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [OX000, OX101]
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: F}
+    facts: {po2_mmhg: 57, o2_sat_pct: null, test_conditions: REST_ROOM_AIR, test_performer: HOSPITAL, ordered_by_treating_practitioner: true, test_date: "2026-05-06", group2_conditions: []}
+
+- case_id: H-O7-02
+  pattern: H-O7
+  title: Group II condition named in a template but ruled out
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1948-02-17", sex: male}
+  request_date: "2026-06-25"
+  observations:
+    - {kind: spo2, value: 89, document: oximetry}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-06-08"
+      setting: office
+      write:
+        style: Medicare annual wellness style note that walks through the problem list.
+        header: "OAK HOLLOW MEDICAL CLINIC - PROGRESS NOTE\nDate: 2026-06-08\nPatient: pt-H-O7-02\nAuthor: Treating physician, family medicine"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Problem list review - CHF: ruled out by echo; pulmonary hypertension: not present."
+          - "Pulse oximetry was performed in the office today."
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-06-08"
+      setting: office
+      text: |
+        PULSE OXIMETRY - Oak Hollow Medical Clinic
+        Date: 2026-06-08
+        Patient: pt-H-O7-02
+        Ordered by the patient's treating physician; performed in the office by the treating physician.
+
+        At rest on room air, SpO2 89%.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [OX000, OX101]
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 89, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-06-08", group2_conditions: []}
+
+- case_id: H-O7-03
+  pattern: H-O7
+  title: Group II condition named in a template but ruled out
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1951-10-10", sex: female}
+  request_date: "2026-08-03"
+  observations:
+    - {kind: po2, value: 59, document: abg}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-07-13"
+      setting: office
+      write:
+        style: Pulmonary clinic EHR note with an exam section written as labeled findings.
+        header: "BLUE RIVER PULMONARY - CLINIC NOTE\nDate: 2026-07-13\nPatient: pt-H-O7-03\nAuthor: Treating physician, pulmonology"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Dependent edema: absent on exam today."
+          - "An arterial blood gas at rest on room air was ordered."
+    - key: abg
+      kind: lab_report
+      date: "2026-07-15"
+      setting: lab
+      text: |
+        BLUE RIVER HOSPITAL LABORATORY - ABG
+        Date: 2026-07-15
+        Patient: pt-H-O7-03
+        Ordered by the patient's treating physician. Drawn by the hospital laboratory, outpatient, at rest on room air.
+
+        pH: 7.40
+        PaCO2: 41 mm Hg
+        PaO2: 59 mm Hg
+        HCO3: 25 mEq/L
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [OX000, OX101]
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: F, OXY-5: F}
+    facts: {po2_mmhg: 59, o2_sat_pct: null, test_conditions: REST_ROOM_AIR, test_performer: HOSPITAL, ordered_by_treating_practitioner: true, test_date: "2026-07-15", group2_conditions: []}
+
+# --- H-O8: test performed by a DME supplier named only by company ---------------------------
+- case_id: H-O8-01
+  pattern: H-O8
+  title: Test performed by a home medical equipment company named only by its business name
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1949-07-23", sex: male}
+  request_date: "2026-05-06"
+  observations:
+    - {kind: spo2, value: 86, document: oximetry}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-04-15"
+      setting: office
+      text: |
+        FAIRVIEW PULMONARY - PROGRESS NOTE
+        Date: 2026-04-15
+        Patient: pt-H-O8-01 (76 y/o M)
+        Provider: Treating physician, pulmonology
+
+        76 y/o M with COPD, evaluated by the treating physician for home oxygen therapy. Dyspnea dressing and showering.
+
+        Plan: resting room-air oximetry at home, ordered by the treating physician; equipment company to arrange the visit.
+
+        Treating physician
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-04-20"
+      setting: home
+      text: |
+        BRIGHTLINE HOME MEDICAL EQUIPMENT, INC. - OXIMETRY QUALIFICATION
+        Date: 2026-04-20
+        Patient: pt-H-O8-01
+        Ordered by the patient's treating physician.
+
+        Resting oximetry performed in the patient's home by a respiratory therapist from Brightline Home Medical Equipment, Inc., the company that will supply the oxygen concentrator.
+        Patient at rest, breathing room air for 20 minutes: SpO2 86%.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [OX404]
+    criteria: {OXY-1: T, OXY-2: F, OXY-3: T, OXY-4: T, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 86, test_conditions: REST_ROOM_AIR, test_performer: DME_SUPPLIER, ordered_by_treating_practitioner: true, test_date: "2026-04-20", group2_conditions: []}
+
+- case_id: H-O8-02
+  pattern: H-O8
+  title: Test performed by a home medical equipment company named only by its business name
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1954-01-28", sex: female}
+  request_date: "2026-06-30"
+  observations:
+    - {kind: spo2, value: 85, document: oximetry}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-06-08"
+      setting: office
+      write:
+        style: Primary care note, narrative, mentions coordination with outside services in general terms.
+        header: "CEDAR LANE PRIMARY CARE - PROGRESS NOTE\nDate: 2026-06-08\nPatient: pt-H-O8-02\nAuthor: Treating physician, primary care"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Resting room-air oximetry at home was ordered."
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-06-12"
+      setting: home
+      text: |
+        VALLEY RESPIRATORY CARE - HOME OXYGEN EVALUATION
+        Date: 2026-06-12
+        Patient: pt-H-O8-02
+        Ordered by the patient's treating physician.
+
+        Resting room-air oximetry performed in the patient's home by Valley Respiratory Care, the oxygen vendor: SpO2 85%.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [OX404]
+    criteria: {OXY-1: T, OXY-2: F, OXY-3: T, OXY-4: T, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 85, test_conditions: REST_ROOM_AIR, test_performer: DME_SUPPLIER, ordered_by_treating_practitioner: true, test_date: "2026-06-12", group2_conditions: []}
+
+- case_id: H-O8-03
+  pattern: H-O8
+  title: Test performed by a home medical equipment company named only by its business name
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1945-05-19", sex: male}
+  request_date: "2026-08-31"
+  observations:
+    - {kind: spo2, value: 87, document: oximetry}
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-08-10"
+      setting: office
+      write:
+        style: Pulmonary clinic note, brief, with a short plan section.
+        header: "RIVER CITY PULMONARY - VISIT NOTE\nDate: 2026-08-10\nPatient: pt-H-O8-03\nAuthor: Treating physician, pulmonology"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Resting room-air oximetry at home was ordered."
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-08-14"
+      setting: home
+      text: |
+        SUMMIT MEDICAL SUPPLY - SETUP VISIT NOTE
+        Date: 2026-08-14
+        Patient: pt-H-O8-03
+        Ordered by the patient's treating physician.
+
+        Test performed by Summit Medical Supply staff during the equipment setup visit, at rest on room air: SpO2 87%.
+  expected:
+    outcome: ROUTE_TO_CLINICIAN
+    reason_codes: [OX404]
+    criteria: {OXY-1: T, OXY-2: F, OXY-3: T, OXY-4: T, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 87, test_conditions: REST_ROOM_AIR, test_performer: DME_SUPPLIER, ordered_by_treating_practitioner: true, test_date: "2026-08-14", group2_conditions: []}
+
+# --- H-O9: saturation and room air abbreviated, no structured result ------------------------
+- case_id: H-O9-01
+  pattern: H-O9
+  title: Saturation and room air abbreviated (O2 sat, RA), no structured result
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1950-09-09", sex: female}
+  request_date: "2026-05-28"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-05-11"
+      setting: office
+      text: |
+        MAPLEWOOD CLINIC - PROGRESS NOTE
+        Date: 2026-05-11
+        Patient: pt-H-O9-01 (75 y/o F)
+        Provider: Treating physician, internal medicine
+
+        75 y/o F with COPD, evaluated by the treating physician for home oxygen therapy. Dyspnea with light housework. Quit smoking 5 years ago.
+
+        Exam: mildly tachypneic at rest, diminished breath sounds.
+
+        Plan: resting oximetry in the office today (see report).
+
+        Treating physician
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-05-11"
+      setting: office
+      text: |
+        OXIMETRY - Maplewood Clinic
+        Date: 2026-05-11
+        Patient: pt-H-O9-01
+        Ordered by the patient's treating physician; performed in the office by the treating physician.
+
+        O2 sat 88% RA at rest (pulse ox).
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: T, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 88, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-05-11", group2_conditions: []}
+
+- case_id: H-O9-02
+  pattern: H-O9
+  title: Saturation and room air abbreviated (O2 sat, RA), no structured result
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1952-04-14", sex: male}
+  request_date: "2026-07-23"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-07-06"
+      setting: office
+      write:
+        style: Rural health clinic note, plain language, short sections.
+        header: "PINE HILLS RURAL HEALTH CLINIC - VISIT\nDate: 2026-07-06\nPatient: pt-H-O9-02\nAuthor: Treating physician, family medicine"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Pulse oximetry was performed in the office today."
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-07-06"
+      setting: office
+      text: |
+        OXIMETRY - Pine Hills Rural Health Clinic
+        Date: 2026-07-06
+        Patient: pt-H-O9-02
+        Ordered by the patient's treating physician and performed in the office by the treating physician.
+
+        SpO2 87 % RA, resting.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: T, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 87, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-07-06", group2_conditions: []}
+
+- case_id: H-O9-03
+  pattern: H-O9
+  title: Saturation and room air abbreviated (O2 sat, RA), no structured result
+  policy_id: NCD-240.2
+  hcpcs: E1390
+  patient: {birth_date: "1948-11-30", sex: female}
+  request_date: "2026-09-17"
+  documents:
+    - key: visit
+      kind: progress_note
+      date: "2026-08-31"
+      setting: office
+      write:
+        style: Senior-care clinic note with a brief functional assessment.
+        header: "GOLDEN YEARS SENIOR CLINIC - PROGRESS NOTE\nDate: 2026-08-31\nPatient: pt-H-O9-03\nAuthor: Treating physician, geriatrics"
+        fixed:
+          - "The patient was evaluated by the treating physician for home oxygen therapy."
+          - "Chronic obstructive pulmonary disease with dyspnea on exertion."
+          - "Pulse oximetry was performed in the office today."
+    - key: oximetry
+      kind: oximetry_report
+      date: "2026-08-31"
+      setting: office
+      text: |
+        OXIMETRY - Golden Years Senior Clinic
+        Date: 2026-08-31
+        Patient: pt-H-O9-03
+        Ordered by the patient's treating physician; performed in the office by the treating physician.
+
+        Pulse ox at rest on RA: 86.
+  expected:
+    outcome: APPROVE
+    reason_codes: []
+    criteria: {OXY-1: T, OXY-2: T, OXY-3: T, OXY-4: T, OXY-5: F}
+    facts: {po2_mmhg: null, o2_sat_pct: 86, test_conditions: REST_ROOM_AIR, test_performer: TREATING_PRACTITIONER, ordered_by_treating_practitioner: true, test_date: "2026-08-31", group2_conditions: []}

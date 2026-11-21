@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C2-02-visit",
+ "spec_sha256": "3196ff90d87c5a5b37f1014e34945542e21ccdfe1276224473bdcd11b3d2536a",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003735,
+ "body": "HPI:\n\nThe patient was evaluated for suspected obstructive sleep apnea. He reports witnessing witnessed episodes of breathing pauses during sleep. Snoring is reported by his roommate. The patient denies any choking or gasping sensations upon waking. He states he feels generally well during daytime hours.\n\nReview of Systems:\n\nReview of systems: Daytime sleepiness: Denied. Memory problems: Denied. Mood changes: Denied. Neck pain: Denied. Witnessed choking episodes: Denied.\n\nExam:\n\nVital signs are stable. General appearance: alert and in no distress. Oropharynx: patent airway, normal palate. Neck: supple, no thyromegaly noted. Lungs: clear to auscultation bilaterally.\n\nPast Medical History:\n\nPast medical history: noncontributory.\n\nAssessment:\n\nSuspected obstructive sleep apnea based on reported snoring and witnessed apneic episodes.\n\nPlan:\n\nA Type III home sleep apnea test was ordered. The patient was counseled on sleep hygiene and positional therapy. He will return to clinic to review test results and discuss further management options."
+}

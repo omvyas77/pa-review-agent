@@ -48,7 +48,7 @@ data:
 # FHIR -> Parquet only: the Synthea population plus the generated test-case charts.
 warehouse:
 	$(UV_RUN) python -m pa_agent.data.flatten data/raw/synthea/fhir data/warehouse \
-		--cases data/cases/generated
+		--cases data/cases/generated --cases data/cases/hard
 
 # The 70 labeled cases. Prints the cost estimate and asks before any model call; a rerun only
 # generates missing or stale notes (usually none, so it is free). Then reloads the warehouse.

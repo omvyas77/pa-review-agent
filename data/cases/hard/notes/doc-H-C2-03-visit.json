@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C2-03-visit",
+ "spec_sha256": "8b6b032ca462dd9f088430953a237c92a7be4b56c96bcdfe31fcc701ce5050fe",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003826,
+ "body": "History of Present Illness:\n\nThe patient was evaluated for suspected obstructive sleep apnea. Her partner has noticed snoring and occasional gasping. The patient reports that she feels well overall and denies any concerning symptoms related to her sleep. She states that she wakes feeling rested and has no complaints about her daytime functioning.\n\nReview of Systems:\n\nHypersomnolence: absent. Insomnia: absent. The patient denies witnessed apneic episodes or choking sensations during sleep.\n\nPast Medical History:\n\nHistory of hypertension: no. The patient reports no significant prior medical conditions.\n\nPhysical Exam:\n\nGeneral: The patient appears well and is alert during the video visit. Oropharynx: visible on screen, appears patent without obvious obstruction.\n\nAssessment:\n\nThe patient presents with a history suggestive of possible obstructive sleep apnea based on partner-reported symptoms. Further diagnostic evaluation is warranted.\n\nPlan:\n\nAttended polysomnography was ordered. The patient will be scheduled for this study to better characterize any sleep-related breathing events. Results will guide further management and treatment recommendations. Follow-up visit will be arranged to discuss findings and next steps."
+}

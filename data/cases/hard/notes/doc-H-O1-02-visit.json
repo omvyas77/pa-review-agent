@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O1-02-visit",
+ "spec_sha256": "c4916d26a13b368b4928d6fedf8685ed21af721199483855a3f54e6639e1f7bb",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 1,
+ "cost_usd": 0.001642,
+ "body": "Interval History:\n\nThe patient was evaluated by the treating physician for home oxygen therapy. She reports persistent dyspnea that limits her daily activities. She denies acute illness, fever, or recent respiratory infections. Current medications include albuterol and tiotropium inhalers used regularly.\n\nExam:\n\nGeneral: Alert, oriented, speaking in full sentences at rest. Lungs: Diminished breath sounds bilaterally, no acute wheezes or crackles appreciated. Heart: Regular rate and rhythm. Extremities: No clubbing noted.\n\nAssessment:\n\nChronic obstructive pulmonary disease with dyspnea on exertion. Candidate for home oxygen therapy evaluation pending further testing.\n\nPlan:\n\nAn arterial blood gas at rest on room air was ordered. Will review results to determine candidacy for supplemental oxygen. Refill current inhalers. Patient counseled on smoking cessation and pulmonary hygiene. Follow-up visit scheduled to discuss test results and oxygen prescription status."
+}

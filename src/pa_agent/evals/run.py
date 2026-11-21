@@ -56,7 +56,7 @@ from pa_agent.data.flatten import build_case_warehouse
 from pa_agent.data.warehouse import Warehouse
 from pa_agent.evals.baselines.rules_only import run_rules
 from pa_agent.evals.baselines.single_prompt import build_prompt, run_single_prompt
-from pa_agent.evals.cases import Case, load_cases, select_cases
+from pa_agent.evals.cases import Case, load_cases, load_hard_cases, select_cases
 from pa_agent.evals.metrics import RunMetrics, check_gates, compute_metrics
 from pa_agent.evals.schema import Approach, CaseResult, CitationResult, FactResult, Mode, RunMeta
 from pa_agent.fhir.pas import parse_pas_request
@@ -737,7 +737,7 @@ def main(argv: list[str] | None = None) -> int:
     spec = load_models().models[model] if model else None
 
     case_set = args.cases or ("recorded" if mode == "replay" else "smoke")
-    cases = select_cases(load_cases(), case_set, args.replay_dir, args.limit)
+    cases = select_cases(load_cases() + load_hard_cases(), case_set, args.replay_dir, args.limit)
     warehouse_dir = args.warehouse or build_case_warehouse()
     policies = default_policies()
 

@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O5-03-visit",
+ "spec_sha256": "7021fb14938f3054ba679577c6936dfa23779c4e332536b9258a50bcf40bbadf",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 1,
+ "cost_usd": 0.00198,
+ "body": "Chief Complaint: Evaluation for home oxygen therapy.\n\nHistory of Present Illness: The patient was evaluated by the treating physician for home oxygen therapy. The patient reports persistent shortness of breath with activity and has noticed progressive limitation in his functional capacity. He denies acute worsening or recent illness. He continues with his current medications and maintains his home regimen as prescribed.\n\nPhysical Examination: The patient appears comfortable at rest. Lungs are clear to auscultation bilaterally. Cardiac exam reveals regular rate and rhythm without murmurs. Extremities are warm and well-perfused.\n\nDiagnostic Studies: Pulse oximetry was performed in the office today. Recent echocardiography demonstrates structural changes concerning for pulmonary pathology.\n\nAssessment:\n\nChronic obstructive pulmonary disease with dyspnea on exertion.\n\nEcho shows RV dilation and septal flattening consistent with pulmonary HTN.\n\nRespiratory insufficiency with need for supplemental oxygen support.\n\nPlan: The patient is a candidate for home oxygen therapy to improve oxygenation and reduce dyspnea. Prescription for home oxygen has been provided with instructions for use. The patient will follow up in clinic to reassess tolerance and clinical response. Pulmonary specialist referral is recommended for comprehensive management."
+}

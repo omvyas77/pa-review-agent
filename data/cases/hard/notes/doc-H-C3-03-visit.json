@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C3-03-visit",
+ "spec_sha256": "f09f934922b02b237028dcddc8889307d6de224268aedd25922951c115aef5c8",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.004026,
+ "body": "CHIEF COMPLAINT:\n\nEvaluation for sleep-related concerns.\n\nHISTORY OF PRESENT ILLNESS:\n\nThe patient was evaluated for suspected obstructive sleep apnea. His wife reports heavy snoring. The patient denies gasping awake or witnessed apneic episodes. He reports generally feeling well during the day.\n\nPAST MEDICAL HISTORY:\n\nThe patient himself has no chronic medical problems. He denies prior surgeries or hospitalizations.\n\nFAMILY HISTORY:\n\nFamily history notable for coronary artery disease (father, MI at 55) and insomnia (mother).\n\nPHYSICAL EXAMINATION:\n\nGeneral: Alert, well-appearing male in no distress. Oropharynx: Soft palate visualized without significant enlargement. Neck: Supple, no masses. Cardiovascular: Regular rate and rhythm. Lungs: Clear to auscultation bilaterally.\n\nASSESSMENT AND PLAN:\n\nSuspected obstructive sleep apnea. A Type III home sleep apnea test was ordered. The patient was counseled on sleep hygiene and the importance of testing. He will follow up after test completion to review results and discuss next steps."
+}

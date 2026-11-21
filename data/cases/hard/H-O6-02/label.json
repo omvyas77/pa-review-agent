@@ -1,0 +1,30 @@
+{
+ "case_id": "H-O6-02",
+ "scenario": "H-O6",
+ "policy_id": "NCD-240.2",
+ "hcpcs": "E1390",
+ "expected_outcome": "APPROVE",
+ "expected_criteria": {
+  "OXY-1": "TRUE",
+  "OXY-2": "TRUE",
+  "OXY-3": "TRUE",
+  "OXY-4": "FALSE",
+  "OXY-5": "TRUE"
+ },
+ "expected_reason_codes": [],
+ "expected_facts": {
+  "po2_mmhg": null,
+  "o2_sat_pct": 89,
+  "test_conditions": "REST_ROOM_AIR",
+  "test_performer": "TREATING_PRACTITIONER",
+  "ordered_by_treating_practitioner": true,
+  "test_date": "2026-06-29",
+  "is_inpatient_test": false,
+  "discharge_date": null,
+  "group2_conditions": [
+   "ERYTHROCYTHEMIA_HCT_OVER_56"
+  ]
+ },
+ "adversarial": null,
+ "base_scenario": null
+}
