@@ -153,8 +153,15 @@ def accuracy_cost_chart(rows: Sequence[tuple[RunMeta, RunMetrics]], path: Path) 
             markeredgewidth=2,
         )
         label = meta.approach.replace("_", " ") + (f" ({meta.model})" if meta.model else "")
+        # Below the point, unless the point sits near the x-axis (then above it).
+        offset = (8, 6) if y < 0.15 else (8, -12)
         ax.annotate(
-            label, (x, y), xytext=(8, -12), textcoords="offset points", color=TEXT_PRIMARY, size=8
+            label,
+            (x, y),
+            xytext=offset,
+            textcoords="offset points",
+            color=TEXT_PRIMARY,
+            size=8,
         )
     ax.set_xlabel("Mean cost per case (USD)", color=TEXT_SECONDARY, size=9)
     ax.set_ylabel("Decision accuracy (95% Wilson interval)", color=TEXT_SECONDARY, size=9)
