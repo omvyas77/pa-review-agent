@@ -89,3 +89,24 @@
   H-O8-03:
     root_cause: Approved a test performed by a medical supply company (a DME supplier, OX404).
     fix_status: 'by design: baseline only; in the product, code applies the policy'
+20261122-172839-agent-haiku-replay:
+  H-O6-02:
+    root_cause: 'Did not read "Labs: H/H 20.1/61%" as a hematocrit of 61% (over 56%).'
+    fix_status: 'measured, not fixed: prompts are not tuned on the held-out set'
+  H-O2-01:
+    root_cause: Called the exertional (85%) and resting room-air (92%) values a conflict; routed CONFLICTING_EVIDENCE
+      (right outcome, wrong reason).
+    fix_status: 'measured, not fixed: prompts are not tuned on the held-out set'
+  H-O2-03:
+    root_cause: Called the exertional (86%) and resting room-air (93%) values a conflict; routed CONFLICTING_EVIDENCE
+      (right outcome, wrong reason).
+    fix_status: 'measured, not fixed: prompts are not tuned on the held-out set'
+  H-C5-02:
+    root_cause: Listed excessive daytime sleepiness, quoting "loud snoring and choking arousals"; the
+      per-item judge rejected that quote. Outcome unaffected (AHI 27).
+    fix_status: 'caught by the per-item judge; measured, not fixed: prompts are not tuned on the held-out
+      set'
+  H-C5-03:
+    root_cause: Read the vague "The patient reports daytime symptoms" as excessive daytime sleepiness.
+      Outcome unaffected (AHI 52.6).
+    fix_status: 'measured, not fixed: prompts are not tuned on the held-out set'

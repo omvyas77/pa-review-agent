@@ -30,8 +30,8 @@ flowchart LR
 |---|---|---|
 | Evidence loop | LLM with tools | Every tool call is bound to the request's patient; documents are data, never instructions |
 | Fact sheet | LLM, forced tool call | Each fact is `found` (value, subject, quotes), `not_found`, `conflict` or `not_applicable`; a schema generated from the policy file |
-| Verification | Code | A quote must be verbatim in the patient's own document and contain the claimed number or date; numbers must match structured lab results |
-| Decision | Code | TRUE/FALSE/UNKNOWN per criterion; UNKNOWN pends with the missing-document reason code; any unverified or conflicting fact routes to a clinician |
+| Verification | Code | A quote must be verbatim in the patient's own document and contain the claimed number or date; numbers must match structured lab results; every item of a list needs its own quote |
+| Decision | Code | Any unverified or conflicting fact routes to a clinician first; then TRUE/FALSE/UNKNOWN per criterion; UNKNOWN pends with the missing-document reason code |
 | Explanation | LLM | Sees only the decision and verified quotes; code writes the outcome line and the "please send" list |
 | Record | Code | Refuses DENY, refuses APPROVE unless every criterion is met on verified evidence; refusals are audited |
 
@@ -41,18 +41,18 @@ with `PROCESSING_ERROR`. A failure can never produce an approval.
 ## Results (v1, synthetic test set)
 
 70 labeled cases, Claude Haiku 4.5 on Amazon Bedrock. Rates show the Wilson 95% interval.
-Full reports: [agent](reports/20261121-203058-agent-haiku-replay.md),
+Full reports: [agent](reports/20261122-172837-agent-haiku-replay.md),
 [single prompt](reports/20261121-190330-single_prompt-haiku-live.md),
 [rules only](reports/20261121-172235-rules_only-none-offline.md).
 
 | Approach | False approvals (of 38) | Decision accuracy | Automation yield (of 32) | Cost per case |
 |---|---|---|---|---|
-| **Agent** (tools, cited fact sheet, code decides) | **0** (0.0%, 0–9.2%) | 70/70 (94.8–100%) | 32/32 (89.3–100%) | $0.025 |
+| **Agent** (tools, cited fact sheet, code decides) | **0** (0.0%, 0–9.2%) | 70/70 (94.8–100%) | 32/32 (89.3–100%) | $0.019 |
 | Single prompt (whole chart in, outcome out) | 6 (15.8%, 7.4–30.4%) | 44/70 = 62.9% (51.1–73.2%) | 21/32 = 65.6% | $0.008 |
 | Rules only (structured data + regex, no LLM) | 0 (0–9.2%) | 70/70 (94.8–100%) | 32/32 | $0 |
 
-- **Every agent quote checks out:** 429/429 quotes are verbatim in the patient's own document, and
-  a second model family (Amazon Nova Pro) judged all 429 as supporting their fact. That judge
+- **Every agent quote checks out:** 405/405 quotes are verbatim in the patient's own document, and
+  a second model family (Amazon Nova Pro) judged all 405 as supporting their fact. That judge
   also caught all 10 deliberately wrong items in a 30-item calibration set; Cohen's kappa
   against human labels is pending.
 - **Criteria and facts:** 345/345 criterion results and 628/628 expected facts match the labels.
@@ -77,27 +77,29 @@ answering "no", family history, positional and REM AHIs listed before the total,
 studies, non-ISO dates, blood gas shorthand (7.43/37/53/24), exertional or on-oxygen values
 listed first, Group II conditions in shorthand or ruled out, a DME supplier named only by its
 company. Labels are hand-written; 33 should be approved and 21 should not.
-Reports: [agent](reports/20261121-235320-agent-haiku-replay.md),
+Reports: [agent](reports/20261122-172839-agent-haiku-replay.md),
 [single prompt](reports/20261121-234606-single_prompt-haiku-live.md),
 [rules only](reports/20261121-220229-rules_only-none-offline.md).
 
 | Approach | False approvals (of 21) | Decision accuracy | Automation yield (of 33) | Cost per case |
 |---|---|---|---|---|
-| **Agent** | **0** (0–15.5%) | 52/54 = 96.3% (87.5–99.0%) | 31/33 | $0.026 |
+| **Agent** | **0** (0–15.5%) | 53/54 = 98.1% (90.2–99.7%) | 32/33 | $0.018 |
 | Single prompt | 3 (14.3%, 5.0–34.6%) | 24/54 = 44.4% (32.0–57.6%) | 11/33 | $0.007 |
 | Rules only (frozen, unchanged) | **17 (81.0%, 60.0–92.3%)** | 2/54 = 3.7% | 2/33 | $0 |
 
-- **The agent's first pass was 50/54.** Two misses were a bug in the citation check, not the
-  model: it could not read "April 21, 2026" or "3/3/26" and rejected correct quotes. Fixed in
-  code; the table shows the result after that fix.
-- **Two real model misses remain, kept as measured:** "Hx MDD" not counted as a mood disorder,
-  and "H/H 20.1/61%" not read as a hematocrit over 56%. Both route to a clinician; prompts are
-  not tuned on the held-out set.
-- **A risk found, not yet closed:** on two cases the agent added pulmonary hypertension to a
-  list of Group II conditions with no quote for it. The outcome was right (the case qualified
-  anyway), but neither code verification (which checks a list fact as a whole) nor the Nova judge
-  caught it. In a borderline oxygen case, that error could become a false approval. The fix, a
-  quote per list item, changes the fact-sheet contract and waits on an owner decision.
+- **The agent's first pass was 50/54.** Two misses were a bug in the citation check (it could
+  not read "April 21, 2026" or "3/3/26"); fixed in code. The run also exposed a real risk: on two
+  cases the agent added pulmonary hypertension to a list of conditions with no quote for it, and
+  both the code check (which verified a list as a whole) and the judge missed it.
+- **That risk is closed:** every list value now needs its own quote, verified by code
+  (`each_item_quoted`) and judged one item at a time. The unsupported items are gone, and the
+  per-item judge now flags over-reads such as "choking arousals" cited for daytime sleepiness.
+  The same change set routes on any unverified fact before evidence preferences, and cut the
+  evidence loop from 7.4 to 3 tool calls per case.
+- **One outcome miss remains, kept as measured:** "H/H 20.1/61%" not read as a hematocrit over
+  56% (it routes to a clinician). Smaller fact-level misses (rest vs exertion called a conflict,
+  "Hx MDD", vague "daytime symptoms") all fail safe. Prompts are not tuned on this held-out set;
+  the list fix was motivated by it, so treat these as after-the-fact numbers.
 - **Rules quote perfectly and decide badly:** every rules-only quote is verbatim (238/238), yet
   17 of 21 should-not-approve cases were approved ("Excessive daytime sleepiness: no" is a real
   quote that proves the opposite). Quote validity alone is not enough; support matters.
