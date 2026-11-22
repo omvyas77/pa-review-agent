@@ -10,6 +10,8 @@ For each ``found`` fact the checks are:
 * ``value_in_quote``: a number fact's value appears as a number in one of its quotes, and a
   date fact's date appears in one of its quotes. Without this, a real quote could be paired
   with a made-up value ("AHI 8 events/hour" cited for an AHI of 19).
+* ``each_item_quoted``: every value of a list fact has its own verified quote (``supports``),
+  so one good quote can't vouch for an invented item.
 * ``matches_observation``: a number with a structured Observation (AHI, PaO2, SpO2) equals one
   of the recorded values within 0.05 (SPEC section 4).
 * ``observations_agree``: if the structured results themselves disagree (two sleep tests with
@@ -17,7 +19,7 @@ For each ``found`` fact the checks are:
   ``conflict``. Picking one would be guessing, so the fact fails and the case goes to a human.
 
 A fact is ``verified`` only if every check passed. The engine routes any case with an
-unverified fact it reads to a clinician (SPEC section 4, step 3).
+unverified fact the policy reads to a clinician, before anything else (SPEC section 4).
 """
 
 from __future__ import annotations
@@ -177,6 +179,8 @@ def verify_fact(
             checks.extend(_observation_checks(fact.value, recorded))
     elif spec.type == "date":
         checks.append(_date_in_quotes(fact.value, quotes))
+    elif spec.type == "enum_list":
+        checks.append(_items_quoted(fact, context))
     return Verification(verified=all(check.passed for check in checks), checks=checks)
 
 
@@ -201,6 +205,24 @@ def _evidence_checks(evidence: Sequence[Evidence], context: CitationContext) -> 
             )
         )
     return checks
+
+
+def _items_quoted(fact: FactValue, context: CitationContext) -> Check:
+    """``each_item_quoted``: every listed value has its own quote, verbatim in the patient's
+    document. One good quote no longer vouches for a whole list (H-O4-02, 2026-11-21)."""
+    covered: set[str] = set()
+    for item in fact.evidence:
+        document = context.documents.get(item.document_id)
+        owned = document is not None and document.patient_id == context.patient_id
+        if item.supports and owned and document and quote_in_document(item.quote, document.text):
+            covered.add(item.supports)
+    values = fact.value if isinstance(fact.value, list) else []
+    missing = [value for value in values if value not in covered]
+    return Check(
+        name="each_item_quoted",
+        passed=not missing,
+        detail="" if not missing else f"no verified quote of its own for {missing}",
+    )
 
 
 def _as_number(value: object) -> float | None:

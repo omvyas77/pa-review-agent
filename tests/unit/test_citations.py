@@ -9,6 +9,7 @@ from pa_agent.citations import (
     normalize,
     numbers_in,
     quote_in_document,
+    verify_fact,
     verify_fact_sheet,
 )
 from pa_agent.policies.engine import decide
@@ -171,3 +172,31 @@ def test_dates_the_way_clinics_write_them() -> None:
     assert dates_in("H/H 20.1/61%") == set()
     assert dates_in("7.43/37/53/24") == set()
     assert dates_in("February 30, 2026") == set()
+
+
+def test_one_good_quote_cannot_vouch_for_a_whole_list() -> None:
+    """each_item_quoted: a listed value without a verified quote of its own fails the fact."""
+    quote = "excessive daytime sleepiness"
+    fact = FactValue(
+        status="found",
+        value=["EXCESSIVE_DAYTIME_SLEEPINESS", "INSOMNIA"],
+        subject="patient",
+        evidence=[
+            Evidence(document_id="doc-visit", quote=quote, supports="EXCESSIVE_DAYTIME_SLEEPINESS"),
+            Evidence(document_id="doc-visit", quote=quote, supports="INSOMNIA"),
+        ],
+    )
+    policy = cpap()
+    result = verify_fact("osa_symptoms", fact, policy.facts["osa_symptoms"], context())
+    assert result.verified  # each item has a verbatim quote: code can't judge meaning
+    invented = fact.model_copy(
+        update={
+            "evidence": [
+                fact.evidence[0],
+                Evidence(document_id="doc-visit", quote="zz none zz", supports="INSOMNIA"),
+            ]
+        }
+    )
+    result = verify_fact("osa_symptoms", invented, policy.facts["osa_symptoms"], context())
+    failed = [c for c in result.checks if not c.passed]
+    assert not result.verified and "each_item_quoted" in {c.name for c in failed}

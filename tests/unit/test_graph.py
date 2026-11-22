@@ -82,7 +82,13 @@ def good_facts() -> dict[str, Any]:
             "status": "found",
             "value": ["EXCESSIVE_DAYTIME_SLEEPINESS"],
             "subject": "patient",
-            "evidence": q(VISIT, "The patient reports excessive daytime sleepiness."),
+            "evidence": [
+                {
+                    "document_id": VISIT,
+                    "quote": "The patient reports excessive daytime sleepiness.",
+                    "supports": "EXCESSIVE_DAYTIME_SLEEPINESS",
+                }
+            ],
         },
         "osa_comorbidities": {"status": "searched_none_found", "value": []},
     }

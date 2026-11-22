@@ -1,7 +1,7 @@
 {
  "seq": 7,
  "step": "explain_provider_letter",
- "request_sha256": "cefa42bf44897656ad58888d52249df62b657391d84c3069e61b1cb943bdc189",
+ "request_sha256": "d850ac5d3d8f5d4da29affaf5366739553a3538f042f00c79d25c84baf1d9483",
  "request": {
   "modelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
   "system": [
@@ -14,7 +14,7 @@
     "role": "user",
     "content": [
      {
-      "text": "{\n \"request\": {\n  \"case_id\": \"H-C8-01\",\n  \"hcpcs\": \"E0601\",\n  \"policy\": \"NCD-240.4 Continuous Positive Airway Pressure (CPAP) Therapy For Obstructive Sleep Apnea (OSA)\",\n  \"diagnoses\": [\n   \"G47.33\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"CPAP-1\",\n   \"text\": \"Adult patient\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-2\",\n   \"text\": \"Clinical evaluation by the treating practitioner before the sleep test, assessing for OSA\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-3\",\n   \"text\": \"Qualifying sleep test: attended PSG, or home test Type II, III or IV (Type IV with at least 3 channels)\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-4\",\n   \"text\": \"AHI or RDI of 15 or more events per hour\",\n   \"result\": \"FALSE\"\n  },\n  {\n   \"id\": \"CPAP-5\",\n   \"text\": \"AHI or RDI of 5 to 14 with a documented symptom or comorbidity\",\n   \"result\": \"TRUE\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"clinical_eval_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-04-14\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-C8-01-visit\",\n     \"quote\": \"Date: 2026-04-14\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"clinical_eval_assesses_osa\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-C8-01-visit\",\n     \"quote\": \"evaluated for suspected obstructive sleep apnea\"\n    },\n    {\n     \"document_id\": \"doc-H-C8-01-visit\",\n     \"quote\": \"Attended polysomnography ordered\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_type\",\n   \"status\": \"found\",\n   \"value\": \"PSG\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-C8-01-sleep\",\n     \"quote\": \"Attended polysomnography, diagnostic study.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_channels\",\n   \"status\": \"not_applicable\"\n  },\n  {\n   \"fact\": \"sleep_test_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-04-28\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-C8-01-sleep\",\n     \"quote\": \"Date: 2026-04-28\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"ahi_or_rdi\",\n   \"status\": \"found\",\n   \"value\": 6,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-C8-01-sleep\",\n     \"quote\": \"AHI 6 events/hour\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"osa_symptoms\",\n   \"status\": \"found\",\n   \"value\": [\n    \"IMPAIRED_COGNITION\"\n   ],\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-C8-01-visit\",\n     \"quote\": \"brain fog and trouble focusing at work\"\n    },\n    {\n     \"document_id\": \"doc-H-C8-01-visit\",\n     \"quote\": \"making errors in spreadsheets she never used to make\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"osa_comorbidities\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"patient_age_years\",\n   \"status\": \"found\",\n   \"value\": 48,\n   \"quotes\": []\n  }\n ],\n \"reason_codes\": [],\n \"attention\": []\n}"
+      "text": "{\n \"request\": {\n  \"case_id\": \"H-C8-01\",\n  \"hcpcs\": \"E0601\",\n  \"policy\": \"NCD-240.4 Continuous Positive Airway Pressure (CPAP) Therapy For Obstructive Sleep Apnea (OSA)\",\n  \"diagnoses\": [\n   \"G47.33\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"CPAP-1\",\n   \"text\": \"Adult patient\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-2\",\n   \"text\": \"Clinical evaluation by the treating practitioner before the sleep test, assessing for OSA\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-3\",\n   \"text\": \"Qualifying sleep test: attended PSG, or home test Type II, III or IV (Type IV with at least 3 channels)\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"CPAP-4\",\n   \"text\": \"AHI or RDI of 15 or more events per hour\",\n   \"result\": \"FALSE\"\n  },\n  {\n   \"id\": \"CPAP-5\",\n   \"text\": \"AHI or RDI of 5 to 14 with a documented symptom or comorbidity\",\n   \"result\": \"TRUE\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"clinical_eval_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-04-14\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-C8-01-visit\",\n     \"quote\": \"Date: 2026-04-14\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"clinical_eval_assesses_osa\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-C8-01-visit\",\n     \"quote\": \"evaluated for suspected obstructive sleep apnea\",\n     \"supports\": null\n    },\n    {\n     \"document_id\": \"doc-H-C8-01-visit\",\n     \"quote\": \"Attended polysomnography ordered\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_type\",\n   \"status\": \"found\",\n   \"value\": \"PSG\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-C8-01-sleep\",\n     \"quote\": \"Attended polysomnography, diagnostic study.\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"sleep_test_channels\",\n   \"status\": \"not_applicable\"\n  },\n  {\n   \"fact\": \"sleep_test_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-04-28\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-C8-01-sleep\",\n     \"quote\": \"Date: 2026-04-28\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"ahi_or_rdi\",\n   \"status\": \"found\",\n   \"value\": 6,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-C8-01-sleep\",\n     \"quote\": \"AHI 6 events/hour\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"osa_symptoms\",\n   \"status\": \"found\",\n   \"value\": [\n    \"IMPAIRED_COGNITION\"\n   ],\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-C8-01-visit\",\n     \"quote\": \"brain fog and trouble focusing at work\",\n     \"supports\": \"IMPAIRED_COGNITION\"\n    },\n    {\n     \"document_id\": \"doc-H-C8-01-visit\",\n     \"quote\": \"making errors in spreadsheets she never used to make\",\n     \"supports\": \"IMPAIRED_COGNITION\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"osa_comorbidities\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"patient_age_years\",\n   \"status\": \"found\",\n   \"value\": 48,\n   \"quotes\": []\n  }\n ],\n \"reason_codes\": [],\n \"attention\": []\n}"
      }
     ]
    }
@@ -30,21 +30,21 @@
     "role": "assistant",
     "content": [
      {
-      "text": "We reviewed the clinical evaluation dated April 14, 2026, which documented assessment for suspected obstructive sleep apnea and ordering of attended polysomnography. The attended polysomnography study performed April 28, 2026, showed an AHI of 6 events per hour. The clinical evaluation also documented symptoms of impaired cognition, including brain fog, trouble focusing at work, and errors in spreadsheets. The patient is 48 years old."
+      "text": "We reviewed the clinical evaluation dated April 14, 2026, which documented assessment for suspected obstructive sleep apnea and ordered attended polysomnography. The attended polysomnography study performed April 28, 2026, showed an AHI of 6 events per hour. The clinical evaluation also documented symptoms of impaired cognition, including brain fog, trouble focusing at work, and errors in spreadsheets. The patient is 48 years old."
      }
     ]
    }
   },
   "stopReason": "end_turn",
   "usage": {
-   "inputTokens": 1270,
-   "outputTokens": 104,
-   "totalTokens": 1374,
+   "inputTokens": 1334,
+   "outputTokens": 103,
+   "totalTokens": 1437,
    "cacheReadInputTokens": 0,
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 1042
+   "latencyMs": 1482
   }
  }
 }

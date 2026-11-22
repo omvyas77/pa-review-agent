@@ -228,7 +228,7 @@ def list_fact(docs: Sequence[Doc], patterns: dict[str, re.Pattern[str]]) -> Fact
         matches = hits(docs, pattern)
         if matches:
             values.append(value)
-            evidence.append(matches[0].evidence)
+            evidence.append(matches[0].evidence.model_copy(update={"supports": value}))
     if not values:
         return FactValue(status="searched_none_found", value=[])
     return found(values, evidence)
@@ -332,7 +332,8 @@ def oxygen_facts(
         ][:1]
         existing = group2.value if isinstance(group2.value, list) else []
         values = sorted({*existing, "ERYTHROCYTHEMIA_HCT_OVER_56"})
-        group2 = found(values, [*group2.evidence, *quote])
+        hct = [q.model_copy(update={"supports": "ERYTHROCYTHEMIA_HCT_OVER_56"}) for q in quote]
+        group2 = found(values, [*group2.evidence, *hct])
     facts["group2_conditions"] = group2
     return facts
 

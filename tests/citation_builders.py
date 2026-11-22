@@ -37,13 +37,12 @@ FOREIGN = DocumentText(
 
 
 def cited(value: object, document_id: str, quote: str) -> FactValue:
+    """A found fact with one quote; a one-item list's quote names the value it supports."""
+    evidence: dict[str, object] = {"document_id": document_id, "quote": quote}
+    if isinstance(value, list) and len(value) == 1:
+        evidence["supports"] = value[0]
     return FactValue.model_validate(
-        {
-            "status": "found",
-            "value": value,
-            "subject": "patient",
-            "evidence": [{"document_id": document_id, "quote": quote}],
-        }
+        {"status": "found", "value": value, "subject": "patient", "evidence": [evidence]}
     )
 
 

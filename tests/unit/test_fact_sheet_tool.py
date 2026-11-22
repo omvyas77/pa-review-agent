@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -168,3 +169,52 @@ def test_prompts_carry_the_phase_4_extraction_rules() -> None:
     assert "Facts are independent" in system
     assert "only planned, ordered or scheduled is not_found" in text_prompt("facts_ncd_240_4").body
     assert "even when no oxygen test result is documented" in text_prompt("facts_ncd_240_2").body
+
+
+def _listed(values: list[str], supports: list[str | None]) -> dict[str, Any]:
+    return {
+        "status": "found",
+        "value": values,
+        "subject": "patient",
+        "evidence": [
+            {"document_id": "d", "quote": f"quote {n}", **({"supports": s} if s else {})}
+            for n, s in enumerate(supports)
+        ],
+    }
+
+
+def test_list_quotes_name_their_value_in_the_schema() -> None:
+    props = fact_sheet_tool(oxygen()).input_schema["properties"]
+    item = props["group2_conditions"]["properties"]["evidence"]["items"]
+    assert "supports" in item["required"]
+    assert item["properties"]["supports"]["enum"][0] == "DEPENDENT_EDEMA_CHF"
+    assert "supports" not in props["po2_mmhg"]["properties"]["evidence"]["items"]["properties"]
+
+
+def test_every_listed_value_needs_its_own_quote() -> None:
+    """H-O4-02: two values, but only edema was quoted; the unquoted item is now rejected."""
+    edema, ph = "DEPENDENT_EDEMA_CHF", "PULMONARY_HYPERTENSION_OR_COR_PULMONALE"
+    raw = {**all_absent(), "group2_conditions": _listed([edema, ph], [edema, edema])}
+    with pytest.raises(ValueError, match="no quote supports"):
+        parse_fact_sheet(oxygen(), raw)
+    raw["group2_conditions"] = _listed([edema, ph], [edema, None])  # two values: say which
+    with pytest.raises(ValueError, match="every quote needs supports"):
+        parse_fact_sheet(oxygen(), raw)
+    raw["group2_conditions"] = _listed([edema, ph], [edema, ph])
+    assert parse_fact_sheet(oxygen(), raw).facts["group2_conditions"].value == [edema, ph]
+
+
+def test_a_one_item_list_needs_no_explicit_supports() -> None:
+    """O-A3-02: one listed value, quoted, supports left out; code fills it in."""
+    ph = "PULMONARY_HYPERTENSION_OR_COR_PULMONALE"
+    raw = {**all_absent(), "group2_conditions": _listed([ph], [None])}
+    fact = parse_fact_sheet(oxygen(), raw).facts["group2_conditions"]
+    assert [e.supports for e in fact.evidence] == [ph]
+
+
+def test_a_json_string_fact_is_decoded_then_validated() -> None:
+    raw = {**all_absent(), "po2_mmhg": json.dumps(found(53))}
+    assert parse_fact_sheet(oxygen(), raw).facts["po2_mmhg"].value == 53
+    raw["po2_mmhg"] = '[{"value": 53}]'  # malformed: never guessed into a fact
+    with pytest.raises(ValueError, match="valid dictionary"):
+        parse_fact_sheet(oxygen(), raw)

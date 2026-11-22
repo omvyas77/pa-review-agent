@@ -220,7 +220,8 @@ def citation_results(
         if fact.status == "conflict":
             backed = [(c.value, e) for c in fact.candidates for e in c.evidence]
         else:
-            backed = [(fact.value, e) for e in fact.evidence]
+            # A list fact's quote backs the one value it names, so the judge rules per item.
+            backed = [(e.supports if e.supports else fact.value, e) for e in fact.evidence]
         for value, evidence in backed:
             if evidence.document_id not in texts:
                 document = backend.read_document(evidence.document_id)
