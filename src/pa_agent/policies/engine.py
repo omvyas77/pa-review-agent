@@ -89,9 +89,12 @@ def decide(
         raise ValueError(f"fact sheet is for {fact_sheet.policy_id}, policy is {policy.policy_id}")
 
     facts = _patient_facts(policy, fact_sheet)  # step 1
-    facts = _apply_preferences(policy, facts)  # step 2
 
-    # Step 3: untrustworthy evidence goes to a human before any criterion is evaluated.
+    # Untrustworthy evidence goes to a human before anything else, including a fact the
+    # preference below would set aside. CLAUDE.md invariant 3: an unverified or conflicting
+    # fact forces ROUTE_TO_CLINICIAN, with no exception. (Until 2026-11-21 preferences ran
+    # first, so an unverified oximetry value next to a verified blood gas could still approve;
+    # the owner chose to close that gap.)
     conflicting, unverified = _untrusted_facts(policy, facts, verification)
     if conflicting or unverified:
         reasons = []
@@ -101,7 +104,9 @@ def decide(
             reasons.append(UNVERIFIED_EVIDENCE)
         return _route(reasons, unverified_facts=len(unverified))
 
-    # Steps 4 and 5.
+    facts = _apply_preferences(policy, facts)  # NCD 240.2: the blood gas over oximetry
+
+    # Criteria and logic.
     context = _Context(policy, facts)
     results = {criterion.id: context.evaluate(criterion.rule) for criterion in policy.criteria}
     root = _evaluate_logic(policy.logic, results)

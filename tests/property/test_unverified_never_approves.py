@@ -8,9 +8,8 @@ Two properties, both through the real verification and the real engine:
 2. For arbitrary fact sheets with arbitrary quotes (some real, some invented): whenever the
    outcome is APPROVE, every found LLM fact the decision read was verified.
 
-The only facts exempt in (2) are ones the policy's evidence preference set aside (oxygen: an
-oximetry value when a blood gas exists), because the engine does not read them (SPEC section 4,
-step 2 runs before step 3).
+There is no exemption: since 2026-11-21 the untrusted-evidence check runs before the evidence
+preference, so even a fact the preference would set aside blocks approval when it fails.
 """
 
 from __future__ import annotations
@@ -151,8 +150,9 @@ def test_approval_implies_every_read_llm_fact_verified(
                 assert verification[name].verified, name
 
 
-def test_a_superseded_oximetry_value_is_the_documented_exception() -> None:
-    """Preference runs before the verification gate (SPEC 4): the engine never reads it."""
+def test_an_unverified_value_blocks_approval_even_when_the_preference_sets_it_aside() -> None:
+    """Invariant 3 without exceptions: the bad oximetry quote routes the case, although the
+    verified blood gas alone would approve (it was the documented exception until 2026-11-21)."""
     policy = oxygen()
     good = FactValue(
         status="found",
@@ -189,7 +189,9 @@ def test_a_superseded_oximetry_value_is_the_documented_exception() -> None:
     }
     sheet = FactSheet(policy_id="NCD-240.2", facts=facts)
     verification = {name: verification_for(name, sheet) for name in facts}
-    assert decide(policy, sheet, verification).outcome is Outcome.APPROVE
+    decision = decide(policy, sheet, verification)
+    assert decision.outcome is Outcome.ROUTE_TO_CLINICIAN
+    assert decision.reason_codes == ["UNVERIFIED_EVIDENCE"] and decision.unverified_facts == 1
 
 
 def verification_for(name: str, sheet: FactSheet) -> object:

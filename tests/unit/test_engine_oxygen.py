@@ -206,11 +206,18 @@ def test_blood_gas_preferred_over_oximetry_route() -> None:  # O-E2 (b)
     assert decision.reason_codes == ["OX000", "OX100"]
 
 
-def test_set_aside_oximetry_does_not_need_verification() -> None:
-    """Preferences run before the trust check (SPEC 4, steps 2 and 3)."""
+def test_an_unverified_oximetry_value_routes_even_next_to_a_good_blood_gas() -> None:
+    """The trust check runs before preferences (changed 2026-11-21, invariant 3)."""
     decision = run(
         oxygen(), facts(po2_mmhg=found(53), o2_sat_pct=found(91)), unverified=["o2_sat_pct"]
     )
+    assert decision.outcome is Outcome.ROUTE_TO_CLINICIAN
+    assert decision.reason_codes == ["UNVERIFIED_EVIDENCE"]
+
+
+def test_a_verified_oximetry_value_is_still_set_aside_by_the_blood_gas() -> None:
+    """NCD 240.2 preference: with both trusted, only the PO2 is evaluated (53 approves)."""
+    decision = run(oxygen(), facts(po2_mmhg=found(53), o2_sat_pct=found(91)))
     assert decision.outcome is Outcome.APPROVE
 
 
