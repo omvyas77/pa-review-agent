@@ -1,7 +1,7 @@
 {
  "seq": 2,
  "step": "evidence_loop",
- "request_sha256": "0315b069f836ec80d23985a7c963a2c219b97522165d8b8ec28160fd21de2c29",
+ "request_sha256": "0666ffc315a0591a2efdb161d02c06db361e275fea7a1448f95db7af787d2b9b",
  "request": {
   "modelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
   "system": [
@@ -31,7 +31,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_rh66G1iqxppogbWZ8m8Grk",
+       "toolUseId": "tooluse_i82N2JnM2fGIlukI1sW3NJ",
        "name": "list_documents",
        "input": {
         "patient_id": "pt-C-A2-02"
@@ -46,7 +46,7 @@
     "content": [
      {
       "toolResult": {
-       "toolUseId": "tooluse_rh66G1iqxppogbWZ8m8Grk",
+       "toolUseId": "tooluse_i82N2JnM2fGIlukI1sW3NJ",
        "content": [
         {
          "json": {
@@ -317,7 +317,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_ZRGsAGhyUV8bZIiIy6WeXa",
+       "toolUseId": "tooluse_gsgiBC85rYHOWBaCNfmCNh",
        "name": "read_document",
        "input": {
         "document_id": "doc-C-A2-02-visit"
@@ -327,7 +327,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_odPR4FSPvw63meqVVFbWdh",
+       "toolUseId": "tooluse_ncKniWCBBmVao5CjGBWLds",
        "name": "read_document",
        "input": {
         "document_id": "doc-C-A2-02-sleep"
@@ -347,7 +347,7 @@
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 817
+   "latencyMs": 818
   }
  }
 }

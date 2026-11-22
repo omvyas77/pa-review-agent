@@ -817,7 +817,7 @@
     "content": [
      {
       "toolUse": {
-       "toolUseId": "tooluse_boxVemopcsvIpwX2A13GPt",
+       "toolUseId": "tooluse_h3GuethsDyMN6i2yJjsMrL",
        "name": "record_fact_sheet",
        "input": {
         "clinical_eval_date": {
@@ -903,7 +903,7 @@
    ]
   },
   "metrics": {
-   "latencyMs": 2402
+   "latencyMs": 2473
   }
  }
 }

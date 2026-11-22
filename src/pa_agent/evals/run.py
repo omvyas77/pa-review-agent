@@ -140,11 +140,17 @@ class RetryCountingClient:
     throttled calls fail at once, which is how the 2026-11-21 runs collapsed.)
     """
 
-    def __init__(self, client: ConverseClient) -> None:
+    def __init__(self, client: ConverseClient, limiter: RateLimiter | None = None) -> None:
         self._client = client
+        self._limiter = limiter
         self.retries = 0
+        self.wait_ms = 0
 
     def converse(self, **kwargs: Any) -> Mapping[str, Any]:
+        # Rate-limit only calls that reach Bedrock: a resumed recording's replayed calls are
+        # served from disk and should not wait.
+        if self._limiter is not None:
+            self.wait_ms += int(self._limiter.wait() * 1000)
         response = self._client.converse(**kwargs)
         self.retries += int((response.get("ResponseMetadata") or {}).get("RetryAttempts", 0))
         return response
@@ -317,7 +323,7 @@ def _transport(
         return ReplayTransport(ctx.replay_dir / case_id, hint), None
     if ctx.client is None:
         raise RuntimeError(f"mode {ctx.mode} needs a Bedrock client")
-    counter = RetryCountingClient(ctx.client)
+    counter = RetryCountingClient(ctx.client, ctx.limiter)
     if ctx.mode == "record":
         assert staging is not None
         if ctx.resume:
@@ -342,7 +348,7 @@ def keep_recording(staging: Path, target: Path, clean: bool) -> bool:
 def run_agent_case(ctx: RunContext, case: Case, warehouse: Warehouse, repeat: int) -> CaseResult:
     staging = Path(tempfile.mkdtemp(prefix=f"{case.case_id}-")) if ctx.mode == "record" else None
     inner, counter = _transport(ctx, case.case_id, staging)
-    metered = MeteredTransport(inner, ctx.limiter)
+    metered = MeteredTransport(inner)
     assert ctx.model is not None
     deps = build_deps(metered, ctx.model, warehouse, ctx.settings)
     started = time.perf_counter()
@@ -388,7 +394,7 @@ def run_agent_case(ctx: RunContext, case: Case, warehouse: Warehouse, repeat: in
         cost_usd=round(sum(u.cost_usd for u in usage), 6),
         latency_ms=latency_ms,
         model_latency_ms=metered.model_latency_ms,
-        rate_limit_wait_ms=metered.wait_ms,
+        rate_limit_wait_ms=counter.wait_ms if counter else 0,
         retries=counter.retries if counter else 0,
         errors=[f"{e.step}: {e.kind}: {e.message}" for e in errors] + notes,
         prompt_versions=state.get("prompt_versions", {}),
@@ -419,7 +425,7 @@ def run_single_prompt_case(
     assert ctx.spec is not None
     backend = LocalToolBackend(warehouse)
     inner, counter = _transport(ctx, case.case_id)
-    metered = MeteredTransport(inner, ctx.limiter)
+    metered = MeteredTransport(inner)
     request = parse_pas_request(case.request_bundle())
     policy = ctx.policies.for_hcpcs(request.hcpcs)
     if policy is None:
@@ -447,7 +453,7 @@ def run_single_prompt_case(
         cost_usd=round(sum(u.cost_usd for u in usage), 6),
         latency_ms=int((time.perf_counter() - started) * 1000),
         model_latency_ms=metered.model_latency_ms,
-        rate_limit_wait_ms=metered.wait_ms,
+        rate_limit_wait_ms=counter.wait_ms if counter else 0,
         retries=counter.retries if counter else 0,
         errors=errors,
         prompt_versions=versions,

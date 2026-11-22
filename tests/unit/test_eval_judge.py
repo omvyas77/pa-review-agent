@@ -133,14 +133,14 @@ def test_calibration_set_is_blind_with_a_separate_key(
 ) -> None:
     backend = LocalToolBackend(case_warehouse)
     # The real sheet (20 + 10) is built from the full 70-case run; 5 replayed cases hold 29
-    # verified quotes, enough to test the mechanics at a smaller size.
-    rows, key = build_calibration(replay_results, backend, n_genuine=14, n_perturbed=7)
-    assert len(rows) == 21 and set(rows[0]) == set(CSV_FIELDS)
+    # verified quotes (fewer since evidence-v2 reads leaner), enough for the mechanics.
+    rows, key = build_calibration(replay_results, backend, n_genuine=8, n_perturbed=4)
+    assert len(rows) == 12 and set(rows[0]) == set(CSV_FIELDS)
     kinds = [entry["kind"] for entry in key.values()]
-    assert kinds.count("genuine") == 14 and kinds.count("perturbed") == 7
+    assert kinds.count("genuine") == 8 and kinds.count("perturbed") == 4
     assert all(row["owner_supports"] == "" for row in rows)  # nothing pre-filled
     assert "kind" not in rows[0] and "perturbed" not in str(rows[0])  # labels stay blind
-    again, _ = build_calibration(replay_results, backend, n_genuine=14, n_perturbed=7)
+    again, _ = build_calibration(replay_results, backend, n_genuine=8, n_perturbed=4)
     assert again == rows  # seeded: the owner's sheet never reshuffles
 
 

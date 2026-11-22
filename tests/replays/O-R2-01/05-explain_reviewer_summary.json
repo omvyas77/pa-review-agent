@@ -1,7 +1,7 @@
 {
  "seq": 5,
  "step": "explain_reviewer_summary",
- "request_sha256": "f773fc71c89f3de528c3c784ea900b8f7f3ce99f37ed0af6ba95fc2b554911f4",
+ "request_sha256": "3975ac5e77a3fd5e8a3abcd313743c85ba3ac5d47d84b21d06336b8d761bd4b8",
  "request": {
   "modelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
   "system": [
@@ -14,7 +14,7 @@
     "role": "user",
     "content": [
      {
-      "text": "{\n \"request\": {\n  \"case_id\": \"O-R2-01\",\n  \"hcpcs\": \"E1390\",\n  \"policy\": \"NCD-240.2 Home Use of Oxygen\",\n  \"diagnoses\": [\n   \"J44.9\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"OXY-1\",\n   \"text\": \"A qualifying blood gas or oximetry study is on file\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-2\",\n   \"text\": \"Test ordered by the treating practitioner and not performed by a DME supplier\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-3\",\n   \"text\": \"Time of need: an inpatient test is within 2 days of discharge\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-4\",\n   \"text\": \"Group I: PO2 at or below 55 mm Hg or saturation at or below 88%, at rest on room air\",\n   \"result\": \"FALSE\"\n  },\n  {\n   \"id\": \"OXY-5\",\n   \"text\": \"Group II: PO2 56-59 mm Hg or saturation 89%, with a qualifying condition\",\n   \"result\": \"FALSE\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"po2_mmhg\",\n   \"status\": \"found\",\n   \"value\": 62,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-R2-01-abg\",\n     \"quote\": \"PaO2: 62 mm Hg\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"o2_sat_pct\",\n   \"status\": \"not_found\"\n  },\n  {\n   \"fact\": \"test_conditions\",\n   \"status\": \"found\",\n   \"value\": \"REST_ROOM_AIR\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-R2-01-abg\",\n     \"quote\": \"An arterial blood gas was drawn at rest while the patient breathed room air.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_performer\",\n   \"status\": \"found\",\n   \"value\": \"HOSPITAL\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-R2-01-abg\",\n     \"quote\": \"The sample was drawn and analyzed by the hospital clinical laboratory in the outpatient setting.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"ordered_by_treating_practitioner\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-R2-01-abg\",\n     \"quote\": \"The test was ordered by the patient's treating physician.\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-06-30\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-R2-01-abg\",\n     \"quote\": \"Date: 2026-06-30\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"group2_conditions\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"is_inpatient_test\",\n   \"status\": \"found\",\n   \"value\": false,\n   \"quotes\": []\n  },\n  {\n   \"fact\": \"discharge_date\",\n   \"status\": \"not_found\"\n  }\n ],\n \"reason_codes\": [\n  {\n   \"code\": \"OX000\",\n   \"statement\": \"The medical record documentation does not support any of the Group I criteria. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.\"\n  },\n  {\n   \"code\": \"OX100\",\n   \"statement\": \"The medical record documentation does not demonstrate a qualifying Group II arterial PO2 of 56-59 mm Hg or an arterial blood oxygen saturation at or below 89 percent. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.\"\n  }\n ],\n \"attention\": []\n}"
+      "text": "{\n \"request\": {\n  \"case_id\": \"O-R2-01\",\n  \"hcpcs\": \"E1390\",\n  \"policy\": \"NCD-240.2 Home Use of Oxygen\",\n  \"diagnoses\": [\n   \"J44.9\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"OXY-1\",\n   \"text\": \"A qualifying blood gas or oximetry study is on file\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-2\",\n   \"text\": \"Test ordered by the treating practitioner and not performed by a DME supplier\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-3\",\n   \"text\": \"Time of need: an inpatient test is within 2 days of discharge\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-4\",\n   \"text\": \"Group I: PO2 at or below 55 mm Hg or saturation at or below 88%, at rest on room air\",\n   \"result\": \"FALSE\"\n  },\n  {\n   \"id\": \"OXY-5\",\n   \"text\": \"Group II: PO2 56-59 mm Hg or saturation 89%, with a qualifying condition\",\n   \"result\": \"FALSE\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"po2_mmhg\",\n   \"status\": \"found\",\n   \"value\": 62,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-R2-01-abg\",\n     \"quote\": \"PaO2: 62 mm Hg\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"o2_sat_pct\",\n   \"status\": \"not_found\"\n  },\n  {\n   \"fact\": \"test_conditions\",\n   \"status\": \"found\",\n   \"value\": \"REST_ROOM_AIR\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-R2-01-abg\",\n     \"quote\": \"An arterial blood gas was drawn at rest while the patient breathed room air.\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_performer\",\n   \"status\": \"found\",\n   \"value\": \"HOSPITAL\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-R2-01-abg\",\n     \"quote\": \"The sample was drawn and analyzed by the hospital clinical laboratory in the outpatient setting.\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"ordered_by_treating_practitioner\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-R2-01-abg\",\n     \"quote\": \"The test was ordered by the patient's treating physician.\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-06-30\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-O-R2-01-abg\",\n     \"quote\": \"Date: 2026-06-30\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"group2_conditions\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"is_inpatient_test\",\n   \"status\": \"found\",\n   \"value\": false,\n   \"quotes\": []\n  },\n  {\n   \"fact\": \"discharge_date\",\n   \"status\": \"not_found\"\n  }\n ],\n \"reason_codes\": [\n  {\n   \"code\": \"OX000\",\n   \"statement\": \"The medical record documentation does not support any of the Group I criteria. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.\"\n  },\n  {\n   \"code\": \"OX100\",\n   \"statement\": \"The medical record documentation does not demonstrate a qualifying Group II arterial PO2 of 56-59 mm Hg or an arterial blood oxygen saturation at or below 89 percent. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.\"\n  }\n ],\n \"attention\": []\n}"
      }
     ]
    }
@@ -30,21 +30,21 @@
     "role": "assistant",
     "content": [
      {
-      "text": "- Requested: Home oxygen (E1390) for COPD (J44.9)\n- Qualifying test on file: arterial blood gas ordered by treating physician, performed by hospital laboratory at rest on room air (doc-O-R2-01-abg)\n- Met: test ordered by treating practitioner; test performed by qualified entity; test conditions appropriate\n- Not met: Group I criteria (PO2 ≤55 mm Hg or saturation ≤88%); Group II criteria (PO2 56-59 mm Hg or saturation 89% with qualifying condition)\n- Finding: PO2 measured at 62 mm Hg, above both thresholds; oxygen saturation not documented\n- Reviewer note: Discharge date and inpatient status unclear; saturation value would not affect outcome given PO2 level"
+      "text": "- Requested: Home oxygen (E1390) for COPD (J44.9)\n- Qualifying test on file: Arterial blood gas ordered by treating physician, performed by hospital laboratory at rest on room air (doc-O-R2-01-abg)\n- Met: Test ordered by treating practitioner; qualifying study obtained\n- Not met: Group I criteria (PO2 ≤55 mm Hg or saturation ≤88%); Group II criteria (PO2 56-59 mm Hg or saturation 89% with qualifying condition)\n- Finding: PO2 measured at 62 mm Hg; oxygen saturation not documented\n- Note: Test timing relative to discharge not established; Group II qualifying conditions not found in record"
      }
     ]
    }
   },
   "stopReason": "end_turn",
   "usage": {
-   "inputTokens": 1299,
-   "outputTokens": 198,
-   "totalTokens": 1497,
+   "inputTokens": 1329,
+   "outputTokens": 178,
+   "totalTokens": 1507,
    "cacheReadInputTokens": 0,
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 2031
+   "latencyMs": 1861
   }
  }
 }

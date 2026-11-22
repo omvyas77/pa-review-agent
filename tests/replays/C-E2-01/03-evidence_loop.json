@@ -1,7 +1,7 @@
 {
  "seq": 3,
  "step": "evidence_loop",
- "request_sha256": "ae483dbb31c86aad0cf6e9e97399de365fe84a5b4b94c5e927fad2cfe3cd0df7",
+ "request_sha256": "012113ffd916e8b53e28b3e3ec2def34d5455ca441584351cb793d98eb8e06a1",
  "request": {
   "modelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
   "system": [
@@ -31,7 +31,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_ou8YcOVlaEObACVPS5CGXo",
+       "toolUseId": "tooluse_YtCwqwp8QBPNtZRKZyUzwd",
        "name": "list_documents",
        "input": {
         "patient_id": "pt-C-E2-01"
@@ -46,7 +46,7 @@
     "content": [
      {
       "toolResult": {
-       "toolUseId": "tooluse_ou8YcOVlaEObACVPS5CGXo",
+       "toolUseId": "tooluse_YtCwqwp8QBPNtZRKZyUzwd",
        "content": [
         {
          "json": {
@@ -88,7 +88,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_yxKCCRmMvzScRJtHBQYFC1",
+       "toolUseId": "tooluse_WGAUOgp9rp8E8jtBCXIPcJ",
        "name": "read_document",
        "input": {
         "document_id": "doc-C-E2-01-visit"
@@ -98,7 +98,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_WdmFpBo1SJJLqd3gdZbwpt",
+       "toolUseId": "tooluse_oC6xw955bJTjUPJjlNKf8W",
        "name": "read_document",
        "input": {
         "document_id": "doc-C-E2-01-sleep"
@@ -108,7 +108,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_3jf1B8dpATrCTKqY4QRnAG",
+       "toolUseId": "tooluse_sQNHFjjsvXK57TQdqTjzsU",
        "name": "read_document",
        "input": {
         "document_id": "doc-C-E2-01-sleep-2"
@@ -123,7 +123,7 @@
     "content": [
      {
       "toolResult": {
-       "toolUseId": "tooluse_yxKCCRmMvzScRJtHBQYFC1",
+       "toolUseId": "tooluse_WGAUOgp9rp8E8jtBCXIPcJ",
        "content": [
         {
          "json": {
@@ -136,7 +136,7 @@
      },
      {
       "toolResult": {
-       "toolUseId": "tooluse_WdmFpBo1SJJLqd3gdZbwpt",
+       "toolUseId": "tooluse_oC6xw955bJTjUPJjlNKf8W",
        "content": [
         {
          "json": {
@@ -149,7 +149,7 @@
      },
      {
       "toolResult": {
-       "toolUseId": "tooluse_3jf1B8dpATrCTKqY4QRnAG",
+       "toolUseId": "tooluse_sQNHFjjsvXK57TQdqTjzsU",
        "content": [
         {
          "json": {
@@ -416,7 +416,7 @@
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 535
+   "latencyMs": 584
   }
  }
 }

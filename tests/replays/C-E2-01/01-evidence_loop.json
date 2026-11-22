@@ -267,7 +267,7 @@
      },
      {
       "toolUse": {
-       "toolUseId": "tooluse_ou8YcOVlaEObACVPS5CGXo",
+       "toolUseId": "tooluse_YtCwqwp8QBPNtZRKZyUzwd",
        "name": "list_documents",
        "input": {
         "patient_id": "pt-C-E2-01"
@@ -287,7 +287,7 @@
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 888
+   "latencyMs": 844
   }
  }
 }

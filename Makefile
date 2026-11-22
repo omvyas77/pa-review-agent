@@ -73,12 +73,13 @@ eval-replay:
 #   make eval-live CASES=all APPROACH=single_prompt  the single-prompt baseline
 #   make eval-live CASES=all RECORD=1 RESUME=1       re-record from each case's first changed call
 # One case at a time, model calls spaced to RPM per minute: three parallel workers hit this
-# account's Bedrock request quota and failed 62 of 70 cases (docs/PROGRESS.md).
+# account's Bedrock request quota and failed 62 of 70 cases, and 12 per minute was throttled
+# again on 2026-11-22 (docs/PROGRESS.md). Raise RPM once the quota increase is granted.
 MODEL ?= haiku
 CASES ?= smoke
 APPROACH ?= agent
 WORKERS ?= 1
-RPM ?= 15
+RPM ?= 6
 eval-live:
 	$(UV_RUN) python -m pa_agent.evals.run --approach $(APPROACH) --model $(MODEL) \
 		--mode $(if $(RECORD),record,live) --cases $(CASES) $(if $(N),--limit $(N)) \

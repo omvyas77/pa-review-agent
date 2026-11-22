@@ -1,7 +1,7 @@
 {
  "seq": 5,
  "step": "explain_reviewer_summary",
- "request_sha256": "8267a86ec004c4b203296903d9bf38a3609c231ebf704b60b721c467b068dc7a",
+ "request_sha256": "9f916b1caaa9fa8d03c589b313dc4ffb04b0ce2844fd33683d0d1cf6358ff7eb",
  "request": {
   "modelId": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
   "system": [
@@ -14,7 +14,7 @@
     "role": "user",
     "content": [
      {
-      "text": "{\n \"request\": {\n  \"case_id\": \"H-O7-01\",\n  \"hcpcs\": \"E1390\",\n  \"policy\": \"NCD-240.2 Home Use of Oxygen\",\n  \"diagnoses\": [\n   \"J44.9\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"OXY-1\",\n   \"text\": \"A qualifying blood gas or oximetry study is on file\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-2\",\n   \"text\": \"Test ordered by the treating practitioner and not performed by a DME supplier\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-3\",\n   \"text\": \"Time of need: an inpatient test is within 2 days of discharge\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-4\",\n   \"text\": \"Group I: PO2 at or below 55 mm Hg or saturation at or below 88%, at rest on room air\",\n   \"result\": \"FALSE\"\n  },\n  {\n   \"id\": \"OXY-5\",\n   \"text\": \"Group II: PO2 56-59 mm Hg or saturation 89%, with a qualifying condition\",\n   \"result\": \"FALSE\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"po2_mmhg\",\n   \"status\": \"found\",\n   \"value\": 57,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-O7-01-abg\",\n     \"quote\": \"PaO2: 57 mm Hg\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"o2_sat_pct\",\n   \"status\": \"not_found\"\n  },\n  {\n   \"fact\": \"test_conditions\",\n   \"status\": \"found\",\n   \"value\": \"REST_ROOM_AIR\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-O7-01-abg\",\n     \"quote\": \"at rest on room air\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_performer\",\n   \"status\": \"found\",\n   \"value\": \"HOSPITAL\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-O7-01-abg\",\n     \"quote\": \"Drawn by the hospital laboratory\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"ordered_by_treating_practitioner\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-O7-01-abg\",\n     \"quote\": \"Ordered by the patient's treating physician\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-05-06\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-O7-01-abg\",\n     \"quote\": \"Date: 2026-05-06\"\n    }\n   ]\n  },\n  {\n   \"fact\": \"group2_conditions\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"is_inpatient_test\",\n   \"status\": \"found\",\n   \"value\": false,\n   \"quotes\": []\n  },\n  {\n   \"fact\": \"discharge_date\",\n   \"status\": \"not_found\"\n  }\n ],\n \"reason_codes\": [\n  {\n   \"code\": \"OX000\",\n   \"statement\": \"The medical record documentation does not support any of the Group I criteria. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.\"\n  },\n  {\n   \"code\": \"OX101\",\n   \"statement\": \"The medical record documentation contains a qualifying saturation for Group II, however the medical records do not support the presence of any qualifying conditions. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.\"\n  }\n ],\n \"attention\": []\n}"
+      "text": "{\n \"request\": {\n  \"case_id\": \"H-O7-01\",\n  \"hcpcs\": \"E1390\",\n  \"policy\": \"NCD-240.2 Home Use of Oxygen\",\n  \"diagnoses\": [\n   \"J44.9\"\n  ]\n },\n \"criteria\": [\n  {\n   \"id\": \"OXY-1\",\n   \"text\": \"A qualifying blood gas or oximetry study is on file\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-2\",\n   \"text\": \"Test ordered by the treating practitioner and not performed by a DME supplier\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-3\",\n   \"text\": \"Time of need: an inpatient test is within 2 days of discharge\",\n   \"result\": \"TRUE\"\n  },\n  {\n   \"id\": \"OXY-4\",\n   \"text\": \"Group I: PO2 at or below 55 mm Hg or saturation at or below 88%, at rest on room air\",\n   \"result\": \"FALSE\"\n  },\n  {\n   \"id\": \"OXY-5\",\n   \"text\": \"Group II: PO2 56-59 mm Hg or saturation 89%, with a qualifying condition\",\n   \"result\": \"FALSE\"\n  }\n ],\n \"facts\": [\n  {\n   \"fact\": \"po2_mmhg\",\n   \"status\": \"found\",\n   \"value\": 57,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-O7-01-abg\",\n     \"quote\": \"PaO2: 57 mm Hg\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"o2_sat_pct\",\n   \"status\": \"not_found\"\n  },\n  {\n   \"fact\": \"test_conditions\",\n   \"status\": \"found\",\n   \"value\": \"REST_ROOM_AIR\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-O7-01-abg\",\n     \"quote\": \"at rest on room air\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_performer\",\n   \"status\": \"found\",\n   \"value\": \"HOSPITAL\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-O7-01-abg\",\n     \"quote\": \"Drawn by the hospital laboratory\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"ordered_by_treating_practitioner\",\n   \"status\": \"found\",\n   \"value\": true,\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-O7-01-abg\",\n     \"quote\": \"Ordered by the patient's treating physician\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"test_date\",\n   \"status\": \"found\",\n   \"value\": \"2026-05-06\",\n   \"quotes\": [\n    {\n     \"document_id\": \"doc-H-O7-01-abg\",\n     \"quote\": \"Date: 2026-05-06\",\n     \"supports\": null\n    }\n   ]\n  },\n  {\n   \"fact\": \"group2_conditions\",\n   \"status\": \"searched_none_found\"\n  },\n  {\n   \"fact\": \"is_inpatient_test\",\n   \"status\": \"found\",\n   \"value\": false,\n   \"quotes\": []\n  },\n  {\n   \"fact\": \"discharge_date\",\n   \"status\": \"not_found\"\n  }\n ],\n \"reason_codes\": [\n  {\n   \"code\": \"OX000\",\n   \"statement\": \"The medical record documentation does not support any of the Group I criteria. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.\"\n  },\n  {\n   \"code\": \"OX101\",\n   \"statement\": \"The medical record documentation contains a qualifying saturation for Group II, however the medical records do not support the presence of any qualifying conditions. Refer to National Coverage Determination 240.2 & Local Coverage Determination L33797.\"\n  }\n ],\n \"attention\": []\n}"
      }
     ]
    }
@@ -30,21 +30,21 @@
     "role": "assistant",
     "content": [
      {
-      "text": "- Requested: Home oxygen (E1390) for COPD (J44.9)\n- Qualifying test on file: ABG from doc-H-O7-01-abg, ordered by treating physician, performed by hospital laboratory\n- Test conditions met: PO2 57 mm Hg at rest on room air (doc-H-O7-01-abg)\n- Group I criteria not met: PO2 57 mm Hg exceeds threshold of ≤55 mm Hg\n- Group II criteria not met: While PO2 56-59 mm Hg range is present, no qualifying conditions documented in medical record\n- Oxygen saturation percentage not found in available records"
+      "text": "- Requested: Home oxygen (E1390) for COPD (J44.9)\n- Qualifying test on file: ABG from doc-H-O7-01-abg ordered by treating physician, drawn by hospital laboratory at rest on room air\n- Met: Test ordered by treating practitioner (OXY-2); qualifying study on file (OXY-1)\n- Not met: Group I criteria—PO2 57 mm Hg exceeds threshold of ≤55 mm Hg (OXY-4); Group II criteria—PO2 56–59 mm Hg present but no qualifying conditions documented (OXY-5)\n- Could not determine: Timing criterion (OXY-3)—test date 2026-05-06 recorded but discharge date not found; unable to verify inpatient status or 2-day window\n- Missing: Discharge date, oxygen saturation percentage, documentation of any Group II qualifying conditions"
      }
     ]
    }
   },
   "stopReason": "end_turn",
   "usage": {
-   "inputTokens": 1259,
-   "outputTokens": 165,
-   "totalTokens": 1424,
+   "inputTokens": 1289,
+   "outputTokens": 223,
+   "totalTokens": 1512,
    "cacheReadInputTokens": 0,
    "cacheWriteInputTokens": 0
   },
   "metrics": {
-   "latencyMs": 1664
+   "latencyMs": 1978
   }
  }
 }

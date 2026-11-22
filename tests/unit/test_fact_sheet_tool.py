@@ -168,7 +168,7 @@ def test_prompts_carry_the_phase_4_extraction_rules() -> None:
     assert "planned, ordered, recommended or scheduled is not a test result" in system
     assert "Facts are independent" in system
     assert "only planned, ordered or scheduled is not_found" in text_prompt("facts_ncd_240_4").body
-    assert "even when no oxygen test result is documented" in text_prompt("facts_ncd_240_2").body
+    assert "do not depend on any test" in text_prompt("facts_ncd_240_2").body
 
 
 def _listed(values: list[str], supports: list[str | None]) -> dict[str, Any]:
