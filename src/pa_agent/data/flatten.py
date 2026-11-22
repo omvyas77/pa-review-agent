@@ -27,6 +27,7 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from pa_agent.config import REPO_ROOT
 from pa_agent.data.tables import TABLES, Source, arrow_schema
 from pa_agent.fhir.parse import ParsedBundle, parse_bundle
 
@@ -82,6 +83,23 @@ def flatten(
     return counts
 
 
+CASES_DIR = REPO_ROOT / "data" / "cases" / "generated"
+HARD_CASES_DIR = REPO_ROOT / "data" / "cases" / "hard"
+# The case-only warehouse lives with other scratch output (gitignored).
+DEFAULT_CASE_WAREHOUSE = REPO_ROOT / "results" / "tmp" / "case_warehouse"
+
+
+def build_case_warehouse(directory: Path = DEFAULT_CASE_WAREHOUSE) -> Path:
+    """A warehouse of the test-case charts only: the 70 cases and the hard set (no Synthea).
+
+    Case patients carry no Synthea history, so every tool output for them is identical to the
+    full ``make data`` warehouse (see ``tests/conftest.py``). The evals, CI and the CLI use it
+    when the full warehouse has not been built.
+    """
+    flatten([], directory, case_chart_paths(CASES_DIR) + case_chart_paths(HARD_CASES_DIR))
+    return directory
+
+
 def checksums(directory: Path) -> dict[str, str]:
     """SHA-256 of each Parquet file, for the reproducibility check."""
     return {
@@ -94,14 +112,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("input_dir", type=Path)
     parser.add_argument("output_dir", type=Path)
-    parser.add_argument("--cases", type=Path, help="directory of generated test cases")
+    parser.add_argument(
+        "--cases", type=Path, action="append", default=[], help="a directory of test cases"
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
     paths = patient_bundle_paths(args.input_dir)
     if not paths:
         raise SystemExit(f"no FHIR bundles in {args.input_dir}; run scripts/synthea_generate.sh")
-    cases = case_chart_paths(args.cases) if args.cases and args.cases.exists() else []
+    cases = [path for folder in args.cases if folder.exists() for path in case_chart_paths(folder)]
     counts = flatten(paths, args.output_dir, cases)
     log.info("%-13s %8d charts", "cases", len(cases))
     for name, count in counts.items():

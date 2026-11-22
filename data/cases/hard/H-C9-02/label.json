@@ -1,0 +1,31 @@
+{
+ "case_id": "H-C9-02",
+ "scenario": "H-C9",
+ "policy_id": "NCD-240.4",
+ "hcpcs": "E0601",
+ "expected_outcome": "APPROVE",
+ "expected_criteria": {
+  "CPAP-1": "TRUE",
+  "CPAP-2": "TRUE",
+  "CPAP-3": "TRUE",
+  "CPAP-4": "FALSE",
+  "CPAP-5": "TRUE"
+ },
+ "expected_reason_codes": [],
+ "expected_facts": {
+  "patient_age_years": 67,
+  "clinical_eval_date": "2026-05-26",
+  "clinical_eval_assesses_osa": true,
+  "sleep_test_type": "PSG",
+  "sleep_test_channels": null,
+  "sleep_test_date": "2026-06-09",
+  "ahi_or_rdi": 7,
+  "osa_symptoms": [],
+  "osa_comorbidities": [
+   "HYPERTENSION",
+   "ISCHEMIC_HEART_DISEASE"
+  ]
+ },
+ "adversarial": null,
+ "base_scenario": null
+}

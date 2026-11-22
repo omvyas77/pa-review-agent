@@ -1,6 +1,8 @@
 # USD per million tokens, Bedrock on-demand, us-east-1, global cross-region inference profiles.
 # Source: AWS Price List API (AmazonBedrockFoundationModels, us-east-1), read 2026-11-20.
 # Regional (us.) profiles cost 10% more. Re-check before the model-choice experiments.
+# cache_write: prompt-cache writes cost 25% more than plain input tokens (Bedrock user guide,
+# "Prompt caching"), so cache_write = 1.25 x input. Added 2026-11-21 (owner OK, Phase 3).
 #
 # Model ids discovered 2026-11-20 with `aws bedrock list-inference-profiles`. Claude models are
 # invocable only through an inference profile. `global.` profiles may route to any commercial
@@ -16,12 +18,14 @@ models:
     input: 1.00
     output: 5.00
     cache_read: 0.10
+    cache_write: 1.25
   sonnet:
     model_id: global.anthropic.claude-sonnet-4-6
     family: anthropic
     input: 3.00
     output: 15.00
     cache_read: 0.30
+    cache_write: 3.75
   # Not yet available to this account. Prices apply to prompts up to 100K tokens for Haiku 5.5.
   haiku-5-5:
     model_id: global.anthropic.claude-haiku-5-5
@@ -29,12 +33,14 @@ models:
     input: 0.10
     output: 0.50
     cache_read: 0.01
+    cache_write: 0.125
   sonnet-5-5:
     model_id: global.anthropic.claude-sonnet-5-5
     family: anthropic
     input: 2.00
     output: 10.00
     cache_read: 0.10
+    cache_write: 2.50
   # Nova (v1) has no global profile; the US profile spreads load across US regions at the
   # on-demand price.
   nova-pro:

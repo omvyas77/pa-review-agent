@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C6-03-visit",
+ "spec_sha256": "4112f749b4ace33827829522e5b6696cf18e3f8d36143fd49c3d3fbfde6a222d",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 3,
+ "cost_usd": 0.004873,
+ "body": "Chief Complaint: Evaluation for sleep disorder.\n\nHPI: The patient was evaluated for suspected obstructive sleep apnea. Wife reports loud snoring and witnessed apneas. Pt reports daytime symptoms and states his sleep quality is poor. He denies current medications and reports no significant past medical hx.\n\nPMH: Unremarkable.\n\nMedications: None.\n\nAllergies: NKDA.\n\nPhysical Exam: General appearance normal, alert and oriented. Neck exam shows no obvious obstruction. Oropharynx patent. Vital signs stable.\n\nAssessment: Suspected obstructive sleep apnea.\n\nPlan: A Type III home sleep apnea test was ordered. Pt instructed on proper use and told to contact office with results. Follow-up appt to be scheduled after test completion to discuss findings and next steps. RTC PRN or if symptoms worsen."
+}

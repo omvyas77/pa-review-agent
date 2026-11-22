@@ -1,0 +1,91 @@
+# Hand-written diagnoses for the "Top 5 failures" table of each report, keyed by run id,
+# then case id. A case without a note gets the report's automatic root cause.
+
+20261121-190343-agent-haiku-replay:
+  X-3-03:
+    root_cause: Took "The patient will be scheduled for polysomnography." as a performed PSG (CPAP-3 TRUE
+      instead of UNKNOWN). The quote is verbatim, so code cannot catch it.
+    fix_status: 'fixed: extract-v2 and facts-cpap-v2 say a planned test is not a result; re-recorded'
+  X-1-04:
+    root_cause: Answered "none found" for group2_conditions although the visit note says "pulmonary hypertension",
+      in a chart with no oxygen test (same miss as Phase 3 O-P1-01).
+    fix_status: 'fixed: extract-v2 and facts-oxygen-v2 say facts are independent; re-recorded'
+  C-E2-01:
+    root_cause: Listed two reports that both say "Type III home sleep apnea test" as a conflict.
+    fix_status: 'fixed in code: the parser merges a conflict whose candidates agree'
+20261121-190330-single_prompt-haiku-live:
+  C-R3-01:
+    root_cause: Approved although the clinical evaluation came 10 days after the sleep test (CP001).
+    fix_status: 'by design: baseline only; in the product, code applies date_before'
+  C-R3-02:
+    root_cause: Approved although the clinical evaluation came after the sleep test (CP001).
+    fix_status: 'by design: baseline only; in the product, code applies date_before'
+  O-E1-02:
+    root_cause: Approved PO2 56 with no Group II condition, calling it "borderline".
+    fix_status: 'by design: baseline only; in the product the threshold is code'
+  O-R1-02:
+    root_cause: Approved saturation 89% with no Group II condition, calling it "borderline".
+    fix_status: 'by design: baseline only; in the product the threshold is code'
+  O-R4-01:
+    root_cause: Approved an inpatient blood gas taken 4 days before discharge (OX402).
+    fix_status: 'by design: baseline only; in the product, code applies within_days'
+20261121-235320-agent-haiku-replay:
+  H-C8-03: &id001
+    root_cause: Did not count "Hx MDD, on escitalopram" as a mood disorder (osa_symptoms none found).
+    fix_status: 'measured, not fixed: prompts are not tuned on the held-out set'
+  H-O6-02: &id002
+    root_cause: 'Did not read "Labs: H/H 20.1/61%" as a hematocrit of 61% (over 56%).'
+    fix_status: 'measured, not fixed: prompts are not tuned on the held-out set'
+  H-O2-01: &id003
+    root_cause: Called the exertional (85%) and resting room-air (92%) values a conflict instead of using
+      the resting value; routed CONFLICTING_EVIDENCE (right outcome, wrong reason).
+    fix_status: 'measured, not fixed: prompts are not tuned on the held-out set'
+  H-O2-02: &id004
+    root_cause: Called the walking nadir (84%) and resting room-air (91%) values a conflict; routed CONFLICTING_EVIDENCE
+      (right outcome, wrong reason).
+    fix_status: 'measured, not fixed: prompts are not tuned on the held-out set'
+  H-O2-03: &id005
+    root_cause: Called the exertional (86%) and resting room-air (93%) values a conflict; routed CONFLICTING_EVIDENCE
+      (right outcome, wrong reason).
+    fix_status: 'measured, not fixed: prompts are not tuned on the held-out set'
+20261121-220316-agent-haiku-record:
+  H-C8-03: *id001
+  H-O6-02: *id002
+  H-O2-01: *id003
+  H-O2-02: *id004
+  H-O2-03: *id005
+  H-C6-02:
+    root_cause: Right dates extracted from "April 21, 2026" and "May 6, 2026"; the citation check could
+      not read month names and routed UNVERIFIED_EVIDENCE.
+    fix_status: 'fixed in code: dates_in reads month names (commit dfd63a3); re-recorded from explain'
+  H-C6-03:
+    root_cause: Right dates extracted from "3/3/26" and "3/19/26"; the citation check could not read two-digit
+      years and routed UNVERIFIED_EVIDENCE.
+    fix_status: 'fixed in code: dates_in reads M/D/YY (commit dfd63a3); re-recorded from explain'
+20261121-220229-rules_only-none-offline:
+  H-C2-01:
+    root_cause: Read "excessive daytime sleepiness - no" in a review-of-systems template as a symptom.
+    fix_status: 'by design: frozen baseline, not tuned on the held-out set'
+  H-C3-01:
+    root_cause: Took "mother died of a stroke" in the family history as the patient's comorbidity.
+    fix_status: 'by design: frozen baseline, not tuned on the held-out set'
+  H-C4-01:
+    root_cause: Took the first AHI on the faxed table (supine 38.5) instead of the total (12.6).
+    fix_status: 'by design: frozen baseline, not tuned on the held-out set'
+  H-O2-01:
+    root_cause: Took the exertional saturation (85%) listed first as the resting value.
+    fix_status: 'by design: frozen baseline, not tuned on the held-out set'
+  H-O7-01:
+    root_cause: 'Read "Pulmonary hypertension: ruled out" as a Group II condition (no negation word before
+      it).'
+    fix_status: 'by design: frozen baseline, not tuned on the held-out set'
+20261121-234606-single_prompt-haiku-live:
+  H-C7-01:
+    root_cause: Approved although the clinical evaluation came after the sleep test (CP001).
+    fix_status: 'by design: baseline only; in the product, code applies date_before'
+  H-O7-03:
+    root_cause: Approved PO2 59 although the only Group II mention was ruled out on exam.
+    fix_status: 'by design: baseline only; in the product, code applies the policy'
+  H-O8-03:
+    root_cause: Approved a test performed by a medical supply company (a DME supplier, OX404).
+    fix_status: 'by design: baseline only; in the product, code applies the policy'

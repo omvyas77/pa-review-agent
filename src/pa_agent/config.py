@@ -75,8 +75,10 @@ class ModelSpec(BaseModel):
     family: Literal["anthropic", "amazon"]
     input: float = Field(ge=0)
     output: float = Field(ge=0)
-    # Price for prompt-cache reads; None when the model has no prompt caching on Bedrock.
+    # Prices for prompt-cache reads and writes; None when the model has no prompt caching on
+    # Bedrock. The wrapper only adds cache points for models with a cache_read price.
     cache_read: float | None = Field(default=None, ge=0)
+    cache_write: float | None = Field(default=None, ge=0)
 
 
 class EmbeddingSpec(BaseModel):

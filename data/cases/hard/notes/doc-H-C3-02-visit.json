@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C3-02-visit",
+ "spec_sha256": "d06b138230a394da3647cf981ff8f6e6139d7d18346e7a84440280f2c942f4d1",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003694,
+ "body": "Chief Complaint:\n\nEvaluation for suspected sleep-related breathing disorder.\n\nHistory of Present Illness:\n\nThe patient was evaluated for suspected obstructive sleep apnea. She reports experiencing symptoms consistent with airway obstruction during sleep. Loud snoring is reported by her husband. The patient denies gasping or choking episodes but acknowledges daytime symptoms that prompted this evaluation.\n\nPast Medical History:\n\nPersonal medical history: none.\n\nFamily History:\n\nFHx: brother with obstructive sleep apnea and hypertension; sister with depression.\n\nPhysical Examination:\n\nGeneral appearance is unremarkable. Oropharyngeal exam reveals mild tonsillar enlargement without exudate. The soft palate is midline. Neck examination shows no masses or thyroid abnormality. Nasal passages are patent bilaterally without significant septal deviation or polyps.\n\nAssessment:\n\nThe clinical presentation and history are consistent with possible obstructive sleep apnea warranting further diagnostic evaluation.\n\nPlan:\n\nPlan: attended polysomnography. The patient will follow up with our office once sleep study results are available to discuss findings and treatment options if indicated."
+}

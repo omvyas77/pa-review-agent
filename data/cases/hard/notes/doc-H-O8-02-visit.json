@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O8-02-visit",
+ "spec_sha256": "3d98b66b6e4ca04eb542ad8c2aeea90eacfdf2dbb78132151bdb37b2eed499ff",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 3,
+ "cost_usd": 0.005381,
+ "body": "Chief Complaint: Evaluation for respiratory support.\n\nHistory of Present Illness: The patient was evaluated by the treating physician for home oxygen therapy. She reports persistent shortness of breath that limits her daily activities. She has been managing her condition with current medications and has been compliant with her treatment plan.\n\nPast Medical History: Chronic obstructive pulmonary disease with dyspnea on exertion.\n\nPhysical Examination: The patient appears comfortable at rest. Lungs are clear to auscultation bilaterally. No acute distress noted during the visit.\n\nAssessment and Plan: The patient has progressive respiratory symptoms affecting her quality of life. Given her clinical presentation, further objective assessment is warranted to guide treatment decisions. Resting room-air oximetry at home was ordered. Results will help determine the appropriate level of respiratory support and inform ongoing management.\n\nThe treating physician will coordinate with pulmonary services to review the testing results and discuss therapeutic options. Follow-up appointment is scheduled to review findings and establish the next steps in her care plan. The patient understands the plan and agrees with the proposed evaluation."
+}

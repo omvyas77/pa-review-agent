@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O9-02-visit",
+ "spec_sha256": "dd8790d0b5f1dfa00f703d44cac54efdc4b172b6d6b0fe21de39321b4904abf0",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 1,
+ "cost_usd": 0.001647,
+ "body": "Chief Complaint:\nShortness of breath.\n\nHistory of Present Illness:\nThe patient was evaluated by the treating physician for home oxygen therapy. He reports difficulty with breathing during daily activities. He has been managing his condition at home and wanted to discuss options for oxygen support.\n\nPast Medical History:\nChronic obstructive pulmonary disease with dyspnea on exertion.\n\nPhysical Examination:\nThe patient appears in mild respiratory distress at rest. Lungs show decreased air movement bilaterally. Heart sounds are regular. No acute distress noted with brief conversation.\n\nAssessment:\nChronic obstructive pulmonary disease, symptomatic, with request for home oxygen evaluation.\n\nPlan:\nPulse oximetry was performed in the office today. The treating physician discussed the benefits and use of supplemental oxygen therapy at home. The patient was counseled on proper equipment care and safety precautions. Referral placed for home oxygen setup and ongoing monitoring. Follow-up appointment scheduled to assess tolerance and response to therapy."
+}

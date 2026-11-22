@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C1-02-visit",
+ "spec_sha256": "be20b70c9a7b171edb0db15eca24e996e342d12c2348e0f3988391a8ad7f8deb",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003873,
+ "body": "CHIEF COMPLAINT:\nEvaluation for suspected sleep disorder.\n\nHISTORY OF PRESENT ILLNESS:\nThe patient was evaluated for suspected obstructive sleep apnea. Bed partner describes loud snoring and witnessed apneas. Pt endorses EDS; ESS 15/24. The patient reports daytime symptoms affecting quality of life and notes that symptoms worsen with supine positioning. No choking or gasping episodes reported by patient herself. Denies witnessed leg movements.\n\nPAST MEDICAL HISTORY:\nPast medical history includes HTN and HLD.\n\nMEDICATIONS:\nLisinopril, atorvastatin.\n\nPHYSICAL EXAMINATION:\nGeneral: Alert, cooperative. Oropharynx: Mallampati III, mild palatal edema. Neck: No significant lymphadenopathy. Cardiovascular: Regular rate and rhythm. Lungs: Clear to auscultation bilaterally.\n\nASSESSMENT:\nSuspected obstructive sleep apnea based on clinical presentation and daytime symptoms.\n\nPLAN:\nAttended polysomnography was ordered. Patient counseled on sleep hygiene and positional therapy. Will review results and discuss treatment options at follow-up visit. Patient verbalized understanding."
+}

@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C8-03-visit",
+ "spec_sha256": "fde1401256e17e35b356cad1505cd0ea695670fb12b3bfdab065f3b6071f12ad",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003322,
+ "body": "Chief Complaint:\n\nEvaluation for sleep-related concerns.\n\nHistory of Present Illness:\n\nThe patient was evaluated for suspected obstructive sleep apnea. Her partner reports snoring and gasping. The patient describes waking unrefreshed and has sought evaluation to better understand her symptoms and treatment options.\n\nPast Medical History:\n\nHx MDD, on escitalopram, followed by behavioral health.\n\nPhysical Examination:\n\nGeneral appearance unremarkable. Oropharynx without obvious obstruction. Neck exam without significant findings.\n\nAssessment and Plan:\n\nThe patient presents with clinical features concerning for sleep-disordered breathing. A diagnostic sleep study has been recommended to establish severity and guide management. Attended polysomnography was ordered. The patient understands the purpose of testing and agrees with this plan. She will follow up with the sleep medicine team once results are available. The treating physician will coordinate care with behavioral health to optimize overall management."
+}

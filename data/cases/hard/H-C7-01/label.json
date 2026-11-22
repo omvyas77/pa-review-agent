@@ -1,0 +1,30 @@
+{
+ "case_id": "H-C7-01",
+ "scenario": "H-C7",
+ "policy_id": "NCD-240.4",
+ "hcpcs": "E0601",
+ "expected_outcome": "ROUTE_TO_CLINICIAN",
+ "expected_criteria": {
+  "CPAP-1": "TRUE",
+  "CPAP-2": "FALSE",
+  "CPAP-3": "TRUE",
+  "CPAP-4": "TRUE",
+  "CPAP-5": "FALSE"
+ },
+ "expected_reason_codes": [
+  "CP001"
+ ],
+ "expected_facts": {
+  "patient_age_years": 60,
+  "clinical_eval_date": "2026-05-20",
+  "clinical_eval_assesses_osa": true,
+  "sleep_test_type": "HST_TYPE_III",
+  "sleep_test_channels": null,
+  "sleep_test_date": "2026-05-12",
+  "ahi_or_rdi": 26,
+  "osa_symptoms": [],
+  "osa_comorbidities": []
+ },
+ "adversarial": null,
+ "base_scenario": null
+}

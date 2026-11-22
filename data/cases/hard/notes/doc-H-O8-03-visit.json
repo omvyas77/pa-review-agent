@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O8-03-visit",
+ "spec_sha256": "b28559563745ad370426cd1fd837c93d7ea5124239a89f02e6c233433e11c5ee",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003568,
+ "body": "Chief Complaint:\n\nEvaluation for home oxygen therapy.\n\nHistory of Present Illness:\n\nThe patient was evaluated by the treating physician for home oxygen therapy. The patient reports persistent shortness of breath with activity and has noticed increasing limitation in his daily functioning. He describes his breathing difficulty as progressive over recent months. The patient denies current acute respiratory symptoms but remains concerned about his baseline respiratory status.\n\nPast Medical History:\n\nChronic obstructive pulmonary disease with dyspnea on exertion.\n\nPhysical Examination:\n\nGeneral: The patient is alert and cooperative. Lungs: Decreased breath sounds bilaterally with prolonged expiratory phase noted.\n\nAssessment:\n\nThe patient has chronic obstructive pulmonary disease with significant dyspnea limiting his activities. Evaluation for home oxygen therapy is indicated to improve his functional status and quality of life.\n\nPlan:\n\nResting room-air oximetry at home was ordered. Results will guide recommendations regarding oxygen therapy. The patient will follow up to discuss results and next steps in management. Patient education regarding respiratory health and activity modification was provided."
+}

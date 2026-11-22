@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O3-03-visit",
+ "spec_sha256": "2e82cbf858f506eb4d9dab0c575de9aee61f308759667709a9f57e6f8b657eaf",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 1,
+ "cost_usd": 0.001927,
+ "body": "Chief Complaint:\n\nEvaluation for home oxygen therapy.\n\nHistory of Present Illness:\n\nThe patient was evaluated by the treating physician for home oxygen therapy. Chronic obstructive pulmonary disease with dyspnea on exertion. The patient reports difficulty with breathing during daily activities and has noticed progressive limitation in his functional capacity. He denies acute respiratory distress or recent hospitalizations for pulmonary exacerbation.\n\nPhysical Examination:\n\nGeneral: The patient is alert and oriented, in no acute distress at rest. Lungs: Decreased breath sounds bilaterally with prolonged expiratory phase. Cardiovascular: Regular rate and rhythm. Extremities: No cyanosis noted.\n\nAssessment:\n\nChronic obstructive pulmonary disease with functional limitation and dyspnea on exertion, requiring further assessment for supplemental oxygen therapy.\n\nDiagnostic Studies:\n\nPulse oximetry was performed in the office today.\n\nAssessment and Plan:\n\nThe patient is being considered for home oxygen therapy based on clinical presentation and pulmonary function. Prior authorization is being requested to facilitate initiation of this therapy. The patient will follow up with the treating physician to review results and discuss next steps in management. Patient counseling regarding oxygen use and safety precautions was provided."
+}

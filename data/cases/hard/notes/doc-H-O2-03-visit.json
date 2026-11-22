@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O2-03-visit",
+ "spec_sha256": "b00e6207937a5a96717dc0dc330d044bc5a4fa7361a3a32314b88020f2719a0f",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003575,
+ "body": "CHIEF COMPLAINT:\n\nEvaluation for home oxygen therapy.\n\nHISTORY OF PRESENT ILLNESS:\n\nThe patient was evaluated by the treating physician for home oxygen therapy. She reports progressive dyspnea that limits her daily activities. She denies acute illness or recent hospitalizations. She continues her current medications as prescribed and has been compliant with her treatment plan.\n\nPHYSICAL EXAMINATION:\n\nGeneral: The patient appears comfortable at rest. Lungs: Clear to auscultation bilaterally. Cardiovascular: Regular rate and rhythm, no murmurs appreciated.\n\nASSESSMENT:\n\nProblem: Chronic obstructive pulmonary disease with dyspnea on exertion.\n\nThe patient's respiratory symptoms have prompted evaluation for supplemental oxygen support. Pulse oximetry was performed in the office today. Results support the clinical impression of hypoxemia with activity. The patient understands the indication for home oxygen therapy and agrees with this treatment plan.\n\nPLAN:\n\nInitiate home oxygen therapy with appropriate delivery system and supplies. Patient to follow up with her primary care physician and pulmonary specialist as scheduled. Counseling provided regarding oxygen safety and proper equipment use."
+}

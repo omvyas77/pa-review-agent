@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O2-02-visit",
+ "spec_sha256": "1a5ee0acfc5bdac51fba38023719019d8cea1698da98062815b873a180854027",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 1,
+ "cost_usd": 0.001783,
+ "body": "History of Present Illness:\n\nThe patient was evaluated by the treating physician for home oxygen therapy. He reports progressive difficulty with breathing that limits his daily activities. Chronic obstructive pulmonary disease with dyspnea on exertion. The patient notes that his symptoms have worsened over recent months and he is concerned about managing his condition at home.\n\nPhysical Examination:\n\nVital signs are stable. General appearance shows a comfortable-appearing male at rest. Lungs demonstrate decreased breath sounds bilaterally with prolonged expiratory phase. Cardiovascular exam is regular without murmurs.\n\nAssessment:\n\nChronic obstructive pulmonary disease with progressive dyspnea.\n\nPlan:\n\nPulse oximetry was performed in the office today. Results support the clinical impression of significant hypoxemia. The patient is a candidate for home oxygen therapy to improve oxygenation and reduce dyspnea with activity. Prescriptions for home oxygen equipment have been provided. The patient will follow up with pulmonary specialist for ongoing management and optimization of therapy. He was counseled on proper use of oxygen equipment and safety precautions. Continue current medications as prescribed."
+}

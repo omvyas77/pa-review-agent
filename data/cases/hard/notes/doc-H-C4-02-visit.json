@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C4-02-visit",
+ "spec_sha256": "38a7335a97c27f6126744164d436714e987a4af03c5ed74e279e6c8226a8c34d",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003225,
+ "body": "Chief Complaint:\nEvaluation of sleep-related symptoms.\n\nHistory of Present Illness:\nThe patient was evaluated for suspected obstructive sleep apnea. Snoring reported by her husband. The patient reports experiencing daytime symptoms consistent with sleep disruption. She denies witnessed apneas but notes her husband has observed loud snoring during sleep.\n\nPhysical Examination:\nGeneral: Alert and oriented, in no acute distress. Oropharynx: Patent airway, no significant obstruction noted. Neck: Supple, no thyromegaly.\n\nAssessment:\nSuspected obstructive sleep apnea.\n\nPlan:\nA Type III home sleep apnea test was ordered. The patient was counseled on sleep hygiene measures including maintaining a regular sleep schedule and avoiding alcohol before bedtime. Discussed the importance of completing the home study and returning for results review. Patient instructed to contact the office with any questions or concerns prior to testing.\n\nFollow-up:\nReturn visit after home sleep study results are available for further evaluation and discussion of management options."
+}

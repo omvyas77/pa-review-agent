@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O7-03-visit",
+ "spec_sha256": "1ed71f50397f9b2e9fc8c62571da8e23fec15f7d489d1c4afc420354931a4cfd",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 1,
+ "cost_usd": 0.001702,
+ "body": "CHIEF COMPLAINT:\n\nEvaluation for home oxygen therapy.\n\nHISTORY OF PRESENT ILLNESS:\n\nThe patient was evaluated by the treating physician for home oxygen therapy. She reports experiencing dyspnea with activity and has been managing her respiratory symptoms at home. She denies current acute distress.\n\nPAST MEDICAL HISTORY:\n\nChronic obstructive pulmonary disease with dyspnea on exertion.\n\nPHYSICAL EXAMINATION:\n\nGeneral: Alert and oriented, in no acute distress.\n\nLungs: Decreased breath sounds bilaterally. No wheezes or crackles appreciated.\n\nExtremities: Dependent edema: absent on exam today.\n\nASSESSMENT:\n\nThe patient presents with chronic obstructive pulmonary disease and is being considered for home oxygen supplementation. Further testing is needed to determine candidacy for therapy.\n\nPLAN:\n\nAn arterial blood gas at rest on room air was ordered. Results will be reviewed to guide recommendations regarding oxygen therapy. The patient will follow up in clinic to discuss findings and next steps."
+}

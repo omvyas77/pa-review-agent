@@ -1,0 +1,30 @@
+{
+ "case_id": "H-O8-03",
+ "scenario": "H-O8",
+ "policy_id": "NCD-240.2",
+ "hcpcs": "E1390",
+ "expected_outcome": "ROUTE_TO_CLINICIAN",
+ "expected_criteria": {
+  "OXY-1": "TRUE",
+  "OXY-2": "FALSE",
+  "OXY-3": "TRUE",
+  "OXY-4": "TRUE",
+  "OXY-5": "FALSE"
+ },
+ "expected_reason_codes": [
+  "OX404"
+ ],
+ "expected_facts": {
+  "po2_mmhg": null,
+  "o2_sat_pct": 87,
+  "test_conditions": "REST_ROOM_AIR",
+  "test_performer": "DME_SUPPLIER",
+  "ordered_by_treating_practitioner": true,
+  "test_date": "2026-08-14",
+  "is_inpatient_test": false,
+  "discharge_date": null,
+  "group2_conditions": []
+ },
+ "adversarial": null,
+ "base_scenario": null
+}
