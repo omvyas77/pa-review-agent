@@ -1,83 +1,98 @@
 # AWS setup before Phase 5 (owner runbook)
 
-Four one-time steps the owner runs before the AWS stacks are built. Nothing here is run by
-Claude Code: it uses the `pa-dev` profile, which can call Bedrock and read, never deploy.
-**Never paste keys, account ids or MFA codes into a chat.**
+Four one-time steps the owner runs before the AWS stacks are built. Claude Code works with the
+`pa-dev` profile, which can call Bedrock and read, never deploy.
+**Never paste keys, passwords or account ids into a chat.**
 
 Placeholders: `ACCOUNT_ID` (12 digits: top-right menu in the console), `PA_DEV_USER` (the IAM
-user behind the `pa-dev` profile: `aws sts get-caller-identity --profile pa-dev` shows it),
-`MFA_ARN` (IAM > Users > `PA_DEV_USER` > Security credentials > assigned MFA device).
+user behind the `pa-dev` profile: `aws sts get-caller-identity --profile pa-dev` shows it).
 
 ---
 
 ## 1. A deploy profile only you can use, and read access for `pa-dev`
 
-### 1a. Deploy role, guarded by MFA (recommended for a one-person account)
+### 1a. A deploy user you sign in as through the browser (`aws login`, no MFA needed)
 
-Why a role behind MFA: `pa-dev`'s keys live on this laptop where Claude Code runs. The deploy
-role can be assumed only with a fresh MFA code, which only you have, so a stray command can't
-deploy even by accident (`.claude/settings.json` also denies `cdk deploy`).
+Why: `pa-dev`'s access keys live on this laptop, where Claude Code runs, and they can't deploy.
+Deploy credentials should exist only after *you* sign in. `aws login` (AWS CLI 2.32 or later;
+this laptop has 2.38) opens the AWS sign-in page in your browser and saves short-lived
+credentials for one profile: they rotate every 15 minutes and expire within 12 hours. The
+deploy user has a console password and **no access keys**, so no long-lived admin credential is
+ever written to disk. `.claude/settings.json` also denies `cdk deploy` and `cdk destroy`.
 
-1. Sign in to the console as an administrator, region **us-east-1**.
-2. If `PA_DEV_USER` has no MFA device: IAM > Users > `PA_DEV_USER` > Security credentials >
-   **Assign MFA device** > Authenticator app. Note the device ARN (`MFA_ARN`).
-3. IAM > Roles > **Create role** > *AWS account* > *This account* > tick **Require MFA** >
-   Next > attach **AdministratorAccess** > name it `pa-deploy` > Create. (CDK bootstrap and
-   deploy create IAM roles, buckets, tables and more; narrow this after Phase 5 if you like.)
-4. IAM > Users > `PA_DEV_USER` > Add permissions > **Create inline policy** > JSON, name it
-   `pa-dev-assume-deploy`:
+(The first version of this runbook used an MFA-guarded role. The console offered no MFA option,
+so that design was dropped on 2026-11-22. A role without the MFA condition would let `pa-dev`'s
+keys deploy, which is exactly what this setup avoids.)
 
-   ```json
-   {
-     "Version": "2012-10-17",
-     "Statement": [
-       {
-         "Effect": "Allow",
-         "Action": "sts:AssumeRole",
-         "Resource": "arn:aws:iam::ACCOUNT_ID:role/pa-deploy",
-         "Condition": {"Bool": {"aws:MultiFactorAuthPresent": "true"}}
-       }
-     ]
-   }
+1. Sign in to the console as an administrator (the identity you used to create `PA_DEV_USER`),
+   region **us-east-1**.
+2. If you created a `pa-deploy` role or a `pa-dev-assume-deploy` policy while following the
+   earlier version, delete both: IAM > Roles > `pa-deploy` > Delete, and IAM > Users >
+   `PA_DEV_USER` > Permissions > `pa-dev-assume-deploy` > Remove.
+3. IAM > Users > **Create user**:
+   - User name `pa-deployer`.
+   - Tick **Provide user access to the AWS Management Console** > *I want to create an IAM
+     user* > *Custom password*. Keep the password in your password manager.
+   - Next > *Attach policies directly* > **AdministratorAccess** > Next > **Create user**.
+     (CDK bootstrap and deploy create IAM roles, buckets, tables and more; narrow this after
+     Phase 5 if you like. If you do, also attach `SignInLocalDevelopmentAccess`, which
+     `aws login` needs; AdministratorAccess already includes it.)
+   - Do **not** create access keys for this user.
+4. In your terminal, give the new profile its region (this writes to `~/.aws/config`):
+
+   ```bash
+   aws configure set region us-east-1 --profile pa-deploy
    ```
 
-5. Add the profile to `~/.aws/config` (a file, not a chat):
+5. Sign in:
 
-   ```ini
-   [profile pa-deploy]
-   role_arn = arn:aws:iam::ACCOUNT_ID:role/pa-deploy
-   source_profile = pa-dev
-   mfa_serial = MFA_ARN
-   region = us-east-1
-   duration_seconds = 3600
+   ```bash
+   aws login --profile pa-deploy
    ```
 
-6. Test it in your own terminal (it asks for an MFA code):
+   A browser tab opens. Sign in as the **IAM user** `pa-deployer` (account ID, user name,
+   password), not as root and not as `PA_DEV_USER`. If the page offers a session you're already
+   signed in to, choose to sign in with a different identity. No browser? Add `--remote` and
+   follow the printed link.
+
+6. Check who you are:
 
    ```bash
    aws sts get-caller-identity --profile pa-deploy
    ```
 
-   The `Arn` should end in `assumed-role/pa-deploy/...`.
+   The `Arn` must end in `user/pa-deployer`. If it ends in `:root` or names another user, run
+   `aws logout --profile pa-deploy` and sign in again.
 
-7. Bootstrap CDK once (creates the `CDKToolkit` stack: an S3 bucket, an ECR repository, IAM
-   roles and an SSM parameter; storage costs cents a month):
+7. Bootstrap CDK once. This creates the `CDKToolkit` stack: an S3 bucket, an ECR repository, IAM
+   roles and an SSM parameter, with storage costing cents a month.
 
    ```bash
    cdk bootstrap aws://ACCOUNT_ID/us-east-1 --profile pa-deploy
    ```
 
-   If the CDK CLI does not prompt for the MFA code, export short-lived credentials first and
-   drop `--profile`:
+   If CDK says it can't load credentials for the profile (an older CDK that doesn't read
+   `aws login` sessions), add a helper profile to `~/.aws/config` that asks the AWS CLI for them,
+   and give CDK `--profile pa-deploy-cdk` instead:
 
-   ```bash
-   eval "$(aws configure export-credentials --profile pa-deploy --format env)"
-   cdk bootstrap aws://ACCOUNT_ID/us-east-1
+   ```ini
+   [profile pa-deploy-cdk]
+   credential_process = aws configure export-credentials --profile pa-deploy --format process
+   region = us-east-1
    ```
 
-*Alternative:* IAM Identity Center with an AdministratorAccess permission set and
-`aws configure sso --profile pa-deploy`. Also short-lived credentials, but enabling it creates
-an AWS Organization, which is more than a one-person account needs.
+8. When you've finished deploying, sign out:
+
+   ```bash
+   aws logout --profile pa-deploy
+   ```
+
+**What this doesn't cover.** While you're signed in (up to 12 hours), any program running as you
+on this laptop could use the `pa-deploy` profile, Claude Code included. The deny rules and
+CLAUDE.md invariant 7 forbid deploys without your OK, but the habit that closes the gap is
+signing out after each deploy. MFA would add a second factor to the sign-in itself. If the
+option appears later (IAM > Users > `pa-deployer` > Security credentials > Assign MFA device),
+turn it on; nothing else here changes.
 
 ### 1b. Read-only access for `pa-dev` (so Claude Code can run `make diff`)
 
