@@ -1,0 +1,16 @@
+{
+  "doc-C-R3-01-sleep": {
+    "spec_sha256": "4477976d008c167c37fe0e7bb53372af7892fa2e418d1737688e958cbfc87bde",
+    "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "prompt_version": "casegen-note-v2",
+    "attempts": 2,
+    "cost_usd": 0.003082
+  },
+  "doc-C-R3-01-visit": {
+    "spec_sha256": "a2bc278d8fe2427657b83b876c587ac1442ab16ba3f9cf9575ef145c2602406f",
+    "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "prompt_version": "casegen-note-v2",
+    "attempts": 1,
+    "cost_usd": 0.001972
+  }
+}

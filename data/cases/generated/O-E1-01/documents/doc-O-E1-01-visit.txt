@@ -1,0 +1,26 @@
+CLINIC VISIT NOTE
+Date: 2026-06-03
+Patient: pt-O-E1-01 (79-year-old male)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Evaluation for home oxygen therapy.
+
+History of Present Illness:
+
+The patient is a 79-year-old male presenting for evaluation due to chronic obstructive pulmonary disease with shortness of breath on exertion. The treating physician is assessing the patient's candidacy for home oxygen therapy. The patient reports that exertional dyspnea is limiting his daily activities. He describes progressive symptoms over time and seeks evaluation to determine whether supplemental therapy would be beneficial for his condition.
+
+Physical Examination:
+
+General: The patient is alert and oriented. Lungs: Decreased breath sounds are noted bilaterally. No acute distress is apparent at rest.
+
+Assessment:
+
+Chronic obstructive pulmonary disease with exertional dyspnea, under evaluation for home oxygen therapy.
+
+Plan:
+
+The treating physician has ordered an arterial blood gas at rest on room air to be performed at the hospital laboratory. This test will help establish the patient's baseline oxygenation and ventilation status and guide recommendations regarding home oxygen therapy. The result will be reported separately.
+
+The patient will follow up with the treating physician following receipt of the arterial blood gas results to discuss findings and next steps in management.

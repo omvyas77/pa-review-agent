@@ -1,0 +1,28 @@
+CLINIC VISIT NOTE
+Date: 2026-08-28
+Patient: pt-O-E1-03 (50-year-old male)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Evaluation for home oxygen therapy.
+
+History of Present Illness:
+
+The patient is a 50-year-old male with chronic obstructive pulmonary disease who presents today for evaluation of home oxygen therapy. He reports shortness of breath on exertion. The treating physician performed a comprehensive assessment of his respiratory status and functional limitations to determine candidacy for home oxygen therapy.
+
+Physical Examination:
+
+General: The patient is alert and cooperative.
+
+Pulmonary: Lung examination reveals findings consistent with chronic obstructive pulmonary disease.
+
+Assessment:
+
+The patient has chronic obstructive pulmonary disease with exertional dyspnea. He is being evaluated for home oxygen therapy to improve his functional capacity and quality of life.
+
+Plan:
+
+Resting pulse oximetry on room air was performed in the office today. The result is reported separately. Based on the clinical evaluation, the treating physician will determine candidacy for home oxygen therapy pending review of the resting pulse oximetry result and consideration of additional diagnostic information as clinically indicated.
+
+The patient will await further communication regarding recommendations for home oxygen therapy and next steps in management.

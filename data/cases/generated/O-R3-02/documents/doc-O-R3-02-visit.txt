@@ -1,0 +1,26 @@
+CLINIC VISIT NOTE
+Date: 2026-05-03
+Patient: pt-O-R3-02 (62-year-old female)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Shortness of breath on exertion.
+
+History of Present Illness:
+
+The patient is a 62-year-old female presenting for evaluation regarding chronic obstructive pulmonary disease and associated dyspnea with physical activity. The treating physician is assessing the patient's candidacy for home oxygen therapy. The patient reports experiencing increased limitation with exertion and seeks further evaluation to optimize her respiratory management and quality of life.
+
+Physical Examination:
+
+Lung auscultation reveals diminished breath sounds bilaterally. The patient appears in mild respiratory distress with exertion during the examination.
+
+Assessment:
+
+Chronic obstructive pulmonary disease with dyspnea on exertion. The patient is being evaluated for potential home oxygen therapy.
+
+Plan:
+
+The treating physician orders resting pulse oximetry at rest on room air to be performed by a DME supplier at the patient's home. This test will help determine the patient's oxygenation status at baseline. Results from this study will be reported separately and will inform further recommendations regarding home oxygen therapy eligibility and prescription parameters.
+
+The patient is counseled regarding the evaluation process and agrees to proceed with the ordered testing. Follow-up will be arranged once the pulse oximetry results are available.

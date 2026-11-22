@@ -1,0 +1,24 @@
+CLINIC VISIT NOTE
+Date: 2026-04-04
+Patient: pt-C-A1-01 (52-year-old male)
+Author: Treating physician, internal medicine
+
+Reason for Visit:
+
+The patient presents for clinical evaluation by the treating physician for suspected obstructive sleep apnea.
+
+History of Present Illness:
+
+The patient reports loud habitual snoring and pauses in breathing during sleep. These symptoms have been witnessed by a household member. The patient also reports excessive daytime sleepiness.
+
+Physical Examination:
+
+Examination of body habitus reveals an obese habitus. Neck examination shows a short, thick neck. Upper airway examination demonstrates a narrowed oropharynx with enlarged soft palate and tonsillar enlargement.
+
+Assessment:
+
+Suspected obstructive sleep apnea based on clinical presentation of snoring, witnessed apneic episodes, and excessive daytime sleepiness.
+
+Plan:
+
+A diagnostic sleep test has been ordered to confirm the diagnosis of obstructive sleep apnea and assess severity.

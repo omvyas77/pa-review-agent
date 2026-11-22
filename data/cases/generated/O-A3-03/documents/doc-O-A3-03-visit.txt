@@ -1,0 +1,28 @@
+CLINIC VISIT NOTE
+Date: 2026-05-30
+Patient: pt-O-A3-03 (80-year-old female)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+The patient presents for evaluation of chronic obstructive pulmonary disease with shortness of breath on exertion and assessment for home oxygen therapy.
+
+History of Present Illness:
+
+The patient is an 80-year-old female with chronic obstructive pulmonary disease who reports experiencing shortness of breath with exertion. The treating physician has ordered an evaluation to determine the appropriateness of home oxygen therapy for this patient's condition.
+
+Laboratory Findings:
+
+Recent laboratory studies demonstrate erythrocythemia. The hematocrit is 58%.
+
+Physical Examination:
+
+The patient was examined today. General appearance and respiratory effort were assessed.
+
+Assessment:
+
+The patient has chronic obstructive pulmonary disease with exertional dyspnea. Recent labs show erythrocythemia with hematocrit 58%, which requires further evaluation in the context of her pulmonary disease and consideration of home oxygen therapy.
+
+Plan:
+
+The treating physician has ordered an arterial blood gas at rest on room air to be obtained at the hospital laboratory. This test will help guide recommendations regarding home oxygen therapy. Results will be reported separately upon completion of the study. The patient will follow up with the treating physician to discuss findings and next steps in management of her chronic obstructive pulmonary disease.

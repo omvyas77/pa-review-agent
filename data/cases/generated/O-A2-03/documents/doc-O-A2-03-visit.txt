@@ -1,0 +1,24 @@
+CLINIC VISIT NOTE
+Date: 2026-04-11
+Patient: pt-O-A2-03 (77-year-old male)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Shortness of breath on exertion.
+
+History of Present Illness:
+
+The patient is a 77-year-old male presenting for evaluation regarding chronic obstructive pulmonary disease. The patient reports experiencing shortness of breath with exertion. The treating physician is evaluating the patient for home oxygen therapy.
+
+Physical Examination:
+
+The treating physician performed resting pulse oximetry at rest on room air in the office today. The result is reported separately.
+
+Assessment:
+
+The patient has chronic obstructive pulmonary disease with exertional dyspnea. Further evaluation for home oxygen therapy is warranted.
+
+Plan:
+
+The treating physician will continue to manage the patient's chronic obstructive pulmonary disease. The patient is being evaluated for home oxygen therapy based on clinical presentation and the findings from today's resting pulse oximetry assessment.

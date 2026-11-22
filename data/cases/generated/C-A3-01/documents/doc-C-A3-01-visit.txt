@@ -1,0 +1,28 @@
+CLINIC VISIT NOTE
+Date: 2026-07-18
+Patient: pt-C-A3-01 (67-year-old female)
+Author: Treating physician, internal medicine
+
+Reason for Visit:
+
+The patient presents for clinical evaluation by the treating physician for suspected obstructive sleep apnea.
+
+History of Present Illness:
+
+The patient reports loud habitual snoring. A household member has witnessed pauses in breathing during sleep. The patient was referred for further diagnostic assessment.
+
+Past Medical History:
+
+The patient has a history of hypertension.
+
+Physical Examination:
+
+General examination reveals body habitus consistent with an adult female of 67 years. Neck examination shows no acute abnormalities. Upper airway examination is unremarkable, with normal visualization of the oropharynx and soft palate. No masses or obstructive lesions are noted.
+
+Assessment:
+
+Suspected obstructive sleep apnea based on reported symptoms and witnessed breathing pauses during sleep.
+
+Plan:
+
+A diagnostic sleep test has been ordered to evaluate for obstructive sleep apnea and to assess the severity of the condition. The patient will be contacted with scheduling information. Results will be reviewed with the patient upon completion of testing, and further management will be determined based on diagnostic findings.

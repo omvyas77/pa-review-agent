@@ -1,0 +1,30 @@
+CLINIC VISIT NOTE
+Date: 2026-06-06
+Patient: pt-O-A2-01 (76-year-old female)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Shortness of breath on exertion.
+
+History of Present Illness:
+
+The patient is a 76-year-old female presenting today for evaluation of chronic obstructive pulmonary disease with progressive dyspnea on exertion. The treating physician is evaluating the patient for potential home oxygen therapy. The patient reports that her respiratory symptoms have been affecting her functional capacity with exertional activities. She comes to clinic today seeking assessment and management optimization.
+
+Physical Examination:
+
+General: The patient is alert and oriented.
+
+Pulmonary: Lungs are examined. Respiratory effort is noted.
+
+Vital Signs:
+
+Resting pulse oximetry on room air was performed in the office today. Results are reported separately.
+
+Assessment:
+
+The patient has chronic obstructive pulmonary disease with shortness of breath on exertion. She requires further evaluation to determine candidacy for home oxygen therapy.
+
+Plan:
+
+The treating physician has performed resting pulse oximetry testing today to aid in clinical decision-making regarding oxygen therapy initiation. Further discussion regarding the results and next steps in management will be conducted with the patient. The evaluation for home oxygen therapy will proceed based on clinical findings and test results.

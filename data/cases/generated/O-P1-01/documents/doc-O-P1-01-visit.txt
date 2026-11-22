@@ -1,0 +1,28 @@
+CLINIC VISIT NOTE
+Date: 2026-08-14
+Patient: pt-O-P1-01 (78-year-old female)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Evaluation for home oxygen therapy.
+
+History of Present Illness:
+
+The patient is a 78-year-old female presenting today for evaluation of chronic obstructive pulmonary disease with shortness of breath on exertion. The treating physician is considering home oxygen therapy given the patient's symptomatic presentation and functional limitations related to dyspnea during physical activity.
+
+The patient reports progressive exertional dyspnea that limits her ability to perform activities of daily living. She describes onset of symptoms with minimal exertion and notes that her breathing difficulties have been affecting her quality of life. The patient has been managing her chronic obstructive pulmonary disease with her current medication regimen.
+
+Physical Examination:
+
+General: The patient is alert and oriented.
+
+Extremities: Dependent edema suggesting congestive heart failure is noted on bilateral lower extremities.
+
+Assessment:
+
+The patient has chronic obstructive pulmonary disease with exertional dyspnea. Physical examination findings include dependent edema suggesting congestive heart failure. The treating physician is requesting home oxygen therapy based on the patient's reported symptoms and functional status.
+
+Plan:
+
+Home oxygen therapy is being considered for symptomatic management of the patient's chronic obstructive pulmonary disease and exertional dyspnea. The treating physician will continue to monitor the patient's clinical status and response to therapy. The patient will follow up as scheduled to reassess her condition and tolerance of prescribed interventions.

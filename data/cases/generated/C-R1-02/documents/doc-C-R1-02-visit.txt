@@ -1,0 +1,24 @@
+CLINIC VISIT NOTE
+Date: 2026-03-29
+Patient: pt-C-R1-02 (53-year-old male)
+Author: Treating physician, internal medicine
+
+Chief Complaint:
+
+Clinical evaluation for suspected obstructive sleep apnea.
+
+History of Present Illness:
+
+The patient is a 53-year-old male presenting for evaluation of suspected obstructive sleep apnea. The patient reports a long history of loud habitual snoring. A household member has witnessed pauses in breathing during sleep on multiple occasions. The patient seeks clinical evaluation to further investigate these findings.
+
+Physical Examination:
+
+General: The patient is noted to have an increased body habitus. Neck examination reveals a thickened neck. Upper airway examination shows narrowing of the oropharyngeal airway with enlarged soft palate and tonsillar hypertrophy.
+
+Assessment:
+
+Suspected obstructive sleep apnea based on clinical history and physical examination findings.
+
+Plan:
+
+A diagnostic sleep test has been ordered to evaluate for obstructive sleep apnea and to characterize the severity of any sleep-related breathing abnormalities. The patient will be contacted with scheduling information for the study. Results will be reviewed with the patient upon completion of testing, and further management will be determined based on the findings.

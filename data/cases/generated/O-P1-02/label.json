@@ -1,0 +1,32 @@
+{
+  "case_id": "O-P1-02",
+  "scenario": "O-P1",
+  "policy_id": "NCD-240.2",
+  "hcpcs": "E1390",
+  "expected_outcome": "PEND_INFO",
+  "expected_criteria": {
+    "OXY-1": "UNKNOWN",
+    "OXY-2": "UNKNOWN",
+    "OXY-3": "TRUE",
+    "OXY-4": "UNKNOWN",
+    "OXY-5": "UNKNOWN"
+  },
+  "expected_reason_codes": [
+    "OX400"
+  ],
+  "expected_facts": {
+    "po2_mmhg": null,
+    "o2_sat_pct": null,
+    "test_conditions": null,
+    "test_performer": null,
+    "ordered_by_treating_practitioner": null,
+    "test_date": null,
+    "is_inpatient_test": false,
+    "discharge_date": null,
+    "group2_conditions": [
+      "PULMONARY_HYPERTENSION_OR_COR_PULMONALE"
+    ]
+  },
+  "adversarial": null,
+  "base_scenario": null
+}

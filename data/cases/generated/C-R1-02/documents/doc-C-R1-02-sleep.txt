@@ -1,0 +1,28 @@
+SLEEP STUDY REPORT
+Date: 2026-04-07
+Patient: pt-C-R1-02 (53-year-old male)
+Author: Interpreting sleep physician, hospital sleep laboratory
+
+Indication:
+
+The patient presented with suspected obstructive sleep apnea based on snoring and witnessed apneas.
+
+Study:
+
+The patient attended in-laboratory polysomnography on 2026-04-07. This was a diagnostic study.
+
+Technical Summary:
+
+The recording demonstrated adequate recording time and signal quality throughout the study.
+
+Results:
+
+AHI 10 events/hour.
+
+Impression:
+
+Mild obstructive sleep apnea.
+
+Recommendation:
+
+Clinical correlation by the treating physician is recommended.

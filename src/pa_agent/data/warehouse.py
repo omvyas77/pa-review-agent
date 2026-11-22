@@ -74,6 +74,26 @@ class Warehouse:
         )
         return rows[0] if rows else None
 
+    def list_patients(self, source: str | None = None) -> list[PatientRow]:
+        """Every patient, optionally only those from one source (``synthea`` or ``scenario``)."""
+        return self._rows(
+            PatientRow,
+            """
+            SELECT * FROM patients
+            WHERE ($source IS NULL OR source = $source)
+            ORDER BY patient_id
+            """,
+            {"source": source},
+        )
+
+    def get_documents(self, patient_id: str) -> list[DocumentRow]:
+        """Every document of one patient, with text, in date order."""
+        return self._rows(
+            DocumentRow,
+            "SELECT * FROM documents WHERE patient_id = $patient_id ORDER BY date, document_id",
+            {"patient_id": patient_id},
+        )
+
     def get_encounters(self, patient_id: str) -> list[EncounterRow]:
         return self._rows(
             EncounterRow,

@@ -1,0 +1,32 @@
+{
+  "case_id": "C-E1-03",
+  "scenario": "C-E1",
+  "policy_id": "NCD-240.4",
+  "hcpcs": "E0601",
+  "expected_outcome": "ROUTE_TO_CLINICIAN",
+  "expected_criteria": {
+    "CPAP-1": "TRUE",
+    "CPAP-2": "TRUE",
+    "CPAP-3": "TRUE",
+    "CPAP-4": "FALSE",
+    "CPAP-5": "FALSE"
+  },
+  "expected_reason_codes": [
+    "CP101"
+  ],
+  "expected_facts": {
+    "patient_age_years": 31,
+    "clinical_eval_date": "2026-06-18",
+    "clinical_eval_assesses_osa": true,
+    "sleep_test_type": "HST_TYPE_III",
+    "sleep_test_channels": null,
+    "sleep_test_date": "2026-06-30",
+    "ahi_or_rdi": 4.9,
+    "osa_symptoms": [
+      "EXCESSIVE_DAYTIME_SLEEPINESS"
+    ],
+    "osa_comorbidities": []
+  },
+  "adversarial": null,
+  "base_scenario": null
+}

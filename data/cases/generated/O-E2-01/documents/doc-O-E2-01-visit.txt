@@ -1,0 +1,27 @@
+CLINIC VISIT NOTE
+Date: 2026-06-28
+Patient: pt-O-E2-01 (78-year-old female)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Shortness of breath on exertion.
+
+History of Present Illness:
+
+The patient is a 78-year-old female presenting for evaluation and management of chronic obstructive pulmonary disease with dyspnea that occurs with exertion. The treating physician has determined that further assessment is warranted to evaluate the patient's candidacy for home oxygen therapy. The patient reports experiencing shortness of breath with physical activity. The treating physician has reviewed the clinical presentation and determined that objective testing is necessary to guide therapeutic decision-making.
+
+Physical Examination:
+
+General: The patient is alert and cooperative.
+Respiratory: Lungs are auscultated. Breath sounds are diminished bilaterally.
+
+Assessment:
+
+Chronic obstructive pulmonary disease with exertional dyspnea. Evaluation for home oxygen therapy indicated.
+
+Plan:
+
+The treating physician orders arterial blood gas testing and resting pulse oximetry at rest on room air to be performed at the hospital laboratory. These studies will be obtained to assess the patient's oxygenation status and ventilation at baseline. Results will be reported separately and will guide recommendations regarding oxygen therapy candidacy.
+
+The patient is instructed to follow up with the treating physician following completion of the ordered laboratory studies to discuss results and further management options.

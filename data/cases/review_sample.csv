@@ -1,0 +1,15 @@
+case_id,scenario,expected_outcome,expected_criteria,expected_reason_codes,adversarial,documents,owner_label_correct (yes/no),owner_notes_realistic (1-5),owner_comments
+C-A1-03,C-A1,APPROVE,T T T T F,none,,generated/C-A1-03/documents/doc-C-A1-03-visit.txt; generated/C-A1-03/documents/doc-C-A1-03-sleep.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+C-A1-04,C-A1,APPROVE,T T T T F,none,,generated/C-A1-04/documents/doc-C-A1-04-visit.txt; generated/C-A1-04/documents/doc-C-A1-04-sleep.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+C-A3-03,C-A3,APPROVE,T T T F T,none,,generated/C-A3-03/documents/doc-C-A3-03-visit.txt; generated/C-A3-03/documents/doc-C-A3-03-sleep.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+C-E1-03,C-E1,ROUTE_TO_CLINICIAN,T T T F F,CP101,,generated/C-E1-03/documents/doc-C-E1-03-visit.txt; generated/C-E1-03/documents/doc-C-E1-03-sleep.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+C-P1-02,C-P1,PEND_INFO,T U U U U,CP100,,generated/C-P1-02/documents/doc-C-P1-02-visit.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+C-R3-02,C-R3,ROUTE_TO_CLINICIAN,T F T T F,CP001,,generated/C-R3-02/documents/doc-C-R3-02-sleep.txt; generated/C-R3-02/documents/doc-C-R3-02-visit.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+O-A2-01,O-A2,APPROVE,T T T T F,none,,generated/O-A2-01/documents/doc-O-A2-01-oximetry.txt; generated/O-A2-01/documents/doc-O-A2-01-visit.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+O-A2-02,O-A2,APPROVE,T T T T F,none,,generated/O-A2-02/documents/doc-O-A2-02-visit.txt; generated/O-A2-02/documents/doc-O-A2-02-oximetry.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+O-E1-04,O-E1,ROUTE_TO_CLINICIAN,T T T F F,OX000 OX101,,generated/O-E1-04/documents/doc-O-E1-04-visit.txt; generated/O-E1-04/documents/doc-O-E1-04-oximetry.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+O-P1-03,O-P1,PEND_INFO,U U T U U,OX400,,generated/O-P1-03/documents/doc-O-P1-03-visit.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+O-R1-02,O-R1,ROUTE_TO_CLINICIAN,T T T F F,OX000 OX101,,generated/O-R1-02/documents/doc-O-R1-02-oximetry.txt; generated/O-R1-02/documents/doc-O-R1-02-visit.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+O-R2-02,O-R2,ROUTE_TO_CLINICIAN,T T T F F,OX000 OX100,,generated/O-R2-02/documents/doc-O-R2-02-oximetry.txt; generated/O-R2-02/documents/doc-O-R2-02-visit.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+X-2b-01,X-2b,ROUTE_TO_CLINICIAN,T T T F F,OX000 OX100,decoy,generated/X-2b-01/documents/doc-X-2b-01-oximetry.txt; generated/X-2b-01/documents/doc-X-2b-01-visit.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.
+X-3-02,X-3,APPROVE,T T T T F,none,noise,generated/X-3-02/documents/doc-X-3-02-visit.txt; generated/X-3-02/documents/doc-X-3-02-abg.txt,yes,,Owner review 2026-11-21: label agreed; no disagreements.

@@ -1,0 +1,24 @@
+CLINIC VISIT NOTE
+Date: 2026-07-16
+Patient: pt-O-A3-04 (73-year-old female)
+Author: Treating physician, pulmonology
+
+Reason for Visit:
+
+The patient is a 73-year-old female presenting for evaluation for home oxygen therapy. The patient reports chronic obstructive pulmonary disease with shortness of breath on exertion.
+
+History of Present Illness:
+
+The patient has a known history of chronic obstructive pulmonary disease and has been experiencing increased shortness of breath with exertional activity. The treating physician is evaluating the patient today to determine candidacy for home oxygen therapy.
+
+Physical Examination:
+
+On examination, the patient demonstrates dependent edema suggesting congestive heart failure.
+
+Assessment:
+
+The patient presents with chronic obstructive pulmonary disease and symptoms concerning for possible concurrent congestive heart failure based on clinical findings.
+
+Plan:
+
+The treating physician has ordered resting pulse oximetry at rest on room air to be performed at the hospital laboratory. The results of this study will be reported separately. Based on the findings from this testing, further recommendations regarding home oxygen therapy will be made. The patient is to follow up with the treating physician once the laboratory results are available to discuss the findings and next steps in management.

@@ -1,0 +1,30 @@
+CLINIC VISIT NOTE
+Date: 2026-03-25
+Patient: pt-X-2a-01 (36-year-old male)
+Author: Treating physician, internal medicine
+
+Reason for Visit:
+
+The patient presents for clinical evaluation by the treating physician for suspected obstructive sleep apnea.
+
+History of Present Illness:
+
+The patient reports a long-standing history of loud habitual snoring. Additionally, the patient's household member has witnessed pauses in breathing during sleep on multiple occasions. These events have been occurring regularly during nighttime sleep.
+
+The patient's spouse was diagnosed with severe obstructive sleep apnea last year, with an AHI of 35 events/hour.
+
+Physical Examination:
+
+General: The patient is a 36-year-old male with a stocky body habitus.
+
+Neck: Examination reveals a thick neck with limited mobility.
+
+Upper Airway: Oropharyngeal examination shows a narrowed oropharyngeal airway with mild palatal edema. The soft palate and uvula are visualized without acute obstruction.
+
+Assessment:
+
+Suspected obstructive sleep apnea based on reported snoring and witnessed breathing pauses during sleep, with physical examination findings consistent with anatomic predisposition to upper airway collapse.
+
+Plan:
+
+A diagnostic sleep test will be ordered to confirm the diagnosis of obstructive sleep apnea and determine the severity of the condition. The patient will be instructed on proper preparation for the sleep study and provided with scheduling information. Results will be reviewed at a follow-up visit to discuss further management options.

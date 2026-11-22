@@ -1,0 +1,16 @@
+PULSE OXIMETRY REPORT
+Date: 2026-08-04
+Patient: pt-O-A3-02 (68-year-old male)
+Author: Treating physician, pulmonology (office oximetry)
+
+Resting Pulse Oximetry Report
+
+Study performed: Resting pulse oximetry while breathing room air, measured at rest.
+
+Clinical indication: The test was ordered by the patient's treating physician.
+
+Procedure: The study was performed in the office by the treating physician.
+
+Results: The patient's oxygen saturation 89% with a heart rate of 76 beats per minute.
+
+Interpretation: The resting pulse oximetry measurement while breathing room air demonstrates hypoxemia. The oxygen saturation of 89% at rest is below the expected range and indicates impaired oxygenation status in this patient.

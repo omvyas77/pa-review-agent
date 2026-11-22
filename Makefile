@@ -12,11 +12,11 @@ export AWS_REGION := us-east-1
 export AWS_DEFAULT_REGION := us-east-1
 endif
 
-.PHONY: help setup check lint format test data cases eval-replay eval-live report api ui cost \
-        synth diff destroy
+.PHONY: help setup check lint format test data warehouse cases cases-estimate eval-replay \
+        eval-live report api ui cost synth diff destroy
 
 help:
-	@echo "setup check lint format test data cases eval-replay eval-live report api ui cost synth diff destroy"
+	@echo "setup check lint format test data warehouse cases cases-estimate eval-replay eval-live report api ui cost synth diff destroy"
 
 setup:
 	uv sync
@@ -43,10 +43,24 @@ test:
 # Synthetic patients (needs Java 17+), then FHIR -> Parquet. Same seed, same checksums.
 data:
 	./scripts/synthea_generate.sh
-	$(UV_RUN) python -m pa_agent.data.flatten data/raw/synthea/fhir data/warehouse
+	$(MAKE) warehouse
+
+# FHIR -> Parquet only: the Synthea population plus the generated test-case charts.
+warehouse:
+	$(UV_RUN) python -m pa_agent.data.flatten data/raw/synthea/fhir data/warehouse \
+		--cases data/cases/generated
+
+# The 70 labeled cases. Prints the cost estimate and asks before any model call; a rerun only
+# generates missing or stale notes (usually none, so it is free). Then reloads the warehouse.
+cases:
+	$(UV_RUN) python -m pa_agent.casegen.build generate
+	$(MAKE) warehouse
+
+cases-estimate:
+	$(UV_RUN) python -m pa_agent.casegen.build estimate
 
 # Targets below are wired as the project grows. Until then they fail loudly instead of
 # pretending to succeed.
-cases eval-replay eval-live report api ui cost synth diff destroy:
+eval-replay eval-live report api ui cost synth diff destroy:
 	@echo "make $@: not implemented yet" >&2
 	@exit 1

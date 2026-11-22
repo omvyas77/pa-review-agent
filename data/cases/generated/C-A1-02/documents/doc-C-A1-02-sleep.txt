@@ -1,0 +1,24 @@
+SLEEP STUDY REPORT
+Date: 2026-08-16
+Patient: pt-C-A1-02 (61-year-old female)
+Author: Interpreting sleep physician, sleep center home testing program
+
+Study Type and Indication:
+
+A Type III home sleep apnea test was performed as a diagnostic study on 2026-08-16. The study was ordered due to suspected obstructive sleep apnea, with clinical presentation including snoring and witnessed apneas.
+
+Technical Summary:
+
+The recording demonstrated adequate signal quality and sufficient recording time for diagnostic interpretation.
+
+Results:
+
+Analysis of the recorded data revealed an AHI 18 events/hour.
+
+Impression:
+
+Moderate obstructive sleep apnea.
+
+Recommendation:
+
+Clinical correlation by the treating physician is recommended to determine appropriate management.

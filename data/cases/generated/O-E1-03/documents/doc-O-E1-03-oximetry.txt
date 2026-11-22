@@ -1,0 +1,14 @@
+PULSE OXIMETRY REPORT
+Date: 2026-08-28
+Patient: pt-O-E1-03 (50-year-old male)
+Author: Treating physician, pulmonology (office oximetry)
+
+Pulse Oximetry Report:
+
+Resting pulse oximetry was performed in the office by the treating physician. The test was ordered by the patient's treating physician.
+
+Method: The patient was measured at rest while breathing room air.
+
+Results: The oxygen saturation 88% was recorded. Heart rate was 94 beats per minute.
+
+Interpretation: The findings demonstrate hypoxemia. The result is not normal.

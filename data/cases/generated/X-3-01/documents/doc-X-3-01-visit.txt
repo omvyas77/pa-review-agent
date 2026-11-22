@@ -1,0 +1,24 @@
+CLINIC VISIT NOTE
+Date: 2026-06-02
+Patient: pt-X-3-01 (36-year-old female)
+Author: Treating physician, internal medicine
+
+Chief Complaint:
+
+Clinical evaluation for suspected obstructive sleep apnea.
+
+History of Present Illness:
+
+The patient is a 36-year-old female presenting for evaluation of suspected obstructive sleep apnea. She reports loud habitual snoring and has experienced pauses in breathing during sleep, which have been witnessed by a household member. The patient reports excessive daytime sleepiness. She denies other acute complaints at this time.
+
+Physical Examination:
+
+General: The patient's body habitus was assessed. Neck examination revealed no acute abnormalities. Upper airway examination was performed and showed no acute findings.
+
+Assessment:
+
+Suspected obstructive sleep apnea based on clinical presentation of snoring, witnessed apneic episodes, and excessive daytime sleepiness.
+
+Plan:
+
+A diagnostic sleep test has been ordered to further evaluate for obstructive sleep apnea and determine the severity of sleep-disordered breathing. The patient has been counseled regarding the importance of completing this study and will be contacted with scheduling information.

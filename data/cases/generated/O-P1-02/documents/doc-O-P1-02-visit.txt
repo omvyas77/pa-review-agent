@@ -1,0 +1,28 @@
+CLINIC VISIT NOTE
+Date: 2026-04-09
+Patient: pt-O-P1-02 (60-year-old female)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Evaluation for home oxygen therapy.
+
+History of Present Illness:
+
+The patient is a 60-year-old female presenting for evaluation of chronic obstructive pulmonary disease with shortness of breath on exertion. The patient reports progressive dyspnea that limits her functional capacity during physical activity. She seeks assessment for initiation of home oxygen therapy to improve her exercise tolerance and quality of life.
+
+Past Medical History:
+
+The patient has chronic obstructive pulmonary disease and pulmonary hypertension.
+
+Physical Examination:
+
+Pulmonary examination reveals diminished breath sounds bilaterally. Cardiovascular examination documents the presence of pulmonary hypertension. General appearance shows a patient in mild respiratory distress with exertion.
+
+Assessment:
+
+The patient presents with chronic obstructive pulmonary disease complicated by pulmonary hypertension. Her symptoms of shortness of breath on exertion warrant evaluation for home oxygen therapy to support her functional status and exercise capacity.
+
+Plan:
+
+The treating physician recommends initiation of home oxygen therapy based on the patient's clinical presentation and symptomatic shortness of breath on exertion. The patient will be referred for home oxygen setup and initiation. Follow-up appointment will be scheduled to assess tolerance and response to therapy. The patient will be counseled on proper use and safety precautions related to home oxygen therapy.

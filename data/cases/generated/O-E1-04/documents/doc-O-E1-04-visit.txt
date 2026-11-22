@@ -1,0 +1,24 @@
+CLINIC VISIT NOTE
+Date: 2026-08-23
+Patient: pt-O-E1-04 (74-year-old female)
+Author: Treating physician, pulmonology
+
+Chief Complaint:
+
+Shortness of breath on exertion.
+
+History of Present Illness:
+
+The patient is a 74-year-old female presenting for evaluation and management of chronic obstructive pulmonary disease. She reports experiencing shortness of breath with exertion. The treating physician has determined that evaluation for home oxygen therapy is warranted at this time.
+
+Physical Examination:
+
+General examination performed. Lungs auscultated. Findings consistent with chronic obstructive pulmonary disease.
+
+Assessment:
+
+Chronic obstructive pulmonary disease with dyspnea on exertion.
+
+Plan:
+
+The treating physician has ordered resting pulse oximetry at rest on room air to be performed at the hospital laboratory. Results will be reported separately. Based on the findings from this testing, further recommendations regarding home oxygen therapy will be made. The patient will follow up with the treating physician after the laboratory testing is completed to discuss the results and next steps in her treatment plan.

@@ -1,0 +1,396 @@
+{
+  "resourceType": "Bundle",
+  "id": "pas-request-O-R4-02",
+  "type": "collection",
+  "timestamp": "2026-04-16T12:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "https://example.org/fhir/Claim/claim-O-R4-02",
+      "resource": {
+        "resourceType": "Claim",
+        "id": "claim-O-R4-02",
+        "identifier": [
+          {
+            "system": "urn:pa-agent:case",
+            "value": "O-R4-02"
+          }
+        ],
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+              "code": "professional"
+            }
+          ]
+        },
+        "use": "preauthorization",
+        "patient": {
+          "reference": "Patient/pt-O-R4-02"
+        },
+        "created": "2026-04-16",
+        "insurer": {
+          "reference": "Organization/org-health-plan"
+        },
+        "provider": {
+          "reference": "Organization/org-hospital"
+        },
+        "priority": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+              "code": "normal"
+            }
+          ]
+        },
+        "careTeam": [
+          {
+            "sequence": 1,
+            "provider": {
+              "reference": "Practitioner/prac-O-R4-02"
+            }
+          }
+        ],
+        "insurance": [
+          {
+            "sequence": 1,
+            "focal": true,
+            "coverage": {
+              "reference": "Coverage/cov-O-R4-02"
+            }
+          }
+        ],
+        "diagnosis": [
+          {
+            "sequence": 1,
+            "diagnosisCodeableConcept": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                  "code": "J44.9",
+                  "display": "Chronic obstructive pulmonary disease, unspecified"
+                }
+              ]
+            }
+          }
+        ],
+        "supportingInfo": [
+          {
+            "sequence": 1,
+            "category": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/claiminformationcategory",
+                  "code": "info"
+                }
+              ]
+            },
+            "valueReference": {
+              "reference": "DocumentReference/doc-O-R4-02-abg"
+            }
+          },
+          {
+            "sequence": 2,
+            "category": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/claiminformationcategory",
+                  "code": "info"
+                }
+              ]
+            },
+            "valueReference": {
+              "reference": "DocumentReference/doc-O-R4-02-discharge"
+            }
+          },
+          {
+            "sequence": 3,
+            "category": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/claiminformationcategory",
+                  "code": "info"
+                }
+              ]
+            },
+            "valueReference": {
+              "reference": "Observation/obs-O-R4-02-po2"
+            }
+          }
+        ],
+        "item": [
+          {
+            "sequence": 1,
+            "productOrService": {
+              "coding": [
+                {
+                  "system": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+                  "code": "E1390"
+                }
+              ]
+            },
+            "quantity": {
+              "value": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Patient/pt-O-R4-02",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pt-O-R4-02",
+        "identifier": [
+          {
+            "system": "urn:pa-agent:case-patient",
+            "value": "pt-O-R4-02"
+          }
+        ],
+        "name": [
+          {
+            "text": "Synthetic Patient O-R4-02"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1955-11-13",
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+            "extension": [
+              {
+                "url": "text",
+                "valueString": "White"
+              }
+            ]
+          },
+          {
+            "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+            "extension": [
+              {
+                "url": "text",
+                "valueString": "Not Hispanic or Latino"
+              }
+            ]
+          }
+        ],
+        "address": [
+          {
+            "state": "MA"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Coverage/cov-O-R4-02",
+      "resource": {
+        "resourceType": "Coverage",
+        "id": "cov-O-R4-02",
+        "status": "active",
+        "type": {
+          "text": "Medicare Advantage"
+        },
+        "beneficiary": {
+          "reference": "Patient/pt-O-R4-02"
+        },
+        "payor": [
+          {
+            "reference": "Organization/org-health-plan",
+            "display": "Synthetic Health Plan (Medicare Advantage)"
+          }
+        ],
+        "period": {
+          "start": "2026-01-01"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/org-health-plan",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-health-plan",
+        "name": "Synthetic Health Plan (Medicare Advantage)"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Organization/org-hospital",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org-hospital",
+        "name": "Synthetic Community Hospital"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Practitioner/prac-O-R4-02",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "prac-O-R4-02",
+        "name": [
+          {
+            "text": "Treating physician (synthetic)"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/DocumentReference/doc-O-R4-02-abg",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "doc-O-R4-02-abg",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "11502-2",
+              "display": "Laboratory report"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-O-R4-02"
+        },
+        "date": "2026-04-08T12:00:00Z",
+        "author": [
+          {
+            "reference": "Organization/org-hospital",
+            "display": "Hospital clinical laboratory"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain; charset=utf-8",
+              "data": "QVJURVJJQUwgQkxPT0QgR0FTIFJFUE9SVApEYXRlOiAyMDI2LTA0LTA4ClBhdGllbnQ6IHB0LU8tUjQtMDIgKDcwLXllYXItb2xkIGZlbWFsZSkKQXV0aG9yOiBIb3NwaXRhbCBjbGluaWNhbCBsYWJvcmF0b3J5CgpTcGVjaW1lbiBDb2xsZWN0aW9uIGFuZCBBbmFseXNpczoKCkFuIGFydGVyaWFsIGJsb29kIGdhcyBzYW1wbGUgd2FzIGRyYXduIGF0IHJlc3Qgd2hpbGUgdGhlIHBhdGllbnQgYnJlYXRoZWQgcm9vbSBhaXIuIFRoZSBzcGVjaW1lbiB3YXMgb2J0YWluZWQgZHVyaW5nIHRoZSBpbnBhdGllbnQgc3RheSBhbmQgYW5hbHl6ZWQgYnkgdGhlIGhvc3BpdGFsIGNsaW5pY2FsIGxhYm9yYXRvcnkuIFRoZSB0ZXN0IHdhcyBvcmRlcmVkIGJ5IHRoZSBwYXRpZW50J3MgdHJlYXRpbmcgcGh5c2ljaWFuLgoKUmVzdWx0czoKCnBIOiA3LjM4ClBhQ08yOiAzNyBtbSBIZwpQYU8yOiA1MiBtbSBIZwpCaWNhcmJvbmF0ZTogMjUgbUVxL0wKCkludGVycHJldGF0aW9uOgoKVGhlIGFydGVyaWFsIGJsb29kIGdhcyBkZW1vbnN0cmF0ZXMgaHlwb3hlbWlhIHdoaWxlIGJyZWF0aGluZyByb29tIGFpciBhdCByZXN0LiBUaGUgcEggb2YgNy4zOCBpcyB3aXRoaW4gdGhlIG5vcm1hbCByYW5nZS4gVGhlIFBhQ08yIG9mIDM3IG1tIEhnIGlzIHdpdGhpbiB0aGUgbm9ybWFsIHJhbmdlLiBUaGUgYmljYXJib25hdGUgb2YgMjUgbUVxL0wgaXMgd2l0aGluIHRoZSBub3JtYWwgcmFuZ2UuIFRoZSBQYU8yIDUyIG1tIEhnIGluZGljYXRlcyBpbXBhaXJlZCBveHlnZW5hdGlvbiBhdCByZXN0IG9uIHJvb20gYWlyIHdpdGggYW4gRmlPMiBvZiAyMSUuCg=="
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/enc-O-R4-02-inpatient"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/DocumentReference/doc-O-R4-02-discharge",
+      "resource": {
+        "resourceType": "DocumentReference",
+        "id": "doc-O-R4-02-discharge",
+        "status": "current",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "18842-5",
+              "display": "Discharge summary"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-O-R4-02"
+        },
+        "date": "2026-04-14T12:00:00Z",
+        "author": [
+          {
+            "reference": "Practitioner/prac-O-R4-02",
+            "display": "Attending hospitalist (treating physician)"
+          }
+        ],
+        "content": [
+          {
+            "attachment": {
+              "contentType": "text/plain; charset=utf-8",
+              "data": "SE9TUElUQUwgRElTQ0hBUkdFIFNVTU1BUlkKRGF0ZTogMjAyNi0wNC0xNApQYXRpZW50OiBwdC1PLVI0LTAyICg3MC15ZWFyLW9sZCBmZW1hbGUpCkF1dGhvcjogQXR0ZW5kaW5nIGhvc3BpdGFsaXN0ICh0cmVhdGluZyBwaHlzaWNpYW4pCgpIT1NQSVRBTCBESVNDSEFSR0UgU1VNTUFSWQoKVGhlIHBhdGllbnQgd2FzIGFkbWl0dGVkIG9uIDIwMjYtMDQtMDcgZm9yIGFuIGV4YWNlcmJhdGlvbiBvZiBjaHJvbmljIG9ic3RydWN0aXZlIHB1bG1vbmFyeSBkaXNlYXNlLiBUaGUgcGF0aWVudCdzIGNvbmRpdGlvbiBpbXByb3ZlZCB3aXRoIGhvc3BpdGFsIHRyZWF0bWVudCBhbmQgd2FzIGRpc2NoYXJnZWQgb24gMjAyNi0wNC0xNC4KCkhvc3BpdGFsIENvdXJzZToKClRoZSBwYXRpZW50IHJlY2VpdmVkIHRyZWF0bWVudCBkdXJpbmcgdGhlIGhvc3BpdGFsaXphdGlvbiBmb3IgdGhlIGFjdXRlIGV4YWNlcmJhdGlvbiBvZiBjaHJvbmljIG9ic3RydWN0aXZlIHB1bG1vbmFyeSBkaXNlYXNlLiBDbGluaWNhbCByZXNwb25zZSB0byB0aGVyYXB5IHdhcyBmYXZvcmFibGUsIGFuZCB0aGUgcGF0aWVudCBkZW1vbnN0cmF0ZWQgaW1wcm92ZW1lbnQgaW4gcmVzcGlyYXRvcnkgc3RhdHVzIGFuZCBleGVyY2lzZSB0b2xlcmFuY2UgcHJpb3IgdG8gZGlzY2hhcmdlLgoKQW4gYXJ0ZXJpYWwgYmxvb2QgZ2FzIGF0IHJlc3Qgb24gcm9vbSBhaXIgd2FzIG9idGFpbmVkIG9uIDIwMjYtMDQtMDguIFJlc3VsdHMgb2YgdGhpcyBzdHVkeSBhcmUgcmVwb3J0ZWQgc2VwYXJhdGVseS4KClBoeXNpY2FsIEV4YW1pbmF0aW9uIGF0IERpc2NoYXJnZToKClRoZSBwYXRpZW50IHdhcyBhbGVydCBhbmQgb3JpZW50ZWQuIEx1bmdzIGRlbW9uc3RyYXRlZCBjbGVhciBhaXIgbW92ZW1lbnQgYmlsYXRlcmFsbHkgd2l0aG91dCBhY3V0ZSBkaXN0cmVzcy4KCkRpc2NoYXJnZSBQbGFuOgoKVGhlIHRyZWF0aW5nIHBoeXNpY2lhbiBvcmRlcnMgaG9tZSBveHlnZW4gZm9yIHRoZSBwYXRpZW50LiBUaGUgcGF0aWVudCBpcyB0byBmb2xsb3cgdXAgd2l0aCB0aGUgcHJpbWFyeSBjYXJlIHBoeXNpY2lhbiBhbmQgcHVsbW9ub2xvZ3kgYXMgc2NoZWR1bGVkLiBUaGUgcGF0aWVudCBpcyBpbnN0cnVjdGVkIG9uIGFwcHJvcHJpYXRlIHVzZSBvZiBwcmVzY3JpYmVkIG1lZGljYXRpb25zIGFuZCB0byBzZWVrIGltbWVkaWF0ZSBjYXJlIGZvciBhbnkgd29yc2VuaW5nIHJlc3BpcmF0b3J5IHN5bXB0b21zLCBpbmNyZWFzZWQgc2hvcnRuZXNzIG9mIGJyZWF0aCwgb3IgY2hlc3QgZGlzY29tZm9ydC4KClRoZSBwYXRpZW50IGlzIGRpc2NoYXJnZWQgdG8gaG9tZSBpbiBzdGFibGUgY29uZGl0aW9uLgo="
+            }
+          }
+        ],
+        "context": {
+          "encounter": [
+            {
+              "reference": "Encounter/enc-O-R4-02-inpatient"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Observation/obs-O-R4-02-po2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-O-R4-02-po2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2703-7",
+              "display": "Oxygen [Partial pressure] in Arterial blood"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/pt-O-R4-02"
+        },
+        "effectiveDateTime": "2026-04-08T10:00:00Z",
+        "valueQuantity": {
+          "value": 52.0,
+          "unit": "mm Hg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        },
+        "performer": [
+          {
+            "reference": "Organization/org-hospital",
+            "type": "Organization"
+          }
+        ],
+        "encounter": {
+          "reference": "Encounter/enc-O-R4-02-inpatient"
+        }
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Encounter/enc-O-R4-02-inpatient",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "enc-O-R4-02-inpatient",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "urn:pa-agent:local",
+                "code": "inpatient",
+                "display": "Hospital admission"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/pt-O-R4-02"
+        },
+        "period": {
+          "start": "2026-04-07T08:00:00Z",
+          "end": "2026-04-14T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

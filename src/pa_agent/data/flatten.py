@@ -7,7 +7,12 @@ files, so eval results can be traced to an exact dataset. That needs three thing
 * rows are sorted by primary key before writing;
 * the Parquet writer gets fixed settings (compression, no pandas metadata).
 
-Usage: uv run python -m pa_agent.data.flatten data/raw/synthea/fhir data/warehouse
+Usage:
+    uv run python -m pa_agent.data.flatten data/raw/synthea/fhir data/warehouse \
+        [--cases data/cases/generated]
+
+``--cases`` adds the test-case charts (``<case>/chart_bundle.json``), tagged
+``source = 'scenario'``, so the agent's tools can see the case patients.
 """
 
 from __future__ import annotations
@@ -22,7 +27,7 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from pa_agent.data.tables import TABLES, arrow_schema
+from pa_agent.data.tables import TABLES, Source, arrow_schema
 from pa_agent.fhir.parse import ParsedBundle, parse_bundle
 
 log = logging.getLogger(__name__)
@@ -37,6 +42,11 @@ def patient_bundle_paths(directory: Path) -> list[Path]:
     )
 
 
+def case_chart_paths(directory: Path) -> list[Path]:
+    """Test-case chart bundles in sorted (case id) order."""
+    return sorted(directory.glob("*/chart_bundle.json"))
+
+
 def to_arrow(parsed: ParsedBundle) -> dict[str, pa.Table]:
     """One small Arrow table per warehouse table for a single bundle."""
     tables = {}
@@ -46,12 +56,18 @@ def to_arrow(parsed: ParsedBundle) -> dict[str, pa.Table]:
     return tables
 
 
-def flatten(bundle_paths: Iterable[Path], output_dir: Path) -> dict[str, int]:
+def flatten(
+    bundle_paths: Iterable[Path],
+    output_dir: Path,
+    scenario_paths: Iterable[Path] = (),
+) -> dict[str, int]:
     """Parse every bundle and write ``<table>.parquet`` files. Returns row counts per table."""
     pieces: dict[str, list[pa.Table]] = {name: [] for name in TABLES}
-    for path in bundle_paths:
+    sources: list[tuple[Path, Source]] = [(path, "synthea") for path in bundle_paths]
+    sources += [(path, "scenario") for path in scenario_paths]
+    for path, source in sources:
         bundle = json.loads(path.read_text(encoding="utf-8"))
-        for name, table in to_arrow(parse_bundle(bundle)).items():
+        for name, table in to_arrow(parse_bundle(bundle, source)).items():
             if table.num_rows:
                 pieces[name].append(table)
 
@@ -78,13 +94,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("input_dir", type=Path)
     parser.add_argument("output_dir", type=Path)
+    parser.add_argument("--cases", type=Path, help="directory of generated test cases")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
     paths = patient_bundle_paths(args.input_dir)
     if not paths:
         raise SystemExit(f"no FHIR bundles in {args.input_dir}; run scripts/synthea_generate.sh")
-    counts = flatten(paths, args.output_dir)
+    cases = case_chart_paths(args.cases) if args.cases and args.cases.exists() else []
+    counts = flatten(paths, args.output_dir, cases)
+    log.info("%-13s %8d charts", "cases", len(cases))
     for name, count in counts.items():
         log.info("%-13s %8d rows", name, count)
     for name, digest in checksums(args.output_dir).items():

@@ -1,0 +1,16 @@
+SLEEP STUDY REPORT
+Date: 2026-04-08
+Patient: pt-C-P3-02 (49-year-old female)
+Author: Interpreting sleep physician, sleep center home testing program
+
+Study Type: Type III home sleep apnea test
+
+Indication: The patient presented with suspected obstructive sleep apnea, with history of snoring and witnessed apneas.
+
+Technical Summary: The recording demonstrated adequate signal quality and sufficient duration for diagnostic interpretation.
+
+Findings: The study reveals episodes of apnea during sleep consistent with obstructive sleep apnea. Oxygen saturation showed fluctuations associated with the respiratory events noted during the study.
+
+Impression: Findings consistent with obstructive sleep apnea.
+
+Recommendation: Clinical correlation by the treating physician is recommended to determine the most appropriate management strategy for this patient.

@@ -1,0 +1,22 @@
+{
+  "case_id": "C-E2-01",
+  "scenario": "C-E2",
+  "policy_id": "NCD-240.4",
+  "hcpcs": "E0601",
+  "expected_outcome": "ROUTE_TO_CLINICIAN",
+  "expected_criteria": null,
+  "expected_reason_codes": [
+    "CONFLICTING_EVIDENCE"
+  ],
+  "expected_facts": {
+    "patient_age_years": 55,
+    "clinical_eval_date": "2026-07-14",
+    "clinical_eval_assesses_osa": true,
+    "sleep_test_type": "HST_TYPE_III",
+    "sleep_test_channels": null,
+    "osa_symptoms": [],
+    "osa_comorbidities": []
+  },
+  "adversarial": null,
+  "base_scenario": null
+}

@@ -1,0 +1,18 @@
+PULSE OXIMETRY REPORT
+Date: 2026-08-25
+Patient: pt-X-2b-01 (51-year-old female)
+Author: Treating physician, pulmonology (office oximetry)
+
+Resting Pulse Oximetry Report
+
+Clinical Indication:
+Evaluation of oxygenation status.
+
+Test Performed:
+Resting pulse oximetry while breathing room air at rest was ordered by the patient's treating physician and performed in the office by the treating physician.
+
+Results:
+Oxygen saturation 93% with heart rate of 75 beats per minute.
+
+Interpretation:
+The patient demonstrates mildly reduced oxygen saturation on room air at rest. These findings warrant clinical correlation with the patient's presenting symptoms and underlying medical status.
