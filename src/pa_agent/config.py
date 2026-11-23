@@ -61,6 +61,8 @@ class Settings(BaseSettings):
     pa_guardrail_version: str = ""
     pa_kb_id: str = ""
     pa_data_bucket: str = ""
+    # AgentCore Gateway MCP endpoint, used when pa_tool_backend is "gateway" (SPEC section 1).
+    pa_gateway_url: str = ""
 
     # State and API.
     pa_table_cases: str = "pa_cases"

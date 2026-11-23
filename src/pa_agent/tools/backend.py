@@ -1,8 +1,9 @@
-"""The tool contract (SPEC section 6): one protocol, a local and (Phase 5) a Gateway backend.
+"""The tool contract (SPEC section 6): one protocol, a local and a Gateway backend.
 
 The agent only ever talks to a ``ToolBackend``. Locally it is ``LocalToolBackend`` over DuckDB;
 deployed, it is an MCP client for AgentCore Gateway, whose Lambda calls the same DuckDB code.
 Every return value is a typed model, so both backends must produce exactly the same shapes.
+The Gateway backend lives in ``tools.gateway`` and its Lambdas in ``runtime.tool_lambdas``.
 
 Additions to SPEC section 6 approved by the owner on 2026-11-21: ``get_observations`` rows carry
 ``encounter_id``, and ``get_encounters`` is a new read-only tool. Code needs them to compute
@@ -85,7 +86,8 @@ class RecordDecisionArgs(_Out):
     """
 
     case_id: str
-    policy_id: str | None
+    # Optional: the AgentCore Gateway tool schema omits it when null (Cedar has no null type).
+    policy_id: str | None = None
     decision: str
     all_criteria_met: bool
     unverified_facts: int = Field(ge=0)

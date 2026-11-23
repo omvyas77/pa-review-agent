@@ -398,18 +398,16 @@ def tool_result_message(tool_use_id: str, payload: Any, error: bool = False) -> 
 
 
 def make_bedrock_client(settings: Settings) -> ConverseClient:
-    """A ``bedrock-runtime`` client for local runs (profile and region from settings).
+    """A ``bedrock-runtime`` client (the local profile if present, else the role's credentials).
 
     Imported lazily so that importing this module never needs AWS configuration.
     """
-    import boto3
-    from botocore.config import Config
+    from pa_agent.aws import client as aws_client
 
-    config = Config(
+    converse: ConverseClient = aws_client(
+        settings,
+        "bedrock-runtime",
         retries={"mode": "adaptive", "total_max_attempts": 10},
-        connect_timeout=5,
         read_timeout=90,
     )
-    session = boto3.Session(profile_name=settings.aws_profile, region_name=settings.aws_region)
-    client: ConverseClient = session.client("bedrock-runtime", config=config)
-    return client
+    return converse
