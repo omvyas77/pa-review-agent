@@ -6,6 +6,9 @@ Context values (``cdk.json``, ``~/.cdk.json`` or ``-c key=value``):
   put it in ``~/.cdk.json`` or pass ``-c budgetEmail=...``. Synthesis stops without it, so a
   budget can never exist without a recipient.
 * ``policyMode``: ``LOG_ONLY`` or ``ENFORCE`` for the AgentCore Policy engine (``cdk.json``).
+* ``agentTracing``: ``true`` sends the runtime's traces to X-Ray. It needs CloudWatch
+  Transaction Search turned on for the account first (``docs/AWS_SETUP.md`` section 5), so it is
+  ``false`` in ``cdk.json``.
 
 Before synthesis, two local folders are rebuilt, both reproducibly, so their asset hashes
 only change when their inputs do:
@@ -37,6 +40,8 @@ def main() -> None:
             '({"context": {"budgetEmail": "you@example.com"}}) or pass -c budgetEmail=...'
         )
     policy_mode = app.node.try_get_context("policyMode") or "LOG_ONLY"
+    # Context values given with -c arrive as strings, values from cdk.json as JSON booleans.
+    tracing = str(app.node.try_get_context("agentTracing")).lower() == "true"
     # The account comes from the credentials the CDK CLI runs with; the region is fixed.
     env = Environment(account=os.environ.get("CDK_DEFAULT_ACCOUNT"), region=REGION)
     build_app(
@@ -46,6 +51,7 @@ def main() -> None:
         policy_mode=policy_mode,
         warehouse_dir=build_case_warehouse(),
         bundle_dir=build_bundle(),
+        tracing=tracing,
     )
     app.synth()
 

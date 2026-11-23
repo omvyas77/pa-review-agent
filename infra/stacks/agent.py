@@ -145,6 +145,7 @@ class AgentStack(Stack):
         guardrail_version: str,
         policy_mode: str,
         bundle_dir: Path,
+        tracing: bool = False,
         **kwargs: Any,
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
@@ -237,7 +238,11 @@ class AgentStack(Stack):
             lifecycle_configuration=agentcore.LifecycleConfiguration(
                 idle_runtime_session_timeout=Duration.minutes(5), max_lifetime=Duration.hours(1)
             ),
-            tracing_enabled=True,
+            # X-Ray traces need CloudWatch Transaction Search, an account-wide setting
+            # (UpdateTraceSegmentDestination). The first deploy failed without it, so traces are
+            # a `cdk.json` switch (`agentTracing`), off until the owner enables that setting.
+            # Metrics and logs work either way.
+            tracing_enabled=tracing,
         )
         # Create the runtime only after every Cedar policy is accepted. On the first deploy a
         # rejected policy failed the stack while the runtime was still CREATING, and AgentCore
@@ -276,6 +281,7 @@ class AgentStack(Stack):
         CfnOutput(self, "GatewayUrl", value=self.gateway.gateway_url or "")
         CfnOutput(self, "GatewayId", value=self.gateway.gateway_id)
         CfnOutput(self, "PolicyMode", value=policy_mode)
+        CfnOutput(self, "Tracing", value="on" if tracing else "off")
 
     def _metric_filters(self) -> None:
         """Dashboard metrics from the agent's own JSON log lines (``case_finished``, ...).

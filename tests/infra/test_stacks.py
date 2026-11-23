@@ -47,7 +47,9 @@ def fake_bundle(folder: Path) -> Path:
     return folder
 
 
-def synth(warehouse: Path, tmp: Path, policy_mode: str = "LOG_ONLY") -> dict[str, Stack]:
+def synth(
+    warehouse: Path, tmp: Path, policy_mode: str = "LOG_ONLY", tracing: bool = False
+) -> dict[str, Stack]:
     app = App(outdir=str(tmp / "cdk.out"))
     return build_app(
         app,
@@ -56,6 +58,7 @@ def synth(warehouse: Path, tmp: Path, policy_mode: str = "LOG_ONLY") -> dict[str
         policy_mode=policy_mode,
         warehouse_dir=warehouse,
         bundle_dir=fake_bundle(tmp / "bundle"),
+        tracing=tracing,
     )
 
 
@@ -307,6 +310,16 @@ def test_enforce_mode_comes_from_context(case_warehouse_dir: Path, tmp_path: Pat
         "AWS::BedrockAgentCore::Gateway",
         {"PolicyEngineConfiguration": Match.object_like({"Mode": "ENFORCE"})},
     )
+
+
+def test_tracing_is_off_unless_switched_on(
+    stacks: dict[str, Template], case_warehouse_dir: Path, tmp_path: Path
+) -> None:
+    """X-Ray delivery needs CloudWatch Transaction Search, an account setting (first deploy)."""
+    assert not resources(stacks["PaAgent"], "AWS::Logs::Delivery")
+    assert not resources(stacks["PaAgent"], "AWS::XRay::ResourcePolicy")
+    traced = Template.from_stack(synth(case_warehouse_dir, tmp_path, tracing=True)["PaAgent"])
+    assert resources(traced, "AWS::Logs::Delivery")
 
 
 def test_an_unknown_policy_mode_is_refused(case_warehouse_dir: Path, tmp_path: Path) -> None:

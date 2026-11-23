@@ -24,6 +24,7 @@ def build_app(
     policy_mode: str,
     warehouse_dir: Path,
     bundle_dir: Path,
+    tracing: bool = False,
 ) -> dict[str, Stack]:
     """Add every stack to ``app``; the CDK entry point and the tests both call this."""
     data = DataStack(app, "PaData", env=env, warehouse_dir=warehouse_dir)
@@ -52,6 +53,7 @@ def build_app(
         guardrail_version=guardrail.guardrail_version,
         policy_mode=policy_mode,
         bundle_dir=bundle_dir,
+        tracing=tracing,
     )
     observability = ObservabilityStack(
         app,

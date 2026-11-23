@@ -325,10 +325,13 @@ download the wheels.
    aws logout --profile pa-deploy
    ```
 
-**Optional: traces in the CloudWatch GenAI observability console.** The runtime sends X-Ray
-traces (`tracingEnabled`). Showing them as AgentCore spans needs CloudWatch Transaction Search,
-an account-level setting: CloudWatch > Settings > *Transaction Search* > Enable. Skip it if the
-organization doesn't allow it; the dashboard doesn't depend on it.
+**Optional: AgentCore traces.** Tracing is off (`"agentTracing": false` in `infra/cdk.json`):
+sending the runtime's traces to X-Ray needs CloudWatch **Transaction Search**, an account-wide
+setting, and the first deploy failed without it. Metrics, logs, the dashboard and the alarms
+don't need it. To turn traces on later (an account setting change, so it's your call; the
+organization may not allow it): CloudWatch console > Settings > *Transaction Search* > Enable,
+then set `"agentTracing": true` in `infra/cdk.json` and run
+`cd infra && cdk deploy PaAgent --profile pa-deploy`.
 
 **Tear down:** `make destroy` (asks per stack). Everything is deleted, including buckets and
 tables: all data is synthetic and rebuilt from git.
