@@ -13,76 +13,56 @@ prints its name at the end of the `Arn`).
 
 ## 1. A deploy profile only you can use, and read access for `pa-dev`
 
-### 1a. A deploy user you sign in as through the browser (`aws login`, no MFA needed)
+### 1a. Deploy with your own console sign-in (`aws login`)
 
-Why: `pa-dev`'s access keys live on this laptop, where Claude Code runs, and they can't deploy.
-Deploy credentials should exist only after *you* sign in. `aws login` (AWS CLI 2.32 or later;
-this laptop has 2.38) opens the AWS sign-in page in your browser and saves short-lived
-credentials for one profile: they rotate every 15 minutes and expire within 12 hours. The
-deploy user has a console password and **no access keys**, so no long-lived admin credential is
-ever written to disk. `.claude/settings.json` also denies `cdk deploy` and `cdk destroy`.
+**What this account allows (checked 2026-11-22).** This AWS account is a member of an AWS
+Organization that someone else runs, and you open the console through a federated role,
+`AccountFullAccessRole`, not as an IAM user. The organization's service control policy (SCP)
+explicitly denies giving IAM users a console password (`iam:CreateLoginProfile`), and the console
+offered no MFA option. So the two usual designs, a role guarded by MFA and a deploy user with a
+console password, are both impossible here. (Earlier versions of this runbook tried both.)
 
-(The first version of this runbook used an MFA-guarded role. The console offered no MFA option,
-so that design was dropped on 2026-11-22. A role without the MFA condition would let `pa-dev`'s
-keys deploy, which is exactly what this setup avoids.)
+**The setup.** `aws login` (AWS CLI 2.32 or later; this laptop has 2.38) opens the AWS sign-in
+page in your browser. Once you sign in the way you normally open the console, it saves
+short-lived credentials for that same role in one CLI profile. They rotate every 15 minutes and
+expire within 12 hours. No IAM user, password or access key is created, and `pa-dev`'s keys
+still can't deploy. `.claude/settings.json` also denies `cdk deploy` and `cdk destroy`.
 
-1. Sign in to the console as an administrator (the identity you used to create `PA_DEV_USER`),
-   region **us-east-1**.
-2. If you created a `pa-deploy` role or a `pa-dev-assume-deploy` policy while following the
-   earlier version, delete both: IAM > Roles > `pa-deploy` > Delete, and IAM > Users >
-   `PA_DEV_USER` > Permissions > `pa-dev-assume-deploy` > Remove. If you created a user
-   literally named `PA_DEV_USER`, delete it too (IAM > Users > tick it > Delete user).
-3. IAM > Users > **Create user**:
-   - User name `pa-deployer`.
-   - If the page shows **Provide user access to the AWS Management Console**, tick it > *I want
-     to create an IAM user* > *Custom password*. Many accounts no longer show this checkbox;
-     then skip it and turn console access on in the last bullet.
-   - Next > *Attach policies directly* > **AdministratorAccess** > Next > **Create user**.
-     (CDK bootstrap and deploy create IAM roles, buckets, tables and more; narrow this after
-     Phase 5 if you like. If you do, also attach `SignInLocalDevelopmentAccess`, which
-     `aws login` needs; AdministratorAccess already includes it.)
-   - Do **not** create access keys for this user.
-   - Console access, if you couldn't tick it above: IAM > Users > `pa-deployer` > **Security
-     credentials** tab > *Console sign-in* > **Enable console access** > Enable > *Custom
-     password* > Apply. Keep the password in your password manager.
-
-     If your console shows no *Console sign-in* section, set the password from **CloudShell**
-     instead (the `>_` icon in the console's top bar; it runs as you, the administrator):
-
-     ```bash
-     read -s -p "Password for pa-deployer: " PW; echo; aws iam create-login-profile --user-name pa-deployer --password "$PW" --no-password-reset-required; unset PW
-     ```
-
-     `read -s` keeps the password off the screen and out of the shell history. A
-     `LoginProfile` block in the output means it worked; any error names what blocked it.
-4. In your terminal, give the new profile its region (this writes to `~/.aws/config`):
+1. Clean up the earlier attempts, whichever exist (IAM > Users, IAM > Roles):
+   - the user `pa-deployer`: it has AdministratorAccess and no way to sign in, so it is an
+     unused admin identity;
+   - a user literally named `PA_DEV_USER` (that was a placeholder, never a name to create);
+   - the role `pa-deploy`, and the inline policy `pa-dev-assume-deploy` on your `pa-dev` user.
+2. Give the new profile its region (this writes to `~/.aws/config`):
 
    ```bash
    aws configure set region us-east-1 --profile pa-deploy
    ```
 
-5. Sign in:
+3. Sign in:
 
    ```bash
    aws login --profile pa-deploy
    ```
 
-   A browser tab opens. Sign in as the **IAM user** `pa-deployer` (account ID, user name,
-   password), not as root and not as `PA_DEV_USER`. If the page offers a session you're already
-   signed in to, choose to sign in with a different identity. No browser? Add `--remote` and
-   follow the printed link.
+   A browser tab opens on the AWS sign-in page. Sign in the way you open the console; if you're
+   already in the console, the page may offer that session, so pick it. No browser? Add
+   `--remote` and follow the printed link.
 
-6. Check who you are:
+4. Check who you are:
 
    ```bash
    aws sts get-caller-identity --profile pa-deploy
    ```
 
-   The `Arn` must end in `user/pa-deployer`. If it ends in `:root` or names another user, run
-   `aws logout --profile pa-deploy` and sign in again.
+   The `Arn` should contain `assumed-role/AccountFullAccessRole/`. If `aws login` is refused
+   instead (the SCP may block it as well), keep the error and note how you reach the console
+   (for example through an access-portal page): that decides the next short-lived option. Don't
+   fall back to long-lived admin access keys.
 
-7. Bootstrap CDK once. This creates the `CDKToolkit` stack: an S3 bucket, an ECR repository, IAM
-   roles and an SSM parameter, with storage costing cents a month.
+5. Bootstrap CDK once. This creates the `CDKToolkit` stack: an S3 bucket, an ECR repository, IAM
+   roles and an SSM parameter, with storage costing cents a month. The SCP may block some of it;
+   the error names the denied action.
 
    ```bash
    cdk bootstrap aws://ACCOUNT_ID/us-east-1 --profile pa-deploy
@@ -98,7 +78,7 @@ keys deploy, which is exactly what this setup avoids.)
    region = us-east-1
    ```
 
-8. When you've finished deploying, sign out:
+6. When you've finished deploying, sign out:
 
    ```bash
    aws logout --profile pa-deploy
@@ -107,9 +87,8 @@ keys deploy, which is exactly what this setup avoids.)
 **What this doesn't cover.** While you're signed in (up to 12 hours), any program running as you
 on this laptop could use the `pa-deploy` profile, Claude Code included. The deny rules and
 CLAUDE.md invariant 7 forbid deploys without your OK, but the habit that closes the gap is
-signing out after each deploy. MFA would add a second factor to the sign-in itself. If the
-option appears later (IAM > Users > `pa-deployer` > Security credentials > Assign MFA device),
-turn it on; nothing else here changes.
+signing out after each deploy. Whatever protects your normal console sign-in (the organization's
+MFA, if it has one) protects this sign-in too.
 
 ### 1b. Read-only access for `pa-dev` (so Claude Code can run `make diff`)
 
@@ -177,7 +156,13 @@ directly (no subscription to confirm); the budget's *Alerts* tab shows each thre
 
 ## 3. Check whether your credits cover Claude on Bedrock
 
-As an administrator (the `pa-dev` user can't read billing):
+**First, who holds the bill.** This account is a member of someone else's AWS Organization
+(section 1a). In a member account, credits and the bill usually sit with the organization's
+management account, so the pages below may be empty or denied for you. If they are, ask that
+organization's administrator two things: do the credits cover Claude on Bedrock (sold through AWS
+Marketplace), and is there a spending limit or budget on this account already?
+
+Otherwise, signed in to the console (the `pa-dev` user can't read billing):
 
 1. **Billing and Cost Management > Credits.** For each credit, open it and note the remaining
    amount, the expiry date and **Applicable products**. Check that Amazon Bedrock is included and
@@ -214,6 +199,8 @@ throttled. Phase 7's grid is about 500 runs (about 3,000 model calls).
    "Sequential batch evaluation of about 500 short requests (about 10,000 tokens each) against
    Claude Haiku 4.5 through global cross-region inference; current limits throttle at about 10
    requests per minute."
+5. If the request itself is refused with "explicit deny in a service control policy", the
+   organization's administrator has to raise the quota or allow the request.
 
 CLI equivalent (with the deploy profile; quota codes differ per account, so list them first):
 
