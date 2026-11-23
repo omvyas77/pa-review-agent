@@ -14,14 +14,10 @@ dependencies = [
     "httpx>=0.28.1",
     "langgraph>=1.2.24",
     "mangum>=0.22.0",
-    "matplotlib>=3.11.2",
-    "pandas>=3.1.1",
-    "plotly>=7.1.0",
     "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.3",
     "pyyaml>=6.0.3",
-    "streamlit>=1.67.0",
     "tenacity>=9.2.1",
     "uvicorn>=0.54.0",
 ]
@@ -73,9 +69,10 @@ source = ["pa_agent"]
 exclude_also = ["if TYPE_CHECKING:"]
 
 [tool.uv]
-# The CDK libraries are installed by default too, so `make check` (and CI) can synthesize and
-# test the stacks. Container images install neither group (`uv sync --no-default-groups`).
-default-groups = ["dev", "infra"]
+# Every group is installed by default (laptop and CI), so `make check` can synthesize and test the
+# stacks and build reports. Container images install none of them (`uv sync --no-default-groups`):
+# the agent and the tool Lambdas never import the CDK, UI or report libraries.
+default-groups = ["dev", "infra", "ui", "reports"]
 
 [dependency-groups]
 dev = [
@@ -87,6 +84,16 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
     "types-pyyaml>=6.0.12.20261113",
+]
+# The Streamlit review console (Phase 6 builds it with --group ui).
+ui = [
+    "plotly>=7.1.0",
+    "streamlit>=1.67.0",
+]
+# Eval report charts (pa_agent.evals.report).
+reports = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
 ]
 infra = [
     "aws-cdk-lib>=2.277.0",

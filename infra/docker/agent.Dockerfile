@@ -12,15 +12,17 @@ ENV UV_COMPILE_BYTECODE=1 \
 
 WORKDIR /app
 # Dependencies first, so a source-only change reuses this layer. --no-default-groups leaves out
-# dev tools and the CDK libraries: only the runtime dependencies from uv.lock go in.
+# dev tools, the CDK libraries and the UI and report libraries: only the runtime dependencies
+# from uv.lock go in. uv's download cache lives in a BuildKit cache mount, outside the image:
+# left in the layer it added 615 MB that every deploy had to upload (see docs/PROGRESS.md).
 COPY pyproject.toml uv.lock README.md ./
-RUN uv sync --frozen --no-default-groups --no-install-project
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-default-groups --no-install-project
 
 # The project itself, plus the files it reads at runtime (model prices, policies, NCD text).
 COPY src ./src
 COPY config ./config
 COPY data/policies ./data/policies
-RUN uv sync --frozen --no-default-groups
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-default-groups
 
 ENV PATH="/app/.venv/bin:$PATH"
 RUN useradd --uid 10001 --no-create-home agent

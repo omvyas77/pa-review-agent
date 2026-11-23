@@ -9,12 +9,13 @@ ENV UV_COMPILE_BYTECODE=1 \
     UV_PROJECT_ENVIRONMENT=/opt/venv
 
 WORKDIR /opt/app
+# Runtime dependencies only (--no-default-groups); uv's cache stays in a BuildKit cache mount.
 COPY pyproject.toml uv.lock README.md ./
-RUN uv sync --frozen --no-default-groups --no-install-project
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-default-groups --no-install-project
 COPY src ./src
 COPY config ./config
 COPY data/policies ./data/policies
-RUN uv sync --frozen --no-default-groups
+RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-default-groups
 
 # The Lambda runtime starts its own Python 3.12; point it at the venv's packages and our code.
 ENV PYTHONPATH="/opt/venv/lib/python3.12/site-packages:/opt/app/src"

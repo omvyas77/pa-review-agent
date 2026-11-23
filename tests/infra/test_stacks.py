@@ -7,6 +7,7 @@ can't quietly widen a role, drop encryption or loosen the Cedar rules.
 from __future__ import annotations
 
 import json
+import tomllib
 from itertools import product
 from pathlib import Path
 from typing import Any
@@ -19,7 +20,14 @@ from pa_agent.tools.backend import RecordDecisionArgs
 from pa_agent.tools.guard import record_decision_problems
 from stacks import build_app
 from stacks.agent import cedar_policies
-from stacks.common import AGENT_MODEL_ID, READ_ACTIONS, RECORD_ACTION, TAG_KEY, TAG_VALUE
+from stacks.common import (
+    AGENT_MODEL_ID,
+    READ_ACTIONS,
+    RECORD_ACTION,
+    REPO_ROOT,
+    TAG_KEY,
+    TAG_VALUE,
+)
 from stacks.guardrail import config_hash
 from tests.aws_fakes import cedar_allows
 
@@ -422,3 +430,31 @@ def test_alarms_email_the_owner(stacks: dict[str, Template]) -> None:
         "AWS::SNS::Subscription", {"Protocol": "email", "Endpoint": EMAIL}
     )
     template.resource_count_is("AWS::CloudWatch::Dashboard", 1)
+
+
+# --- container images -------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("dockerfile", ["agent.Dockerfile", "tools.Dockerfile"])
+def test_images_install_runtime_dependencies_only_and_no_uv_cache(dockerfile: str) -> None:
+    """Every `uv sync` keeps uv's cache in a BuildKit mount and skips the dependency groups.
+
+    Without the mount, uv's download cache (615 MB) was baked into the dependency layer, and
+    that oversized layer is what kept failing to upload to ECR on the first deploy.
+    """
+    text = (REPO_ROOT / "infra" / "docker" / dockerfile).read_text(encoding="utf-8")
+    syncs = [line for line in text.splitlines() if "uv sync" in line and line.startswith("RUN")]
+    assert len(syncs) == 2
+    for line in syncs:
+        assert line.startswith("RUN --mount=type=cache,target=/root/.cache/uv ")
+        assert "--no-default-groups" in line and "--frozen" in line
+
+
+def test_ui_and_report_libraries_are_not_runtime_dependencies() -> None:
+    project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    runtime = " ".join(project["project"]["dependencies"])
+    for library in ("streamlit", "plotly", "matplotlib", "pandas"):
+        assert library not in runtime
+    groups = project["dependency-groups"]
+    assert {"streamlit", "plotly"} <= {d.split(">")[0] for d in groups["ui"]}
+    assert set(project["tool"]["uv"]["default-groups"]) == {"dev", "infra", "ui", "reports"}
