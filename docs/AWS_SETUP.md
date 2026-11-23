@@ -245,3 +245,92 @@ aws service-quotas get-service-quota --service-code bedrock --quota-code L-E5084
 
 Approval can take from minutes to a few days, and new accounts are sometimes granted less than
 asked. Once granted, raise `RPM` for `make eval-live` (Makefile) accordingly.
+
+---
+
+## 5. Deploy the Phase 5 stacks (owner only)
+
+Claude Code never deploys (`.claude/settings.json` denies `cdk deploy`). These are the exact
+commands, in order. Docker Desktop must be running: `cdk deploy` builds two linux/arm64 images
+(the agent, about 460 MB compressed, and the tool Lambdas, about 600 MB).
+
+**What gets created:** 71 resources in seven stacks (`PaData`, `PaKnowledge`, `PaGuardrail`,
+`PaState`, `PaTools`, `PaAgent`, `PaObservability`), all tagged `project=pa-review-agent`.
+`make diff` lists them. The budget e-mail comes from `~/.cdk.json`, as in section 2.
+
+1. Sign in and check who you are (the `Arn` should contain `assumed-role/AccountFullAccessRole/`):
+
+   ```bash
+   aws login --profile pa-deploy
+   ```
+
+   ```bash
+   aws sts get-caller-identity --profile pa-deploy
+   ```
+
+2. Deploy everything, with the AgentCore Policy engine in **log-only** mode (`infra/cdk.json`
+   says `"policyMode": "LOG_ONLY"`). CDK shows the IAM changes and asks before it applies them.
+   The first deploy takes about 15 to 25 minutes, mostly image builds and uploads.
+
+   ```bash
+   cd infra && cdk deploy --all --profile pa-deploy
+   ```
+
+   If CDK can't load the `aws login` credentials, use the `pa-deploy-cdk` helper profile from
+   section 1a step 5.
+
+3. Ingest the policy text into the Knowledge Base (one ingestion job, under $0.01):
+
+   ```bash
+   uv run python scripts/kb_sync.py --profile pa-deploy
+   ```
+
+   It prints the job's statistics (2 documents) and three passages for a test query.
+
+4. Run the smoke test in log-only mode (three live cases on Claude Haiku 4.5, about $0.08):
+
+   ```bash
+   uv run python scripts/smoke_test.py --profile pa-deploy
+   ```
+
+   Expect `5/5 checks passed`, including "Gateway let it through (log-only); the code guard
+   refused it (POLICY_BLOCKED)". Paste the output (it contains no secrets) back to Claude Code.
+
+5. Switch the Policy engine to **enforce**: change `"policyMode"` in `infra/cdk.json` to
+   `"ENFORCE"` (or ask Claude Code to make and commit that change), then redeploy only the agent
+   stack and run the smoke test again:
+
+   ```bash
+   cd infra && cdk deploy PaAgent --profile pa-deploy
+   ```
+
+   ```bash
+   uv run python scripts/smoke_test.py --profile pa-deploy
+   ```
+
+   Expect `5/5`, now with "refused at the Gateway; the Lambda never ran (no audit event)".
+
+6. Confirm the alert e-mails: open the **AWS Notification - Subscription Confirmation** e-mail
+   from SNS and click *Confirm subscription* (alarm e-mails); then open **Billing and Cost
+   Management > Budgets > pa-review-agent-monthly > Alerts** and check the four thresholds
+   (25%, 50%, 100% actual, 100% forecasted) and your address. Budgets e-mails you directly; there
+   is nothing to confirm for it.
+
+7. Sign out:
+
+   ```bash
+   aws logout --profile pa-deploy
+   ```
+
+**Optional: traces in the CloudWatch GenAI observability console.** The runtime sends X-Ray
+traces (`tracingEnabled`). Showing them as AgentCore spans needs CloudWatch Transaction Search,
+an account-level setting: CloudWatch > Settings > *Transaction Search* > Enable. Skip it if the
+organization doesn't allow it; the dashboard doesn't depend on it.
+
+**Tear down:** `make destroy` (asks per stack). Everything is deleted, including buckets and
+tables: all data is synthetic and rebuilt from git.
+
+**If a deploy fails**, keep the first `CREATE_FAILED` event (CloudFormation console > stack >
+Events) and give it to Claude Code. The likeliest places, because the docs don't settle them,
+are the Cedar validation (`FAIL_ON_ANY_FINDINGS`) and X-Ray delivery under the organization's
+policies.

@@ -38,6 +38,29 @@ flowchart LR
 Any failure (a timeout, a throttled model call, a bad model answer) routes the case to a clinician
 with `PROCESSING_ERROR`. A failure can never produce an approval.
 
+### On AWS
+
+```mermaid
+flowchart LR
+    C[InvokeAgentRuntime] --> RT["AgentCore Runtime<br/>LangGraph agent (arm64)"]
+    RT -->|Converse| M[Claude Haiku 4.5]
+    RT -->|Retrieve| KB["Bedrock Knowledge Base<br/>S3 Vectors"]
+    RT -->|ApplyGuardrail| G[Bedrock Guardrails]
+    RT -->|"MCP, SigV4"| GW["AgentCore Gateway<br/>IAM auth"]
+    GW --> POL{"AgentCore Policy<br/>(Cedar)"}
+    POL --> T["tools Lambda<br/>DuckDB over S3 Parquet"]
+    POL --> REC["record Lambda<br/>code guard"]
+    REC --> DDB[("DynamoDB<br/>pa_cases, pa_audit")]
+```
+
+The same rule is enforced twice for `record_decision`: Cedar at the Gateway (no `DENY`; `APPROVE`
+only when every criterion is met with zero unverified facts) and the same check in code inside
+the Lambda. The CDK app in `infra/` builds seven stacks (data, knowledge base, guardrail, state,
+tools, agent, observability with a dashboard, alarms and a budget). Tests replay recorded cases
+through a fake Gateway that runs the real Lambda code, so the deployed tool path is shown to give
+the model byte-identical tool results. `make synth` and `make diff` run without deploying;
+`docs/AWS_SETUP.md` section 5 is the deploy runbook.
+
 ## Results (v1, synthetic test set)
 
 70 labeled cases, Claude Haiku 4.5 on Amazon Bedrock. Rates show the Wilson 95% interval.
@@ -171,6 +194,9 @@ src/pa_agent/
   evals/        runner, metrics, baselines, citation judge, report
   casegen/      synthetic case generator
   fhir/         FHIR parsing and PAS-style request/response
+  runtime/      CLI, AgentCore Runtime entry point, tool Lambdas, post-deploy checks
+infra/          CDK app (seven stacks) and the two Dockerfiles
+scripts/        kb_sync.py and smoke_test.py (run by the owner after deploy)
 data/policies/  NCD text, policies as JSON, CMS reason codes
 data/cases/     the 70 labeled cases
 tests/replays/  recorded model calls for every case (CI runs on these)
