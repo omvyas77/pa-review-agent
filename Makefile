@@ -8,8 +8,8 @@ UV_RUN := uv run --frozen --offline
 # another project can't leak in. CI sets CI=true and uses role credentials instead of a profile.
 ifndef CI
 export AWS_PROFILE := pa-dev
-export AWS_REGION := us-east-1
-export AWS_DEFAULT_REGION := us-east-1
+export AWS_REGION := us-east-2
+export AWS_DEFAULT_REGION := us-east-2
 endif
 
 .PHONY: help setup check lint format test data warehouse cases cases-estimate eval-replay \

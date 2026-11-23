@@ -35,7 +35,7 @@ def test_package_imports() -> None:
 def test_settings_defaults(clean_env: pytest.MonkeyPatch) -> None:
     settings = Settings(_env_file=None)
     assert settings.aws_profile == "pa-dev"
-    assert settings.aws_region == "us-east-1"
+    assert settings.aws_region == "us-east-2"
     assert settings.pa_model_default == "haiku"
     assert settings.pa_llm_mode == "live"
     assert settings.pa_max_tool_calls == 12

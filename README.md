@@ -139,7 +139,7 @@ make eval-rules     # the rules-only baseline on all 70 cases
 make report         # markdown report + charts for the latest run in results/
 ```
 
-With AWS credentials for Amazon Bedrock (profile `pa-dev`, region `us-east-1`), live runs print
+With AWS credentials for Amazon Bedrock (profile `pa-dev`, region `us-east-2`), live runs print
 a cost estimate and ask before spending anything:
 
 ```bash

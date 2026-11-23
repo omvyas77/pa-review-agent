@@ -35,7 +35,9 @@ class Settings(BaseSettings):
 
     # AWS. The profile is for local runs only; CI and Lambda use role credentials.
     aws_profile: str = "pa-dev"
-    aws_region: str = "us-east-1"
+    # us-east-2: the account's AWS Organization denies nearly every regional service outside it
+    # (owner decision 2026-11-22; see docs/PROGRESS.md). Bedrock prices are the same as us-east-1.
+    aws_region: str = "us-east-2"
 
     # Models: aliases into config/models.yaml, not raw Bedrock ids.
     pa_model_default: str = "haiku"

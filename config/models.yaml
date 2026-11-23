@@ -1,5 +1,7 @@
-# USD per million tokens, Bedrock on-demand, us-east-1, global cross-region inference profiles.
-# Source: AWS Price List API (AmazonBedrockFoundationModels, us-east-1), read 2026-11-20.
+# USD per million tokens, Bedrock on-demand, global cross-region inference profiles.
+# Source: AWS Price List API (AmazonBedrockFoundationModels; AmazonBedrock for Nova), read for
+# us-east-1 on 2026-11-20 and for us-east-2, the project's region since 2026-11-22: every price
+# below is the same in both regions.
 # Regional (us.) profiles cost 10% more. Re-check before the model-choice experiments.
 # cache_write: prompt-cache writes cost 25% more than plain input tokens (Bedrock user guide,
 # "Prompt caching"), so cache_write = 1.25 x input. Added 2026-11-21 (owner OK, Phase 3).

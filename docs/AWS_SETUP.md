@@ -4,6 +4,9 @@ Four one-time steps the owner runs before the AWS stacks are built. Claude Code 
 `pa-dev` profile, which can call Bedrock and read, never deploy.
 **Never paste keys, passwords or account ids into a chat.**
 
+**Region: us-east-2.** The account's AWS Organization denies nearly every regional service outside
+us-east-2 (checked 2026-11-22), so everything below uses it.
+
 Placeholders (replace them; never create anything with these names): `ACCOUNT_ID` (12 digits:
 top-right menu in the console), `PA_DEV_USER` (your **existing** IAM user behind the `pa-dev`
 profile, the one with the active access key; `aws sts get-caller-identity --profile pa-dev`
@@ -36,7 +39,7 @@ still can't deploy. `.claude/settings.json` also denies `cdk deploy` and `cdk de
 2. Give the new profile its region (this writes to `~/.aws/config`):
 
    ```bash
-   aws configure set region us-east-1 --profile pa-deploy
+   aws configure set region us-east-2 --profile pa-deploy
    ```
 
 3. Sign in:
@@ -71,7 +74,7 @@ still can't deploy. `.claude/settings.json` also denies `cdk deploy` and `cdk de
    the error names the denied action.
 
    ```bash
-   cdk bootstrap aws://ACCOUNT_ID/us-east-1 --profile pa-deploy
+   cdk bootstrap aws://ACCOUNT_ID/us-east-2 --profile pa-deploy
    ```
 
    If CDK says it can't load credentials for the profile (an older CDK that doesn't read
@@ -81,7 +84,7 @@ still can't deploy. `.claude/settings.json` also denies `cdk deploy` and `cdk de
    ```ini
    [profile pa-deploy-cdk]
    credential_process = aws configure export-credentials --profile pa-deploy --format process
-   region = us-east-1
+   region = us-east-2
    ```
 
 6. When you've finished deploying, sign out:
@@ -115,13 +118,13 @@ IAM > Users > `PA_DEV_USER` > Add permissions > **Create inline policy** > JSON,
       "Sid": "ReadBootstrapVersion",
       "Effect": "Allow",
       "Action": "ssm:GetParameter",
-      "Resource": "arn:aws:ssm:us-east-1:ACCOUNT_ID:parameter/cdk-bootstrap/*"
+      "Resource": "arn:aws:ssm:us-east-2:ACCOUNT_ID:parameter/cdk-bootstrap/*"
     },
     {
       "Sid": "CdkLookups",
       "Effect": "Allow",
       "Action": "sts:AssumeRole",
-      "Resource": "arn:aws:iam::ACCOUNT_ID:role/cdk-hnb659fds-lookup-role-ACCOUNT_ID-us-east-1"
+      "Resource": "arn:aws:iam::ACCOUNT_ID:role/cdk-hnb659fds-lookup-role-ACCOUNT_ID-us-east-2"
     },
     {
       "Sid": "ReadQuotas",
@@ -192,14 +195,24 @@ case). Tell Claude Code the result so it can tick the box in `docs/PROGRESS.md`.
 Live evals now run one case at a time at about 10 to 12 model calls a minute; faster runs were
 throttled. Phase 7's grid is about 500 runs (about 3,000 model calls).
 
-1. Console, region **us-east-1** > **Service Quotas** > AWS services > **Amazon Bedrock**.
-2. Search `Claude Haiku 4.5`. The agent calls a **global cross-region inference profile**, so
-   pick the quotas whose names say *global cross-region* (or *cross-region*) model inference:
-   one for **requests per minute**, one for **tokens per minute**. Note the current value.
-3. Select each > **Request increase at account level**. Suggested values:
-   - Claude Haiku 4.5: 60 requests per minute, 500,000 tokens per minute.
-   - Claude Sonnet 4.6 (Phase 7 comparison): 30 requests per minute, 300,000 tokens per minute.
-   - Amazon Nova Pro (the judge; `us.` cross-region profile): 60 requests per minute.
+Bedrock quotas are per region, and the project calls Bedrock from **us-east-2** since 2026-11-22.
+The us-east-2 values, read 2026-11-22 with `pa-deploy`:
+
+| Quota (per minute) | Current | Adjustable |
+|---|---|---|
+| Global cross-region requests, Claude Haiku 4.5 | 10 | yes |
+| Global cross-region tokens, Claude Haiku 4.5 | 5,000,000 | yes |
+| Global cross-region requests, Claude Sonnet 4.6 | 10 | yes |
+| Global cross-region tokens, Claude Sonnet 4.6 | 6,000,000 | yes |
+| Cross-region requests, Amazon Nova Pro (the judge) | 25 | no |
+
+So the limit that bites is **10 requests per minute**, the same rate the us-east-1 runs hit. The
+token quotas are already far above what the evals use (about 10,000 tokens per call).
+
+1. Console, region **us-east-2** > **Service Quotas** > AWS services > **Amazon Bedrock**.
+2. Search `Global cross-region model inference requests per minute for Anthropic Claude Haiku 4.5`.
+3. Select it > **Request increase at account level** > **60**. Do the same for Claude Sonnet 4.6
+   with **30** (for the Phase 7 comparison). No token-quota or Nova Pro request is needed.
 4. If a quota shows *Adjustable: No*, open **Support Center > Create case > Service limit
    increase > Amazon Bedrock** and ask for the same values. A plain justification works:
    "Sequential batch evaluation of about 500 short requests (about 10,000 tokens each) against
@@ -211,11 +224,11 @@ throttled. Phase 7's grid is about 500 runs (about 3,000 model calls).
 CLI equivalent (with the deploy profile; quota codes differ per account, so list them first):
 
 ```bash
-aws service-quotas list-service-quotas --service-code bedrock --region us-east-1 --profile pa-deploy --query "Quotas[?contains(QuotaName, 'Claude Haiku 4.5')].[QuotaName,QuotaCode,Value,Adjustable]" --output table
+aws service-quotas list-service-quotas --service-code bedrock --region us-east-2 --profile pa-deploy --query "Quotas[?contains(QuotaName, 'Global cross-region model inference requests per minute for Anthropic Claude')].[QuotaName,QuotaCode,Value]" --output table
 ```
 
 ```bash
-aws service-quotas request-service-quota-increase --service-code bedrock --quota-code QUOTA_CODE --desired-value 60 --region us-east-1 --profile pa-deploy
+aws service-quotas request-service-quota-increase --service-code bedrock --quota-code QUOTA_CODE --desired-value 60 --region us-east-2 --profile pa-deploy
 ```
 
 Approval can take from minutes to a few days, and new accounts are sometimes granted less than
