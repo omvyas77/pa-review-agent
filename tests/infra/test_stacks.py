@@ -341,6 +341,14 @@ def test_cedar_policies_are_validated_after_the_targets_exist(stacks: dict[str, 
         assert targets <= set(policy["DependsOn"])
 
 
+def test_the_runtime_waits_for_every_cedar_policy(stacks: dict[str, Template]) -> None:
+    """A rejected policy must fail the stack before the runtime starts creating (clean rollback)."""
+    template = stacks["PaAgent"]
+    policies = set(resources(template, "AWS::BedrockAgentCore::Policy"))
+    runtime = next(iter(resources(template, "AWS::BedrockAgentCore::Runtime").values()))
+    assert policies <= set(runtime.get("DependsOn", []))
+
+
 def test_cedar_text_says_what_the_build_plan_asks() -> None:
     policies = {name: cedar for name, (_, cedar) in cedar_policies("arn:gw").items()}
     for action in READ_ACTIONS:
@@ -350,6 +358,10 @@ def test_cedar_text_says_what_the_build_plan_asks() -> None:
     assert '"DENY"' not in permit  # nothing permits the agent to deny
     assert "context.input.all_criteria_met == true" in permit
     assert "context.input.unverified_facts == 0" in permit
+    # Every policy, forbids included, is scoped to IAM callers: an unscoped forbid also covers
+    # OAuthUser, and AgentCore rejects it as "Overly Restrictive" (first deploy, 2026-11-22).
+    for name, cedar in policies.items():
+        assert "principal is AgentCore::IamEntity" in cedar, name
     assert policies["forbid_deny"].startswith("forbid(")
     assert 'context.input.decision == "DENY"' in policies["forbid_deny"]
     assert "context.input.unverified_facts > 0" in policies["forbid_unsupported_approve"]

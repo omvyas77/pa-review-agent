@@ -83,6 +83,13 @@ def cedar_policies(gateway_arn: str) -> dict[str, tuple[str, str]]:
     forbids repeat what the permit already leaves out, on purpose: a broader permit added later
     still could not let the agent deny or approve on unmet or unverified criteria.
 
+    Every policy names ``principal is AgentCore::IamEntity``, the forbids included. The Gateway
+    uses IAM inbound auth, so no other principal type can call it. A forbid with an unscoped
+    ``principal`` also covers ``AgentCore::OAuthUser``, for whom nothing is permitted, and
+    AgentCore's validation (``FAIL_ON_ANY_FINDINGS``) rejects it as "Overly Restrictive: will deny
+    every request" for that principal (first deploy, 2026-11-22). If the Gateway ever moves to
+    OAuth, these policies must name that principal type too.
+
     ``context.input`` holds the tool's arguments, typed from the Gateway tool schema:
     ``all_criteria_met`` is a Cedar Bool, ``unverified_facts`` a Long (CLAUDE.md invariants 1-3).
     """
@@ -108,13 +115,15 @@ def cedar_policies(gateway_arn: str) -> dict[str, tuple[str, str]]:
             "   context.input.unverified_facts == 0)\n};",
         ),
         "forbid_deny": (
-            "Nothing may record DENY through the gateway: only a clinician denies.",
-            f"forbid(\n  principal,\n  action == {record},\n  resource == {gateway}\n) when {{\n"
+            "No IAM caller may record DENY through the gateway: only a clinician denies.",
+            f"forbid(\n  principal is AgentCore::IamEntity,\n  action == {record},\n"
+            f"  resource == {gateway}\n) when {{\n"
             '  context.input.decision == "DENY"\n};',
         ),
         "forbid_unsupported_approve": (
-            "Nothing may record APPROVE with an unmet criterion or an unverified fact.",
-            f"forbid(\n  principal,\n  action == {record},\n  resource == {gateway}\n) when {{\n"
+            "No IAM caller may record APPROVE with an unmet criterion or an unverified fact.",
+            f"forbid(\n  principal is AgentCore::IamEntity,\n  action == {record},\n"
+            f"  resource == {gateway}\n) when {{\n"
             '  context.input.decision == "APPROVE" &&\n'
             "  (context.input.all_criteria_met == false || context.input.unverified_facts > 0)\n};",
         ),
@@ -187,6 +196,7 @@ class AgentStack(Stack):
                 tool_schema=agentcore.ToolSchema.from_inline([tool_definition(RECORD_TOOL)]),
             ),
         ]
+        policies: list[agentcore.Policy] = []
         for name, (description, cedar) in cedar_policies(self.gateway.gateway_arn).items():
             policy = engine.add_policy(
                 name,
@@ -199,6 +209,7 @@ class AgentStack(Stack):
             )
             for target in targets:
                 policy.node.add_dependency(target)
+            policies.append(policy)
 
         # --- Runtime --------------------------------------------------------------------------
         self.runtime = agentcore.Runtime(
@@ -228,6 +239,10 @@ class AgentStack(Stack):
             ),
             tracing_enabled=True,
         )
+        # Create the runtime only after every Cedar policy is accepted. On the first deploy a
+        # rejected policy failed the stack while the runtime was still CREATING, and AgentCore
+        # refused to delete it mid-creation (409), leaving the stack in ROLLBACK_FAILED.
+        self.runtime.node.add_dependency(*policies)
         role = self.runtime.role
         self.gateway.grant_invoke(role)
         role.add_to_principal_policy(
