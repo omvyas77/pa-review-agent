@@ -274,3 +274,30 @@ def test_publish_bundle_needs_a_synthesized_zip_asset(tmp_path: Path) -> None:
     manifest.write_text(json.dumps({"files": {}}))
     with pytest.raises(ValueError, match="make synth"):
         bundle_asset(manifest)
+
+
+def test_an_expired_login_says_how_to_sign_in_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    import subprocess
+
+    import boto3
+    from botocore.exceptions import MissingDependencyException
+
+    from pa_agent.runtime.deployed import owner_session
+
+    class FakeSession:
+        def __init__(self, **kwargs: Any) -> None:
+            pass
+
+        def get_credentials(self) -> Any:
+            raise MissingDependencyException(msg="needs botocore[crt]")
+
+    def run(command: list[str], **kwargs: Any) -> Any:
+        raise subprocess.CalledProcessError(
+            255, command, stderr="Your session has expired. Please reauthenticate.\n"
+        )
+
+    monkeypatch.setattr(boto3, "Session", FakeSession)
+    with pytest.raises(RuntimeError) as caught:
+        owner_session("pa-deploy", "us-east-2", run=run)
+    assert "Your session has expired" in str(caught.value)
+    assert "aws login --profile pa-deploy" in str(caught.value)

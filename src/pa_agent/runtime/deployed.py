@@ -82,7 +82,15 @@ def owner_session(
         "--format",
         "process",
     ]
-    result = run(command, check=True, capture_output=True, text=True)
+    try:
+        result = run(command, check=True, capture_output=True, text=True)
+    except subprocess.CalledProcessError as error:
+        # stderr carries the CLI's reason (usually an expired `aws login` session), never keys.
+        reason = (error.stderr or "").strip() or f"exit status {error.returncode}"
+        raise RuntimeError(
+            f"could not read credentials for profile {profile!r}: {reason}\n"
+            f"Sign in again with: aws login --profile {profile}"
+        ) from error
     keys = json.loads(result.stdout)
     return boto3.Session(
         aws_access_key_id=keys["AccessKeyId"],
