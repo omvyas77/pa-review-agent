@@ -14,10 +14,8 @@ from __future__ import annotations
 import argparse
 import sys
 
-import boto3
-
 from pa_agent.retrieval import BedrockKbRetriever
-from pa_agent.runtime.deployed import stack_outputs, sync_knowledge_base, to_json
+from pa_agent.runtime.deployed import owner_session, stack_outputs, sync_knowledge_base, to_json
 
 REGION = "us-east-2"
 
@@ -26,7 +24,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--profile", default=None, help="AWS profile (the owner's pa-deploy)")
     args = parser.parse_args()
-    session = boto3.Session(profile_name=args.profile, region_name=REGION)
+    session = owner_session(args.profile, REGION)
     outputs = stack_outputs(session.client("cloudformation"), "PaKnowledge")
     kb_id, source_id = outputs["KnowledgeBaseId"], outputs["DataSourceId"]
     print(f"Knowledge base {kb_id}, data source {source_id}: ingesting...")

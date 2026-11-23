@@ -22,7 +22,6 @@ import sys
 import uuid
 from datetime import UTC, datetime
 
-import boto3
 import httpx
 from boto3.dynamodb.conditions import Key
 from botocore.config import Config
@@ -35,6 +34,7 @@ from pa_agent.runtime.deployed import (
     check_tools,
     check_violation,
     invoke_case,
+    owner_session,
     report,
     stack_outputs,
     violation_args,
@@ -49,7 +49,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--profile", default=None, help="AWS profile (the owner's pa-deploy)")
     args = parser.parse_args()
-    session = boto3.Session(profile_name=args.profile, region_name=REGION)
+    session = owner_session(args.profile, REGION)
     cloudformation = session.client("cloudformation")
     agent_out = stack_outputs(cloudformation, "PaAgent")
     state_out = stack_outputs(cloudformation, "PaState")

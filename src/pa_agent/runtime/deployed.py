@@ -20,6 +20,7 @@ The smoke test (BUILD_PLAN Phase 5, task 9):
 from __future__ import annotations
 
 import json
+import subprocess
 import time
 from collections.abc import Callable, Mapping
 from typing import Any
@@ -46,6 +47,47 @@ def stack_outputs(cloudformation: Any, stack_name: str) -> dict[str, str]:
     """A stack's CloudFormation outputs as ``{OutputKey: OutputValue}``."""
     (stack,) = cloudformation.describe_stacks(StackName=stack_name)["Stacks"]
     return {o["OutputKey"]: o["OutputValue"] for o in stack.get("Outputs", [])}
+
+
+def owner_session(
+    profile: str | None,
+    region: str,
+    run: Callable[..., Any] = subprocess.run,
+) -> Any:
+    """A boto3 session for the owner's ``aws login`` profile (``pa-deploy``).
+
+    botocore can read ``aws login`` credentials only with the optional ``awscrt`` package
+    (``botocore[crt]``), which this project doesn't install. The AWS CLI reads them itself, so
+    without ``awscrt`` the short-lived keys come from ``aws configure export-credentials``. They
+    stay in this process's memory: never printed, logged or written to disk.
+    """
+    import boto3
+    from botocore.exceptions import MissingDependencyException
+
+    session = boto3.Session(profile_name=profile, region_name=region)
+    try:
+        session.get_credentials()
+        return session
+    except MissingDependencyException:
+        if not profile:
+            raise
+    command = [
+        "aws",
+        "configure",
+        "export-credentials",
+        "--profile",
+        profile,
+        "--format",
+        "process",
+    ]
+    result = run(command, check=True, capture_output=True, text=True)
+    keys = json.loads(result.stdout)
+    return boto3.Session(
+        aws_access_key_id=keys["AccessKeyId"],
+        aws_secret_access_key=keys["SecretAccessKey"],
+        aws_session_token=keys.get("SessionToken"),
+        region_name=region,
+    )
 
 
 # --- Knowledge Base ingestion -----------------------------------------------------------------

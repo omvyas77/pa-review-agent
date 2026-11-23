@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 from typing import Any
 
 import pytest
@@ -153,3 +154,42 @@ def test_the_mcp_endpoint_is_derived_from_the_gateway_url() -> None:
     base = "https://gw.gateway.bedrock-agentcore.us-east-2.amazonaws.com"
     assert mcp_endpoint(base) == f"{base}/mcp"
     assert mcp_endpoint(f"{base}/mcp/") == f"{base}/mcp"
+
+
+def test_owner_session_falls_back_to_the_cli_for_aws_login_credentials(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import boto3
+    from botocore.exceptions import MissingDependencyException
+
+    from pa_agent.runtime.deployed import owner_session
+
+    made: list[dict[str, Any]] = []
+
+    class FakeSession:
+        def __init__(self, **kwargs: Any) -> None:
+            made.append(kwargs)
+
+        def get_credentials(self) -> Any:
+            if made[-1].get("profile_name"):
+                raise MissingDependencyException(msg="needs botocore[crt]")
+            return object()
+
+    calls: list[list[str]] = []
+
+    def run(command: list[str], **kwargs: Any) -> Any:
+        calls.append(command)
+        keys = {"AccessKeyId": "AKID", "SecretAccessKey": "secret", "SessionToken": "token"}
+        return type("Done", (), {"stdout": json.dumps(keys)})()
+
+    monkeypatch.setattr(boto3, "Session", FakeSession)
+    owner_session("pa-deploy", "us-east-2", run=run)
+    assert calls == [
+        ["aws", "configure", "export-credentials", "--profile", "pa-deploy", "--format", "process"]
+    ]
+    assert made[-1] == {
+        "aws_access_key_id": "AKID",
+        "aws_secret_access_key": "secret",
+        "aws_session_token": "token",
+        "region_name": "us-east-2",
+    }
