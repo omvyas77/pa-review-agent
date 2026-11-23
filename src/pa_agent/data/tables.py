@@ -10,10 +10,15 @@ Rules from the spec: dates stay ISO strings (parsed at the edges), and every row
 from __future__ import annotations
 
 import types
-from typing import Literal, Union, get_args, get_origin
+from typing import TYPE_CHECKING, Literal, Union, get_args, get_origin
 
-import pyarrow as pa
 from pydantic import BaseModel, ConfigDict, Field
+
+if TYPE_CHECKING:
+    # Imported inside the two schema functions instead: only building the warehouse needs
+    # pyarrow (155 MB). The deployed agent and tool Lambdas only query it with DuckDB, and
+    # leaving pyarrow out keeps their zip bundle under Lambda's 250 MB limit.
+    import pyarrow as pa
 
 Source = Literal["synthea", "scenario"]
 
@@ -132,6 +137,8 @@ TABLES: dict[str, tuple[type[_Row], str]] = {
 
 def _arrow_type(annotation: object) -> pa.DataType:
     """Map a row field's Python type to an Arrow type (str, float, list[str], optionals)."""
+    import pyarrow as pa
+
     if get_origin(annotation) in (Union, types.UnionType):
         (inner,) = [arg for arg in get_args(annotation) if arg is not type(None)]
         return _arrow_type(inner)
@@ -146,6 +153,8 @@ def _arrow_type(annotation: object) -> pa.DataType:
 
 def arrow_schema(model: type[_Row]) -> pa.Schema:
     """The Parquet schema for a row model, columns in field order, named by alias."""
+    import pyarrow as pa
+
     fields = []
     for name, field in model.model_fields.items():
         column = field.alias or name

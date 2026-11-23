@@ -7,8 +7,12 @@ Context values (``cdk.json``, ``~/.cdk.json`` or ``-c key=value``):
   budget can never exist without a recipient.
 * ``policyMode``: ``LOG_ONLY`` or ``ENFORCE`` for the AgentCore Policy engine (``cdk.json``).
 
-The case-patient warehouse is rebuilt from the committed case charts before synthesis; its
-Parquet files are byte-for-byte reproducible, so the asset hash only changes with the data.
+Before synthesis, two local folders are rebuilt, both reproducibly, so their asset hashes
+only change when their inputs do:
+
+* the case-patient warehouse (Parquet) from the committed case charts;
+* the deployment bundle (``infra/bundle.py``): Linux arm64 libraries from ``uv.lock`` plus the
+  ``pa_agent`` source, used by the agent and both Lambdas. No Docker is involved.
 """
 
 from __future__ import annotations
@@ -18,6 +22,7 @@ import sys
 
 from aws_cdk import App, Environment
 
+from bundle import build_bundle
 from pa_agent.data.flatten import build_case_warehouse
 from stacks import build_app
 from stacks.common import REGION
@@ -40,6 +45,7 @@ def main() -> None:
         budget_email=email,
         policy_mode=policy_mode,
         warehouse_dir=build_case_warehouse(),
+        bundle_dir=build_bundle(),
     )
     app.synth()
 

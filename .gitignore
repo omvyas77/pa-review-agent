@@ -27,3 +27,6 @@ results/tmp/
 .DS_Store
 .vscode/
 .idea/
+
+# Deployment bundle (infra/bundle.py), rebuilt on every synth
+build/

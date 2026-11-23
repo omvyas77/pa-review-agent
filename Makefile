@@ -13,10 +13,10 @@ export AWS_DEFAULT_REGION := us-east-2
 endif
 
 .PHONY: help setup check lint format test data warehouse cases cases-estimate eval-replay \
-        eval-live eval-rules report api ui cost synth diff destroy
+        eval-live eval-rules report api ui cost synth bundle diff destroy
 
 help:
-	@echo "setup check lint format test data warehouse cases cases-estimate eval-replay eval-live eval-rules report api ui cost synth diff destroy"
+	@echo "setup check lint format test data warehouse cases cases-estimate eval-replay eval-live eval-rules report api ui cost synth bundle diff destroy"
 
 setup:
 	uv sync
@@ -98,6 +98,11 @@ report:
 CDK_EMAIL = $(if $(BUDGET_EMAIL),-c budgetEmail=$(BUDGET_EMAIL))
 synth:
 	cd infra && cdk synth --quiet --no-notices $(CDK_EMAIL)
+
+# The deployment bundle on its own (synth rebuilds it anyway): Linux arm64 wheels from uv.lock,
+# downloaded by uv (network on the first run), plus the pa_agent source. No Docker.
+bundle:
+	cd infra && uv run --frozen python bundle.py
 
 # Compares the templates with what is deployed, read-only, with the pa-dev profile. Change sets
 # would need the deploy role, which pa-dev can't assume, hence --no-change-set.

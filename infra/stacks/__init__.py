@@ -17,7 +17,13 @@ from stacks.tools import ToolsStack
 
 
 def build_app(
-    app: App, *, env: Environment, budget_email: str, policy_mode: str, warehouse_dir: Path
+    app: App,
+    *,
+    env: Environment,
+    budget_email: str,
+    policy_mode: str,
+    warehouse_dir: Path,
+    bundle_dir: Path,
 ) -> dict[str, Stack]:
     """Add every stack to ``app``; the CDK entry point and the tests both call this."""
     data = DataStack(app, "PaData", env=env, warehouse_dir=warehouse_dir)
@@ -31,6 +37,7 @@ def build_app(
         data_bucket=data.data_bucket,
         cases_table=state.cases,
         audit_table=state.audit,
+        bundle_dir=bundle_dir,
     )
     agent = AgentStack(
         app,
@@ -44,6 +51,7 @@ def build_app(
         guardrail_arn=guardrail.guardrail_arn,
         guardrail_version=guardrail.guardrail_version,
         policy_mode=policy_mode,
+        bundle_dir=bundle_dir,
     )
     observability = ObservabilityStack(
         app,

@@ -42,7 +42,7 @@ with `PROCESSING_ERROR`. A failure can never produce an approval.
 
 ```mermaid
 flowchart LR
-    C[InvokeAgentRuntime] --> RT["AgentCore Runtime<br/>LangGraph agent (arm64)"]
+    C[InvokeAgentRuntime] --> RT["AgentCore Runtime<br/>LangGraph agent<br/>(zip, no container)"]
     RT -->|Converse| M[Claude Haiku 4.5]
     RT -->|Retrieve| KB["Bedrock Knowledge Base<br/>S3 Vectors"]
     RT -->|ApplyGuardrail| G[Bedrock Guardrails]
@@ -55,7 +55,9 @@ flowchart LR
 
 The same rule is enforced twice for `record_decision`: Cedar at the Gateway (no `DENY`; `APPROVE`
 only when every criterion is met with zero unverified facts) and the same check in code inside
-the Lambda. The CDK app in `infra/` builds seven stacks (data, knowledge base, guardrail, state,
+the Lambda. Nothing runs in a container: the agent (AgentCore direct code deployment) and both
+Lambdas run from one zip bundle of Linux arm64 libraries that uv downloads, so deploying needs no
+Docker. The CDK app in `infra/` builds seven stacks (data, knowledge base, guardrail, state,
 tools, agent, observability with a dashboard, alarms and a budget). Tests replay recorded cases
 through a fake Gateway that runs the real Lambda code, so the deployed tool path is shown to give
 the model byte-identical tool results. `make synth` and `make diff` run without deploying;
@@ -195,7 +197,7 @@ src/pa_agent/
   casegen/      synthetic case generator
   fhir/         FHIR parsing and PAS-style request/response
   runtime/      CLI, AgentCore Runtime entry point, tool Lambdas, post-deploy checks
-infra/          CDK app (seven stacks) and the two Dockerfiles
+infra/          CDK app (seven stacks) and the zip bundle builder (no Docker)
 scripts/        kb_sync.py and smoke_test.py (run by the owner after deploy)
 data/policies/  NCD text, policies as JSON, CMS reason codes
 data/cases/     the 70 labeled cases

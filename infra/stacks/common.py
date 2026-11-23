@@ -18,10 +18,6 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 REGION = "us-east-2"
 TAG_KEY, TAG_VALUE = "project", "pa-review-agent"
 
-# Docker build context for both images; .dockerignore at the repo root keeps it small.
-DOCKER_CONTEXT = str(REPO_ROOT)
-AGENT_DOCKERFILE = "infra/docker/agent.Dockerfile"
-TOOLS_DOCKERFILE = "infra/docker/tools.Dockerfile"
 POLICY_TEXT_DIR = REPO_ROOT / "data" / "policies" / "text"
 
 # S3 prefixes (the Lambda reads warehouse/, the Knowledge Base ingests text/).

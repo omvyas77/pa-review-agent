@@ -7,7 +7,10 @@ can't quietly widen a role, drop encryption or loosen the Cedar rules.
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 import tomllib
+from collections.abc import Sequence
 from itertools import product
 from pathlib import Path
 from typing import Any
@@ -16,6 +19,8 @@ import pytest
 from aws_cdk import App, Environment, Stack
 from aws_cdk.assertions import Match, Template
 
+import bundle as bundle_module
+from bundle import build_bundle
 from pa_agent.tools.backend import RecordDecisionArgs
 from pa_agent.tools.guard import record_decision_problems
 from stacks import build_app
@@ -35,10 +40,22 @@ EMAIL = "owner@example.invalid"
 ENV = Environment(account="123456789012", region="us-east-2")
 
 
+def fake_bundle(folder: Path) -> Path:
+    """A stand-in for ``build/bundle``: the real one needs network to download Linux wheels."""
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "main.py").write_text("# stand-in bundle for synthesis tests\n")
+    return folder
+
+
 def synth(warehouse: Path, tmp: Path, policy_mode: str = "LOG_ONLY") -> dict[str, Stack]:
-    app = App(outdir=str(tmp))
+    app = App(outdir=str(tmp / "cdk.out"))
     return build_app(
-        app, env=ENV, budget_email=EMAIL, policy_mode=policy_mode, warehouse_dir=warehouse
+        app,
+        env=ENV,
+        budget_email=EMAIL,
+        policy_mode=policy_mode,
+        warehouse_dir=warehouse,
+        bundle_dir=fake_bundle(tmp / "bundle"),
     )
 
 
@@ -237,19 +254,35 @@ def test_record_lambda_may_only_append_audit_and_update_cases(stacks: dict[str, 
     assert "/warehouse/*" in json.dumps(tools)
 
 
-def test_tool_functions_share_one_arm64_image(stacks: dict[str, Template]) -> None:
+def test_tool_functions_are_arm64_zips_from_one_bundle(stacks: dict[str, Template]) -> None:
     functions = resources(stacks["PaTools"], "AWS::Lambda::Function")
-    images = [f for f in functions.values() if f["Properties"].get("PackageType") == "Image"]
-    assert len(images) == 2
-    assert {f["Properties"]["Architectures"][0] for f in images} == {"arm64"}
-    assert {json.dumps(f["Properties"]["Code"]) for f in images} == {
-        json.dumps(images[0]["Properties"]["Code"])
-    }
-    commands = sorted(f["Properties"]["ImageConfig"]["Command"][0] for f in images)
-    assert commands == [
-        "pa_agent.runtime.tool_lambdas.record_handler",
-        "pa_agent.runtime.tool_lambdas.tools_handler",
+    tools = [
+        f for f in functions.values() if f["Properties"].get("Handler", "").startswith("main.")
     ]
+    assert len(tools) == 2
+    for function in tools:
+        props = function["Properties"]
+        assert props.get("PackageType", "Zip") == "Zip"  # no container image
+        assert (props["Runtime"], props["Architectures"]) == ("python3.12", ["arm64"])
+    assert sorted(f["Properties"]["Handler"] for f in tools) == [
+        "main.record_handler",
+        "main.tools_handler",
+    ]
+    codes = {json.dumps(f["Properties"]["Code"], sort_keys=True) for f in tools}
+    assert len(codes) == 1  # one asset, uploaded once
+
+
+def test_the_agent_is_a_direct_code_deployment(stacks: dict[str, Template]) -> None:
+    runtime = next(iter(resources(stacks["PaAgent"], "AWS::BedrockAgentCore::Runtime").values()))
+    artifact = runtime["Properties"]["AgentRuntimeArtifact"]
+    assert "ContainerConfiguration" not in artifact
+    code = artifact["CodeConfiguration"]
+    assert code["Runtime"] == "PYTHON_3_12" and code["EntryPoint"] == ["main.py"]
+
+
+def test_no_stack_builds_a_container_image(stacks: dict[str, Template]) -> None:
+    for name, template in stacks.items():
+        assert "ImageUri" not in json.dumps(template.to_json()), name
 
 
 # --- agent ------------------------------------------------------------------------------------
@@ -432,22 +465,59 @@ def test_alarms_email_the_owner(stacks: dict[str, Template]) -> None:
     template.resource_count_is("AWS::CloudWatch::Dashboard", 1)
 
 
-# --- container images -------------------------------------------------------------------------
+# --- deployment bundle ------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("dockerfile", ["agent.Dockerfile", "tools.Dockerfile"])
-def test_images_install_runtime_dependencies_only_and_no_uv_cache(dockerfile: str) -> None:
-    """Every `uv sync` keeps uv's cache in a BuildKit mount and skips the dependency groups.
+def test_bundle_installs_linux_arm64_wheels_from_the_lock_without_pyarrow(tmp_path: Path) -> None:
+    commands: list[list[str]] = []
 
-    Without the mount, uv's download cache (615 MB) was baked into the dependency layer, and
-    that oversized layer is what kept failing to upload to ECR on the first deploy.
-    """
-    text = (REPO_ROOT / "infra" / "docker" / dockerfile).read_text(encoding="utf-8")
-    syncs = [line for line in text.splitlines() if "uv sync" in line and line.startswith("RUN")]
-    assert len(syncs) == 2
-    for line in syncs:
-        assert line.startswith("RUN --mount=type=cache,target=/root/.cache/uv ")
-        assert "--no-default-groups" in line and "--frozen" in line
+    def run(command: Sequence[str]) -> None:
+        commands.append(list(command))
+        if command[:3] == ["uv", "pip", "install"]:
+            target = Path(command[command.index("--target") + 1])
+            (target / "duckdb" / "__pycache__").mkdir(parents=True)
+            (target / "duckdb" / "__init__.py").write_text("")
+
+    bundle = build_bundle(tmp_path / "bundle", run=run)
+    export, install = commands
+    assert export[:2] == ["uv", "export"] and "--frozen" in export
+    assert "--no-default-groups" in export and "--no-emit-project" in export
+    assert export[export.index("--no-emit-package") + 1] == "pyarrow"
+    assert install[install.index("--python-platform") + 1] == "aarch64-manylinux_2_28"
+    assert install[install.index("--python-version") + 1] == "3.12"
+    assert install[install.index("--only-binary") + 1] == ":all:" and "--no-deps" in install
+    assert (bundle / "main.py").read_text() == (REPO_ROOT / "infra" / "bundle_main.py").read_text()
+    assert (bundle / "src" / "pa_agent" / "config.py").exists()
+    assert (bundle / "config" / "models.yaml").exists()
+    assert (bundle / "data" / "policies" / "ncd_240_4.json").exists()
+    assert not list(bundle.rglob("__pycache__"))
+    assert oct((bundle / "main.py").stat().st_mode & 0o777) == "0o644"
+
+
+def test_an_oversized_bundle_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(bundle_module, "MAX_UNZIPPED_MB", 0)
+    with pytest.raises(RuntimeError, match="250 MB"):
+        build_bundle(tmp_path / "bundle", run=lambda command: None)
+
+
+def test_bundle_main_exposes_both_lambda_handlers(tmp_path: Path) -> None:
+    """``main.py`` puts ``src`` on the path and re-exports the handlers Lambda calls."""
+    (tmp_path / "main.py").write_text((REPO_ROOT / "infra" / "bundle_main.py").read_text())
+    (tmp_path / "src").symlink_to(REPO_ROOT / "src")
+    probe = "import main; print(main.tools_handler.__name__, main.record_handler.__name__)"
+    out = subprocess.run(
+        [sys.executable, "-c", probe], cwd=tmp_path, capture_output=True, text=True, check=True
+    )
+    assert out.stdout.split() == ["tools_handler", "record_handler"]
+
+
+def test_the_deployed_code_paths_never_import_pyarrow() -> None:
+    probe = (
+        "import sys; import pa_agent.runtime.tool_lambdas, pa_agent.runtime.agentcore_app, "
+        "pa_agent.agent.factory, pa_agent.tools.gateway; print('pyarrow' in sys.modules)"
+    )
+    out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, check=True)
+    assert out.stdout.strip() == "False"
 
 
 def test_ui_and_report_libraries_are_not_runtime_dependencies() -> None:

@@ -251,8 +251,11 @@ asked. Once granted, raise `RPM` for `make eval-live` (Makefile) accordingly.
 ## 5. Deploy the Phase 5 stacks (owner only)
 
 Claude Code never deploys (`.claude/settings.json` denies `cdk deploy`). These are the exact
-commands, in order. Docker Desktop must be running: `cdk deploy` builds two linux/arm64 images
-(the agent, about 460 MB compressed, and the tool Lambdas, about 600 MB).
+commands, in order. **No Docker is needed.** Before each synth, CDK builds one zip bundle
+(`infra/bundle.py`): Linux arm64 libraries pinned in `uv.lock`, downloaded by uv, plus the
+`pa_agent` source. The agent (AgentCore direct code deployment) and both tool Lambdas run from
+it, and it reaches AWS as an S3 upload (about 134 MB unzipped). The first synth needs network to
+download the wheels.
 
 **What gets created:** 71 resources in seven stacks (`PaData`, `PaKnowledge`, `PaGuardrail`,
 `PaState`, `PaTools`, `PaAgent`, `PaObservability`), all tagged `project=pa-review-agent`.
@@ -270,7 +273,7 @@ commands, in order. Docker Desktop must be running: `cdk deploy` builds two linu
 
 2. Deploy everything, with the AgentCore Policy engine in **log-only** mode (`infra/cdk.json`
    says `"policyMode": "LOG_ONLY"`). CDK shows the IAM changes and asks before it applies them.
-   The first deploy takes about 15 to 25 minutes, mostly image builds and uploads.
+   The stacks that are already deployed report "no changes"; the rest take about 10 minutes.
 
    ```bash
    cd infra && cdk deploy --all --profile pa-deploy

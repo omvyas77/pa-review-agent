@@ -4,8 +4,10 @@
                                          tools___*                 -> DuckDB warehouse
                                          record___record_decision  -> code guard -> DynamoDB
 
-* **Runtime**: the LangGraph agent's container (linux/arm64) with the deployed backends switched
-  on by environment variables (Gateway tools, Knowledge Base retrieval, Bedrock Guardrails).
+* **Runtime**: the LangGraph agent as a direct code deployment (the zip bundle from
+  ``infra/bundle.py``, Python 3.12 on arm64, entry point ``main.py``; no container), with the
+  deployed backends switched on by environment variables (Gateway tools, Knowledge Base
+  retrieval, Bedrock Guardrails).
   Its role can call one model (Claude Haiku 4.5 through the global inference profile), query
   one knowledge base, apply one guardrail and invoke one gateway. Nothing else.
 * **Gateway**: IAM inbound auth, so only principals that IAM allows to
@@ -20,11 +22,11 @@ The same rules run a second time in code, in the ``record`` Lambda (``tools.guar
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from aws_cdk import CfnOutput, Duration, Stack
 from aws_cdk import aws_bedrockagentcore as agentcore
-from aws_cdk import aws_ecr_assets as ecr_assets
 from aws_cdk import aws_iam as iam
 from aws_cdk import aws_lambda as lambda_
 from aws_cdk import aws_logs as logs
@@ -32,10 +34,8 @@ from constructs import Construct
 
 from pa_agent.tools.wire import READ_TOOLS, RECORD_TARGET, RECORD_TOOL, TOOLS_TARGET, WireTool
 from stacks.common import (
-    AGENT_DOCKERFILE,
     AGENT_MODEL_ALIAS,
     AGENT_MODEL_ID,
-    DOCKER_CONTEXT,
     METRIC_NAMESPACE,
     POLICY_MODES,
     READ_ACTIONS,
@@ -135,6 +135,7 @@ class AgentStack(Stack):
         guardrail_arn: str,
         guardrail_version: str,
         policy_mode: str,
+        bundle_dir: Path,
         **kwargs: Any,
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
@@ -205,8 +206,10 @@ class AgentStack(Stack):
             "Runtime",
             runtime_name="pa_review_agent",
             description="LangGraph PA review agent: cited facts, Kleene policy logic, never denies",
-            agent_runtime_artifact=agentcore.AgentRuntimeArtifact.from_asset(
-                DOCKER_CONTEXT, file=AGENT_DOCKERFILE, platform=ecr_assets.Platform.LINUX_ARM64
+            agent_runtime_artifact=agentcore.AgentRuntimeArtifact.from_code_asset(
+                path=str(bundle_dir),
+                runtime=agentcore.AgentCoreRuntime.PYTHON_3_12,
+                entrypoint=["main.py"],
             ),
             environment_variables={
                 "PA_LLM_MODE": "live",

@@ -1,6 +1,7 @@
 """ToolsStack: the two Lambda functions behind the AgentCore Gateway.
 
-One container image (DuckDB and the ``pa_agent`` package, linux/arm64), two functions:
+One zip bundle (``infra/bundle.py``: DuckDB and the ``pa_agent`` package for Linux arm64, no
+container), two functions:
 
 * ``tools``: the seven read tools of SPEC section 6. Its role may read only the ``warehouse/``
   prefix of the data bucket.
@@ -11,34 +12,23 @@ Neither role can call Bedrock, read the other's data, or touch the other table. 
 logs to its own log group (one month of retention), and ``record``'s log group carries the
 metric filter that counts code-guard blocks.
 
-Graviton (arm64) is about 20% cheaper per GB-second than x86 and builds natively on an Apple
-Silicon laptop.
+Graviton (arm64) is about 20% cheaper per GB-second than x86, and it is the architecture
+AgentCore Runtime requires, so one bundle serves the agent and both Lambdas.
 """
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from aws_cdk import CfnOutput, Duration, RemovalPolicy, Stack
 from aws_cdk import aws_dynamodb as dynamodb
-from aws_cdk import aws_ecr_assets as ecr_assets
 from aws_cdk import aws_lambda as lambda_
 from aws_cdk import aws_logs as logs
 from aws_cdk import aws_s3 as s3
 from constructs import Construct
 
-from stacks.common import DOCKER_CONTEXT, METRIC_NAMESPACE, TOOLS_DOCKERFILE, WAREHOUSE_PREFIX
-
-HANDLERS = "pa_agent.runtime.tool_lambdas"
-
-
-def _code(handler: str) -> lambda_.DockerImageCode:
-    return lambda_.DockerImageCode.from_image_asset(
-        DOCKER_CONTEXT,
-        file=TOOLS_DOCKERFILE,
-        platform=ecr_assets.Platform.LINUX_ARM64,
-        cmd=[f"{HANDLERS}.{handler}"],
-    )
+from stacks.common import METRIC_NAMESPACE, WAREHOUSE_PREFIX
 
 
 class ToolsStack(Stack):
@@ -50,9 +40,12 @@ class ToolsStack(Stack):
         data_bucket: s3.IBucket,
         cases_table: dynamodb.ITable,
         audit_table: dynamodb.ITable,
+        bundle_dir: Path,
         **kwargs: Any,
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
+        # One asset for both functions: CDK zips and uploads the folder once.
+        code = lambda_.Code.from_asset(str(bundle_dir))
 
         def log_group(construct_id: str) -> logs.LogGroup:
             return logs.LogGroup(
@@ -62,12 +55,14 @@ class ToolsStack(Stack):
                 removal_policy=RemovalPolicy.DESTROY,
             )
 
-        self.tools_fn = lambda_.DockerImageFunction(
+        self.tools_fn = lambda_.Function(
             self,
             "ToolsFunction",
             description="PA agent read tools (SPEC 6) over the case warehouse in DuckDB",
-            code=_code("tools_handler"),
+            runtime=lambda_.Runtime.PYTHON_3_12,
             architecture=lambda_.Architecture.ARM_64,
+            code=code,
+            handler="main.tools_handler",
             memory_size=1024,
             # Cold start copies the warehouse from S3; warm calls take milliseconds.
             timeout=Duration.seconds(30),
@@ -77,12 +72,14 @@ class ToolsStack(Stack):
         data_bucket.grant_read(self.tools_fn, f"{WAREHOUSE_PREFIX}*")
 
         record_logs = log_group("RecordLogs")
-        self.record_fn = lambda_.DockerImageFunction(
+        self.record_fn = lambda_.Function(
             self,
             "RecordFunction",
             description="record_decision: code guard, append-only audit, case update",
-            code=_code("record_handler"),
+            runtime=lambda_.Runtime.PYTHON_3_12,
             architecture=lambda_.Architecture.ARM_64,
+            code=code,
+            handler="main.record_handler",
             memory_size=512,
             timeout=Duration.seconds(15),
             environment={
