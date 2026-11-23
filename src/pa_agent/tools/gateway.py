@@ -74,7 +74,7 @@ class GatewayToolBackend:
     ) -> None:
         if not url:
             raise ValueError("PA_GATEWAY_URL is empty; set it from the AgentStack output")
-        self._url = url
+        self._url = mcp_endpoint(url)
         self._http = http
         self._sign = sign
         self._tools_target = tools_target
@@ -220,6 +220,12 @@ class GatewayToolBackend:
                 error=message[:300],
             )
             return RecordResult(ok=False, error=message[:300])
+
+
+def mcp_endpoint(url: str) -> str:
+    """The Gateway's MCP endpoint is ``<gateway url>/mcp``; accept the URL with or without it."""
+    base = url.rstrip("/")
+    return base if base.endswith("/mcp") else f"{base}/mcp"
 
 
 def _read_message(response: httpx.Response, request_id: int) -> dict[str, Any]:

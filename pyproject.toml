@@ -36,7 +36,7 @@ build-backend = "uv_build"
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-src = ["src", "tests"]
+src = ["src", "tests", "infra"]
 
 [tool.ruff.lint]
 # E/W pycodestyle, F pyflakes, I import order, B bugbear, UP pyupgrade, SIM simplify.
@@ -62,6 +62,8 @@ warn_required_dynamic_aliases = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+# The CDK app imports its stacks as `stacks.*` (cdk runs `python app.py` inside infra/).
+pythonpath = ["infra"]
 
 [tool.coverage.run]
 branch = true
@@ -69,6 +71,11 @@ source = ["pa_agent"]
 
 [tool.coverage.report]
 exclude_also = ["if TYPE_CHECKING:"]
+
+[tool.uv]
+# The CDK libraries are installed by default too, so `make check` (and CI) can synthesize and
+# test the stacks. Container images install neither group (`uv sync --no-default-groups`).
+default-groups = ["dev", "infra"]
 
 [dependency-groups]
 dev = [

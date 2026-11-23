@@ -1,0 +1,13 @@
+# Container builds (the agent and the tool Lambdas) use the repository root as build context.
+# CDK copies the context into cdk.out before every synth, so allow only what the images need:
+# no .venv, no 1 GB of Synthea FHIR, no results, no secrets.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+!config/
+!data/policies/
+!infra/docker/
+**/__pycache__
+**/*.pyc

@@ -93,8 +93,23 @@ eval-rules:
 report:
 	$(UV_RUN) python -m pa_agent.evals.report $(RUN)
 
+# AWS CDK (infra/). Synthesis builds templates locally and never calls AWS. The budget e-mail
+# comes from ~/.cdk.json ({"context": {"budgetEmail": "..."}}) or BUDGET_EMAIL=..., never git.
+CDK_EMAIL = $(if $(BUDGET_EMAIL),-c budgetEmail=$(BUDGET_EMAIL))
+synth:
+	cd infra && cdk synth --quiet --no-notices $(CDK_EMAIL)
+
+# Compares the templates with what is deployed, read-only, with the pa-dev profile. Change sets
+# would need the deploy role, which pa-dev can't assume, hence --no-change-set.
+diff:
+	cd infra && cdk diff --no-change-set --no-notices $(CDK_EMAIL)
+
+# Owner only (denied to Claude Code): tears down every stack with the owner's sign-in.
+destroy:
+	cd infra && cdk destroy --all --profile pa-deploy
+
 # Targets below are wired as the project grows. Until then they fail loudly instead of
 # pretending to succeed.
-api ui cost synth diff destroy:
+api ui cost:
 	@echo "make $@: not implemented yet" >&2
 	@exit 1
