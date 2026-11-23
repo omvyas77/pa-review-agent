@@ -1,7 +1,7 @@
 {
   "app": "uv run --frozen python app.py",
   "context": {
-    "policyMode": "LOG_ONLY",
+    "policyMode": "ENFORCE",
     "agentTracing": false,
     "@aws-cdk/core:defaultCrossStackReferences": "strong"
   }

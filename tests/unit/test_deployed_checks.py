@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -193,3 +194,83 @@ def test_owner_session_falls_back_to_the_cli_for_aws_login_credentials(
         "aws_session_token": "token",
         "region_name": "us-east-2",
     }
+
+
+def test_publish_bundle_finds_the_zip_asset_and_uploads_it_in_chunks(tmp_path: Path) -> None:
+    from botocore.exceptions import ClientError
+
+    from pa_agent.runtime.deployed import (
+        UPLOAD_CHUNK_BYTES,
+        bundle_asset,
+        publish_bundle,
+        resolve_bucket,
+    )
+
+    staged = tmp_path / "cdk.out" / "asset.abc123"
+    (staged / "src").mkdir(parents=True)
+    (staged / "main.py").write_text("print('hi')")
+    (staged / "src" / "x.py").write_text("x = 1")
+    manifest = tmp_path / "cdk.out" / "PaTools.assets.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "files": {
+                    "tmpl": {
+                        "source": {"path": "PaTools.template.json", "packaging": "file"},
+                        "destinations": {"d": {"bucketName": "b", "objectKey": "t.json"}},
+                    },
+                    "abc123": {
+                        "source": {"path": "asset.abc123", "packaging": "zip"},
+                        "destinations": {
+                            "d": {
+                                "bucketName": "cdk-assets-${AWS::AccountId}-${AWS::Region}",
+                                "objectKey": "abc123.zip",
+                            }
+                        },
+                    },
+                }
+            }
+        )
+    )
+    asset = bundle_asset(manifest)
+    assert (asset.asset_hash, asset.key, asset.source_dir) == ("abc123", "abc123.zip", staged)
+    assert (
+        resolve_bucket(asset.bucket, "111122223333", "us-east-2")
+        == "cdk-assets-111122223333-us-east-2"
+    )
+
+    class FakeS3:
+        def __init__(self, exists: bool) -> None:
+            self.exists = exists
+            self.uploads: list[tuple[str, str, str, Any]] = []
+
+        def head_object(self, Bucket: str, Key: str) -> dict[str, Any]:
+            if not self.exists:
+                raise ClientError({"Error": {"Code": "404"}}, "HeadObject")
+            return {}
+
+        def upload_file(self, path: str, bucket: str, key: str, Config: Any) -> None:
+            self.uploads.append((path, bucket, key, Config))
+
+    present = FakeS3(exists=True)
+    assert "already in S3" in publish_bundle(present, "bkt", asset, tmp_path / "up")
+    assert present.uploads == []
+
+    missing = FakeS3(exists=False)
+    message = publish_bundle(missing, "bkt", asset, tmp_path / "up")
+    ((path, bucket, key, config),) = missing.uploads
+    assert (bucket, key) == ("bkt", "abc123.zip") and "uploaded" in message
+    assert config.multipart_chunksize == UPLOAD_CHUNK_BYTES
+    import zipfile
+
+    with zipfile.ZipFile(path) as archive:
+        assert sorted(archive.namelist()) == ["main.py", "src/x.py"]
+
+
+def test_publish_bundle_needs_a_synthesized_zip_asset(tmp_path: Path) -> None:
+    from pa_agent.runtime.deployed import bundle_asset
+
+    manifest = tmp_path / "PaTools.assets.json"
+    manifest.write_text(json.dumps({"files": {}}))
+    with pytest.raises(ValueError, match="make synth"):
+        bundle_asset(manifest)

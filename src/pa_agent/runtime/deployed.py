@@ -22,7 +22,9 @@ from __future__ import annotations
 import json
 import subprocess
 import time
+import zipfile
 from collections.abc import Callable, Mapping
+from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
@@ -88,6 +90,83 @@ def owner_session(
         aws_session_token=keys.get("SessionToken"),
         region_name=region,
     )
+
+
+# --- publishing the deployment bundle ---------------------------------------------------------
+
+UPLOAD_CHUNK_BYTES = 8 * 1024 * 1024
+
+
+class BundleAsset(BaseModel):
+    """The zip asset CDK will upload for the agent and the Lambdas (from ``*.assets.json``)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    asset_hash: str
+    source_dir: Path
+    bucket: str  # may still hold ${AWS::AccountId} / ${AWS::Region} placeholders
+    key: str
+
+
+def bundle_asset(assets_file: Path) -> BundleAsset:
+    data = json.loads(assets_file.read_text(encoding="utf-8"))
+    for asset_hash, entry in data.get("files", {}).items():
+        if entry["source"].get("packaging") != "zip":
+            continue
+        destination = next(iter(entry["destinations"].values()))
+        return BundleAsset(
+            asset_hash=asset_hash,
+            source_dir=assets_file.parent / entry["source"]["path"],
+            bucket=destination["bucketName"],
+            key=destination["objectKey"],
+        )
+    raise ValueError(f"no zip asset in {assets_file}; run `make synth` first")
+
+
+def resolve_bucket(template: str, account: str, region: str) -> str:
+    return template.replace("${AWS::AccountId}", account).replace("${AWS::Region}", region)
+
+
+def zip_folder(folder: Path, target: Path) -> Path:
+    """Zip ``folder``'s contents (paths relative to it, file modes kept) into ``target``."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+        for path in sorted(folder.rglob("*")):
+            if path.is_file():
+                archive.write(path, path.relative_to(folder).as_posix())
+    return target
+
+
+def publish_bundle(s3: Any, bucket: str, asset: BundleAsset, out_dir: Path) -> str:
+    """Put the bundle where CDK looks for it, unless it is already there.
+
+    CDK checks for the object before uploading and skips the upload when it exists. On a
+    network that drops long uploads (the first deploy, 2026-11-22), CDK's own single-stream
+    upload of the 51 MB zip failed while chunked uploads with per-chunk retries succeeded. This
+    is that chunked upload (boto3's transfer manager, the same library as ``aws s3 cp``).
+    """
+    from boto3.s3.transfer import TransferConfig
+    from botocore.exceptions import ClientError
+
+    try:
+        s3.head_object(Bucket=bucket, Key=asset.key)
+        return f"{asset.key[:16]}... is already in S3; cdk deploy will skip its upload"
+    except ClientError as error:
+        if error.response.get("Error", {}).get("Code") not in ("404", "NoSuchKey", "NotFound"):
+            raise
+    archive = zip_folder(asset.source_dir, out_dir / asset.key)
+    s3.upload_file(
+        str(archive),
+        bucket,
+        asset.key,
+        Config=TransferConfig(
+            multipart_threshold=UPLOAD_CHUNK_BYTES,
+            multipart_chunksize=UPLOAD_CHUNK_BYTES,
+            max_concurrency=4,
+        ),
+    )
+    megabytes = archive.stat().st_size / 1_048_576
+    return f"uploaded {asset.key[:16]}... ({megabytes:.0f} MB); cdk deploy will skip its upload"
 
 
 # --- Knowledge Base ingestion -----------------------------------------------------------------
