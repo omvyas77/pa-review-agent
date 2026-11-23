@@ -405,6 +405,14 @@ def test_budget_alerts_at_50_100_200_and_on_forecast(stacks: dict[str, Template]
         assert n["Subscribers"] == [{"SubscriptionType": "EMAIL", "Address": EMAIL}]
 
 
+def test_the_email_never_appears_in_a_logical_id(stacks: dict[str, Template]) -> None:
+    """The address may be a property value (the recipient), never part of a resource's name."""
+    squashed = "".join(ch for ch in EMAIL if ch.isalnum())
+    for name, template in stacks.items():
+        logical_ids = " ".join(template.to_json()["Resources"]).lower()
+        assert EMAIL not in logical_ids and squashed not in logical_ids, name
+
+
 def test_alarms_email_the_owner(stacks: dict[str, Template]) -> None:
     template = stacks["PaObservability"]
     alarms = resources(template, "AWS::CloudWatch::Alarm")

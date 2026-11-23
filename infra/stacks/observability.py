@@ -30,7 +30,6 @@ from aws_cdk import aws_cloudwatch as cloudwatch
 from aws_cdk import aws_cloudwatch_actions as cw_actions
 from aws_cdk import aws_lambda as lambda_
 from aws_cdk import aws_sns as sns
-from aws_cdk import aws_sns_subscriptions as subscriptions
 from constructs import Construct
 
 from stacks.common import METRIC_NAMESPACE
@@ -67,7 +66,16 @@ class ObservabilityStack(Stack):
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
         topic = sns.Topic(self, "AlarmTopic", display_name="PA review agent alarms")
-        topic.add_subscription(subscriptions.EmailSubscription(budget_email))
+        # A fixed construct id: `topic.add_subscription(EmailSubscription(email))` would name
+        # the resource after the address, putting it in the logical id that anyone who can read
+        # CloudFormation in the account sees (and replacing the subscription if it changes).
+        sns.Subscription(
+            self,
+            "AlarmEmail",
+            topic=topic,
+            protocol=sns.SubscriptionProtocol.EMAIL,
+            endpoint=budget_email,
+        )
 
         errors = cloudwatch.MathExpression(
             label="Case and tool errors",
