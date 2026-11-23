@@ -4,8 +4,10 @@ Four one-time steps the owner runs before the AWS stacks are built. Claude Code 
 `pa-dev` profile, which can call Bedrock and read, never deploy.
 **Never paste keys, passwords or account ids into a chat.**
 
-Placeholders: `ACCOUNT_ID` (12 digits: top-right menu in the console), `PA_DEV_USER` (the IAM
-user behind the `pa-dev` profile: `aws sts get-caller-identity --profile pa-dev` shows it).
+Placeholders (replace them; never create anything with these names): `ACCOUNT_ID` (12 digits:
+top-right menu in the console), `PA_DEV_USER` (your **existing** IAM user behind the `pa-dev`
+profile, the one with the active access key; `aws sts get-caller-identity --profile pa-dev`
+prints its name at the end of the `Arn`).
 
 ---
 
@@ -28,16 +30,21 @@ keys deploy, which is exactly what this setup avoids.)
    region **us-east-1**.
 2. If you created a `pa-deploy` role or a `pa-dev-assume-deploy` policy while following the
    earlier version, delete both: IAM > Roles > `pa-deploy` > Delete, and IAM > Users >
-   `PA_DEV_USER` > Permissions > `pa-dev-assume-deploy` > Remove.
+   `PA_DEV_USER` > Permissions > `pa-dev-assume-deploy` > Remove. If you created a user
+   literally named `PA_DEV_USER`, delete it too (IAM > Users > tick it > Delete user).
 3. IAM > Users > **Create user**:
    - User name `pa-deployer`.
-   - Tick **Provide user access to the AWS Management Console** > *I want to create an IAM
-     user* > *Custom password*. Keep the password in your password manager.
+   - If the page shows **Provide user access to the AWS Management Console**, tick it > *I want
+     to create an IAM user* > *Custom password*. Many accounts no longer show this checkbox;
+     then skip it and turn console access on in the last bullet.
    - Next > *Attach policies directly* > **AdministratorAccess** > Next > **Create user**.
      (CDK bootstrap and deploy create IAM roles, buckets, tables and more; narrow this after
      Phase 5 if you like. If you do, also attach `SignInLocalDevelopmentAccess`, which
      `aws login` needs; AdministratorAccess already includes it.)
    - Do **not** create access keys for this user.
+   - Console access, if you couldn't tick it above: IAM > Users > `pa-deployer` > **Security
+     credentials** tab > *Console sign-in* > **Enable console access** > Enable > *Custom
+     password* > Apply. Keep the password in your password manager.
 4. In your terminal, give the new profile its region (this writes to `~/.aws/config`):
 
    ```bash
