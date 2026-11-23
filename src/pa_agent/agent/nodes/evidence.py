@@ -20,6 +20,7 @@ from pa_agent.agent.state import AgentState, GuardrailEvent, ToolCallRecord
 from pa_agent.llm.bedrock import Message, Usage, tool_result_block, user_text
 from pa_agent.logs import log_event
 from pa_agent.policies.schema import Policy
+from pa_agent.tools.attached import case_backend
 from pa_agent.tools.toolbox import TOOL_SPECS, CaseToolbox
 
 log = logging.getLogger(__name__)
@@ -59,7 +60,9 @@ def evidence_loop(state: AgentState, deps: AgentDeps) -> AgentState:
         request_date=request.created[:10],
         attached=", ".join(attached) or "none",
     )
-    toolbox = CaseToolbox(deps.backend, request.patient_id, deps.guardrails)
+    # The chart plus any document sent only with the request (a resubmission after a PEND).
+    backend = case_backend(deps.backend, state["request_bundle"], request.patient_id)
+    toolbox = CaseToolbox(backend, request.patient_id, deps.guardrails)
 
     messages: list[Message] = [user_text(first)]
     usage: list[Usage] = []

@@ -30,7 +30,7 @@ from pa_agent.config import Settings
 from pa_agent.data.tables import TABLES
 from pa_agent.data.warehouse import Warehouse
 from pa_agent.logs import configure_json_logging, log_event
-from pa_agent.store import DynamoStore, case_status, make_dynamo_store
+from pa_agent.store import DecisionStore, DynamoStore, case_status, make_dynamo_store
 from pa_agent.tools.backend import RecordDecisionArgs, RecordResult, ToolBackend
 from pa_agent.tools.guard import record_decision_problems
 from pa_agent.tools.local import LocalToolBackend
@@ -139,7 +139,7 @@ def tools_handler(event: Mapping[str, Any], context: Any) -> dict[str, Any]:
 # --- record_decision --------------------------------------------------------------------------
 
 
-def record_with_guard(args: RecordDecisionArgs, store: DynamoStore) -> RecordResult:
+def record_with_guard(args: RecordDecisionArgs, store: DecisionStore) -> RecordResult:
     """Guard, then audit, then case: the audit event is written first, so it always exists."""
     problems = record_decision_problems(args)
     details: dict[str, Any] = args.model_dump()

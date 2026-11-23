@@ -69,6 +69,16 @@ class Settings(BaseSettings):
     pa_table_audit: str = "pa_audit"
     pa_daily_case_cap: int = Field(default=200, ge=0)
 
+    # Phase 6 (SPEC section 1): the API, the runner and the console.
+    pa_table_counters: str = "pa_counters"
+    pa_daily_question_cap: int = Field(default=200, ge=0)
+    # The shared secret: deployed, its Secrets Manager id; locally (`make api`), the value.
+    pa_api_secret_id: str = ""
+    pa_api_secret: str = ""
+    pa_runner_function: str = ""  # the runner Lambda the API invokes asynchronously
+    pa_tools_function: str = ""  # the tools Lambda, read by the API for the document viewer
+    pa_runtime_arn: str = ""  # the AgentCore Runtime the runner invokes
+
 
 class ModelSpec(BaseModel):
     """One chat model: its Bedrock id and USD prices per million tokens."""

@@ -12,15 +12,21 @@ Three entry points:
 * ``parse_pas_request``: intake. Returns a typed ``PasRequest`` or raises
   ``PasValidationError`` listing every problem (the API turns it into an OperationOutcome).
 * ``claim_response`` / ``submit_ack_bundle``: the status mapping in SPEC section 7.
+* ``document_reference`` / ``add_supporting_documents``: a resubmission after a PEND (Phase 6,
+  ``POST /cases/{case_id}/supporting-info``) appends DocumentReferences to the stored request.
 """
 
 from __future__ import annotations
 
+import base64
+import copy
 from collections.abc import Mapping, Sequence
 from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict
+
+from pa_agent.fhir.parse import decode_attachment
 
 ICD10_CM = "http://hl7.org/fhir/sid/icd-10-cm"
 # HCPCS Level II canonical URI as published by HL7 terminology. Not re-checked online
@@ -31,6 +37,7 @@ PROCESS_PRIORITY = "http://terminology.hl7.org/CodeSystem/processpriority"
 INFO_CATEGORY = "http://terminology.hl7.org/CodeSystem/claiminformationcategory"
 CASE_ID_SYSTEM = "urn:pa-agent:case"
 FULL_URL_BASE = "https://example.org/fhir"
+LOINC = "http://loinc.org"
 
 Resource = dict[str, Any]
 
@@ -112,6 +119,80 @@ def build_request_bundle(
         "timestamp": f"{created}T12:00:00Z" if len(created) == 10 else created,
         "entry": [{"fullUrl": url, "resource": resource} for url, resource in unique.items()],
     }
+
+
+def document_reference(
+    *,
+    document_id: str,
+    patient_id: str,
+    date: str,
+    text: str,
+    type_code: str = "11506-3",
+    type_display: str = "Progress note",
+    author_display: str = "Submitting provider",
+    author_reference: str = "Organization/org-clinic",
+) -> Resource:
+    """A DocumentReference carrying ``text`` as a base64 attachment, like the case charts."""
+    return {
+        "resourceType": "DocumentReference",
+        "id": document_id,
+        "status": "current",
+        "type": {"coding": [{"system": LOINC, "code": type_code, "display": type_display}]},
+        "subject": {"reference": f"Patient/{patient_id}"},
+        "date": f"{date}T12:00:00Z" if len(date) == 10 else date,
+        "author": [{"reference": author_reference, "display": author_display}],
+        "content": [
+            {
+                "attachment": {
+                    "contentType": "text/plain; charset=utf-8",
+                    "data": base64.b64encode(text.encode("utf-8")).decode("ascii"),
+                }
+            }
+        ],
+    }
+
+
+def add_supporting_documents(bundle: Mapping[str, Any], documents: Sequence[Resource]) -> Resource:
+    """A copy of ``bundle`` with ``documents`` appended as entries and ``Claim.supportingInfo``.
+
+    Raises ``PasValidationError`` when a document is not a DocumentReference about the Claim's
+    patient, has no text, or reuses an id already in the Bundle: a resubmission adds evidence,
+    it never replaces what was sent before (the earlier version stays in the audit trail).
+    """
+    request = parse_pas_request(bundle)
+    updated: Resource = copy.deepcopy(dict(bundle))
+    existing = {f"{e['resource']['resourceType']}/{e['resource']['id']}" for e in updated["entry"]}
+    issues: list[str] = []
+    if not documents:
+        issues.append("no documents given")
+    for index, document in enumerate(documents):
+        where = f"documents[{index}]"
+        if document.get("resourceType") != "DocumentReference" or not document.get("id"):
+            issues.append(f"{where} must be a DocumentReference with an id")
+            continue
+        key = f"DocumentReference/{document['id']}"
+        if key in existing:
+            issues.append(f"{where}: id {document['id']} is already in the request")
+        if _ref(document.get("subject")) != f"Patient/{request.patient_id}":
+            issues.append(f"{where}: subject must be Patient/{request.patient_id}")
+        attachment = ((document.get("content") or [{}])[0] or {}).get("attachment") or {}
+        if not decode_attachment(attachment).strip():
+            issues.append(f"{where}: attachment has no base64 text")
+        existing.add(key)
+    if issues:
+        raise PasValidationError(issues)
+    claim = updated["entry"][0]["resource"]
+    info = claim.setdefault("supportingInfo", [])
+    for document in documents:
+        info.append(
+            {
+                "sequence": len(info) + 1,
+                "category": {"coding": [{"system": INFO_CATEGORY, "code": "info"}]},
+                "valueReference": _reference(document),
+            }
+        )
+        updated["entry"].append({"fullUrl": full_url(document), "resource": dict(document)})
+    return updated
 
 
 # ---------------------------------------------------------------------------------------------

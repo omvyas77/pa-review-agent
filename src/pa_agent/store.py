@@ -44,6 +44,16 @@ class Table(Protocol):
     def update_item(self, **kwargs: Any) -> Any: ...
 
 
+class DecisionStore(Protocol):
+    """Where ``record_decision`` writes: ``DynamoStore`` on AWS, the in-memory store locally."""
+
+    def append_audit(
+        self, case_id: str, actor: str, event_type: EventType, details: dict[str, Any]
+    ) -> AuditEvent: ...
+
+    def record_decision(self, args: RecordDecisionArgs, audit_event_id: str) -> None: ...
+
+
 def case_status(outcome: str, reason_codes: list[str]) -> str:
     """The ``pa_cases`` status for an agent outcome; a failed run is ``ERROR`` (SPEC 12)."""
     if PROCESSING_ERROR in reason_codes:
@@ -113,6 +123,7 @@ class DynamoStore:
             "#status": "status",
             "#policy_id": "policy_id",
             "#decision": "decision",
+            "#outcome": "outcome",
             "#reason_codes": "reason_codes",
             "#summary": "summary",
             "#prompt_versions": "prompt_versions",
@@ -131,6 +142,7 @@ class DynamoStore:
                     "unverified_facts": args.unverified_facts,
                 }
             ),
+            ":outcome": args.decision,
             ":reason_codes": list(args.reason_codes),
             ":summary": args.summary,
             ":prompt_versions": args.prompt_version,
@@ -142,6 +154,7 @@ class DynamoStore:
             Key={"case_id": args.case_id},
             UpdateExpression=(
                 "SET #status = :status, #policy_id = :policy_id, #decision = :decision, "
+                "#outcome = :outcome, "
                 "#reason_codes = :reason_codes, #summary = :summary, "
                 "#prompt_versions = :prompt_versions, #audit_event_id = :audit_event_id, "
                 "#updated_at = :now, #created_at = if_not_exists(#created_at, :now), "

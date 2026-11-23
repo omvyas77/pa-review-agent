@@ -24,11 +24,25 @@ AGENT_OUTCOMES = {"APPROVE", "PEND_INFO", "ROUTE_TO_CLINICIAN"}
 
 
 def create_tables(dynamodb: Any) -> tuple[Any, Any]:
-    """``pa_cases`` and ``pa_audit`` with the keys StateStack gives them."""
+    """``pa_cases`` (with its review-queue index) and ``pa_audit``, keyed as in StateStack."""
     cases = dynamodb.create_table(
         TableName="pa_cases",
         KeySchema=[{"AttributeName": "case_id", "KeyType": "HASH"}],
-        AttributeDefinitions=[{"AttributeName": "case_id", "AttributeType": "S"}],
+        AttributeDefinitions=[
+            {"AttributeName": "case_id", "AttributeType": "S"},
+            {"AttributeName": "status", "AttributeType": "S"},
+            {"AttributeName": "created_at", "AttributeType": "S"},
+        ],
+        GlobalSecondaryIndexes=[
+            {
+                "IndexName": "status-created_at",
+                "KeySchema": [
+                    {"AttributeName": "status", "KeyType": "HASH"},
+                    {"AttributeName": "created_at", "KeyType": "RANGE"},
+                ],
+                "Projection": {"ProjectionType": "ALL"},
+            }
+        ],
         BillingMode="PAY_PER_REQUEST",
     )
     audit = dynamodb.create_table(
@@ -44,6 +58,16 @@ def create_tables(dynamodb: Any) -> tuple[Any, Any]:
         BillingMode="PAY_PER_REQUEST",
     )
     return cases, audit
+
+
+def create_counters_table(dynamodb: Any) -> Any:
+    """``pa_counters``: one item per cap and day."""
+    return dynamodb.create_table(
+        TableName="pa_counters",
+        KeySchema=[{"AttributeName": "counter_id", "KeyType": "HASH"}],
+        AttributeDefinitions=[{"AttributeName": "counter_id", "AttributeType": "S"}],
+        BillingMode="PAY_PER_REQUEST",
+    )
 
 
 def cedar_allows(tool: str, args: dict[str, Any]) -> bool:

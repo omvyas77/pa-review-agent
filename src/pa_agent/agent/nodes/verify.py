@@ -11,6 +11,7 @@ from pa_agent.agent.deps import AgentDeps
 from pa_agent.agent.state import AgentState
 from pa_agent.citations import OBSERVATION_CODES, CitationContext, verify_fact_sheet
 from pa_agent.policies.schema import FactSheet
+from pa_agent.tools.attached import case_backend
 from pa_agent.tools.backend import DocumentText, ToolBackend
 
 
@@ -45,5 +46,7 @@ def citation_context(sheet: FactSheet, patient_id: str, backend: ToolBackend) ->
 def verify(state: AgentState, deps: AgentDeps) -> AgentState:
     policy, request, sheet = state["policy"], state["request"], state["fact_sheet"]
     assert policy is not None
-    context = citation_context(sheet, request.patient_id, deps.backend)
+    # Same document sources as the evidence loop, so an attached document's quotes verify.
+    backend = case_backend(deps.backend, state["request_bundle"], request.patient_id)
+    context = citation_context(sheet, request.patient_id, backend)
     return {"verification": verify_fact_sheet(sheet, policy, context)}
