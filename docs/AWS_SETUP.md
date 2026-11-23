@@ -49,6 +49,12 @@ still can't deploy. `.claude/settings.json` also denies `cdk deploy` and `cdk de
    already in the console, the page may offer that session, so pick it. No browser? Add
    `--remote` and follow the printed link.
 
+   If the browser ends on "127.0.0.1 refused to connect", the CLI was no longer waiting for
+   the sign-in to come back to it (the command had exited, or the tab came from an earlier
+   try). Run the command again and keep the terminal open until it finishes, or use
+   `aws login --profile pa-deploy --remote`, which shows a code to paste back into the terminal
+   instead of using that local address.
+
 4. Check who you are:
 
    ```bash
