@@ -45,6 +45,16 @@ keys deploy, which is exactly what this setup avoids.)
    - Console access, if you couldn't tick it above: IAM > Users > `pa-deployer` > **Security
      credentials** tab > *Console sign-in* > **Enable console access** > Enable > *Custom
      password* > Apply. Keep the password in your password manager.
+
+     If your console shows no *Console sign-in* section, set the password from **CloudShell**
+     instead (the `>_` icon in the console's top bar; it runs as you, the administrator):
+
+     ```bash
+     read -s -p "Password for pa-deployer: " PW; echo; aws iam create-login-profile --user-name pa-deployer --password "$PW" --no-password-reset-required; unset PW
+     ```
+
+     `read -s` keeps the password off the screen and out of the shell history. A
+     `LoginProfile` block in the output means it worked; any error names what blocked it.
 4. In your terminal, give the new profile its region (this writes to `~/.aws/config`):
 
    ```bash
