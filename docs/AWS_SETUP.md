@@ -209,27 +209,39 @@ The us-east-2 values, read 2026-11-22 with `pa-deploy`:
 So the limit that bites is **10 requests per minute**, the same rate the us-east-1 runs hit. The
 token quotas are already far above what the evals use (about 10,000 tokens per call).
 
-1. Console, region **us-east-2** > **Service Quotas** > AWS services > **Amazon Bedrock**.
-2. Search `Global cross-region model inference requests per minute for Anthropic Claude Haiku 4.5`.
-3. Select it > **Request increase at account level** > **60**. Do the same for Claude Sonnet 4.6
-   with **30** (for the Phase 7 comparison). No token-quota or Nova Pro request is needed.
-4. If a quota shows *Adjustable: No*, open **Support Center > Create case > Service limit
-   increase > Amazon Bedrock** and ask for the same values. A plain justification works:
-   "Sequential batch evaluation of about 500 short requests (about 10,000 tokens each) against
-   Claude Haiku 4.5 through global cross-region inference; current limits throttle at about 10
-   requests per minute."
-5. If the request itself is refused with "explicit deny in a service control policy", the
-   organization's administrator has to raise the quota or allow the request.
+**Why the self-service request fails.** AWS's *default* for these two request quotas is 10,000 per
+minute; this account has a lower value (10) applied, as AWS often does for new accounts. Service
+Quotas only accepts requests above the default, so asking for 60 there fails with "You must
+provide a quota value greater than the default quota value of 10000.0" (seen 2026-11-22). Lifting
+an account back toward the default goes through AWS Support instead:
 
-CLI equivalent (with the deploy profile; quota codes differ per account, so list them first):
+1. Console, region **us-east-2** > search **Support** > **Support Center** > **Create case**.
+2. Choose **Looking for service quota increases?** > **Create case** (or pick *Service limit
+   increase*). Service: **Amazon Bedrock**; Region: **US East (Ohio)**.
+3. Request 1: quota *Global cross-region model inference requests per minute for Anthropic
+   Claude Haiku 4.5*, new value **60**. *Add another request*: the same quota for Claude Sonnet
+   4.6, new value **30**. No token-quota or Nova Pro request is needed.
+4. Use case description (plain text works):
+
+   > This account's applied quota for global cross-region inference requests per minute is 10 for
+   > Claude Haiku 4.5 and Claude Sonnet 4.6, below the AWS default of 10,000, so Service Quotas
+   > rejects a request for 60. We run sequential evaluations of a prior-authorization review agent
+   > on synthetic data: about 500 runs of about 6 model calls each, about 10,000 tokens per call.
+   > 10 requests per minute throttles these runs. Please raise the us-east-2 values to 60 (Haiku
+   > 4.5) and 30 (Sonnet 4.6).
+
+5. Contact method **Web** > **Submit**. The Support CLI (`aws support create-case`) needs a
+   Business support plan, so use the console.
+6. If creating the case is refused with "explicit deny in a service control policy", the
+   organization's administrator has to raise the quota for you.
+
+Check the applied values afterwards (works with `pa-dev`):
 
 ```bash
-aws service-quotas list-service-quotas --service-code bedrock --region us-east-2 --profile pa-deploy --query "Quotas[?contains(QuotaName, 'Global cross-region model inference requests per minute for Anthropic Claude')].[QuotaName,QuotaCode,Value]" --output table
+aws service-quotas get-service-quota --service-code bedrock --quota-code L-E5084BBA --region us-east-2 --profile pa-dev --query Quota.Value
 ```
 
-```bash
-aws service-quotas request-service-quota-increase --service-code bedrock --quota-code QUOTA_CODE --desired-value 60 --region us-east-2 --profile pa-deploy
-```
+(`L-E5084BBA` is Haiku 4.5 and `L-F6E116D7` is Sonnet 4.6 in this account.)
 
 Approval can take from minutes to a few days, and new accounts are sometimes granted less than
 asked. Once granted, raise `RPM` for `make eval-live` (Makefile) accordingly.
