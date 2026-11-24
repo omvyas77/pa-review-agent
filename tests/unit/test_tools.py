@@ -190,3 +190,17 @@ def test_bm25_basics() -> None:
     piece = snippet(text, "target")
     assert "target" in piece and piece.startswith("...") and piece.endswith("...")
     assert snippet("short text", "absent") == "short text"
+
+
+def test_the_warehouse_serves_many_threads_at_once(case_warehouse: Warehouse) -> None:
+    """``make api`` queries from the runner thread and request threads together; DuckDB
+    refuses concurrent calls on one connection, so the warehouse must queue them."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def read(n: int) -> int:
+        document = case_warehouse.get_document("doc-O-A1-04-abg")
+        listed = case_warehouse.list_documents(PATIENT)
+        return len(listed) + (0 if document is None else 1) + n * 0
+
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        assert set(pool.map(read, range(200))) == {3}
