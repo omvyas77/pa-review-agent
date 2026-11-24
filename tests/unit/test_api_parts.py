@@ -56,6 +56,8 @@ def test_answers_keep_only_citations_to_retrieved_passages() -> None:
     assert [c.source_id for c in answer.citations] == [real]
     assert answer.grounded and answer.prompt_version == "qa-v1" and answer.cost_usd > 0
     assert 0 < len(answer.passages) <= 6  # up to three per policy, only those that match
+    scores = [p.score for p in answer.passages]
+    assert scores == sorted(scores, reverse=True)  # best first across both policies
 
 
 def test_an_ungrounded_answer_is_replaced_by_the_guardrail() -> None:

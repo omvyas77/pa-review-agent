@@ -85,9 +85,10 @@ dev = [
     "ruff>=0.17.6",
     "types-pyyaml>=6.0.12.20261113",
 ]
-# The Streamlit review console (Phase 6 builds it with --group ui).
+# The Streamlit review console. infra/ui_bundle.py exports exactly this group for the
+# deployed console, so it lists httpx too (also a main dependency).
 ui = [
-    "plotly>=7.1.0",
+    "httpx>=0.28.1",
     "streamlit>=1.67.0",
 ]
 # Eval report charts (pa_agent.evals.report).

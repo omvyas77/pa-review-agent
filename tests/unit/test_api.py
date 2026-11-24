@@ -458,6 +458,7 @@ def test_recorded_cases_flow_through_the_api(
     assert (view["status"], view["reason_codes"]) == (status, codes), view["errors"]
     assert view["fact_sheet"] is not None and view["criteria"]
     assert view["request"]["case_id"] == case and "request_bundle" not in view
+    assert [c["id"] for c in view["policy"]["criteria"]] == list(view["criteria"])
     cited = {
         e["document_id"]
         for fact in view["fact_sheet"]["facts"].values()
@@ -470,3 +471,62 @@ def test_recorded_cases_flow_through_the_api(
     )
     recorded = [e for e in view["audit"] if e["event_type"] == "DECISION_RECORDED"][0]
     assert recorded["details"]["case_id"] == case_id  # recorded under the API's case id
+
+
+def test_pend_then_resubmit_then_approve_on_replays(
+    replay_client: tuple[TestClient, ApiServices],
+) -> None:
+    """BUILD_PLAN Phase 6 flow 2, offline: O-P1-01 pends for OX400; the provider sends the
+    prepared blood gas report (data/demo/O-P1-01.json); version 2 is approved."""
+    from pa_agent.demo import load_resubmission, resubmitted_document
+
+    client, services = replay_client
+    case_id = submit(client, "O-P1-01")
+    assert client.get(f"/cases/{case_id}", headers=HEADERS).json()["status"] == "PENDED"
+    document = resubmitted_document("O-P1-01", "pt-O-P1-01")
+    response = client.post(
+        f"/cases/{case_id}/supporting-info", json={"documents": [document]}, headers=HEADERS
+    )
+    assert response.status_code == 202, response.text
+    view = client.get(f"/cases/{case_id}", headers=HEADERS).json()
+    expected = load_resubmission("O-P1-01")["expected"]
+    assert (view["version"], view["status"], view["outcome"]) == (2, "APPROVED", "APPROVE")
+    assert view["criteria"] == expected["expected_criteria"]
+    po2 = view["fact_sheet"]["facts"]["po2_mmhg"]
+    assert po2["value"] == 55
+    assert po2["evidence"][0]["document_id"] == "doc-O-P1-01-abg-resubmitted"
+    assert view["verification"]["po2_mmhg"]["verified"] is True
+    assert [e["event_type"] for e in view["audit"]] == [
+        "SUBMITTED",
+        "RUN_STARTED",
+        "DECISION_RECORDED",
+        "SUPPORTING_INFO_ADDED",
+        "RUN_STARTED",
+        "DECISION_RECORDED",
+    ]
+    poll = client.get(f"/fhir/ClaimResponse/{case_id}", headers=HEADERS).json()
+    assert (poll["outcome"], poll["disposition"]) == ("complete", "Approved")
+
+
+def test_the_console_sends_the_same_document_the_recording_used() -> None:
+    """The replay is tied to the exact document; the console must build it identically."""
+    import sys
+
+    from pa_agent.config import REPO_ROOT
+    from pa_agent.demo import resubmitted_document
+
+    sys.path.insert(0, str(REPO_ROOT / "ui"))
+    import views
+
+    prepared = views.resubmission_for("O-P1-01")
+    assert prepared is not None
+    console = views.document_reference(
+        document_id=prepared.document_id,
+        patient_id="pt-O-P1-01",
+        date=prepared.date,
+        text=prepared.text,
+        type_code=prepared.type_code,
+        type_display=prepared.type_display,
+        author=prepared.author,
+    )
+    assert console == resubmitted_document("O-P1-01", "pt-O-P1-01")

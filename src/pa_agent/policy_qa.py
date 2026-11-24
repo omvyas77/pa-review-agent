@@ -55,11 +55,14 @@ def answer_question(
 ) -> PolicyAnswer:
     question = " ".join(question.split())[:MAX_QUESTION_CHARS]
     prompt = chat_prompt(PROMPT)
-    passages = [
-        passage
-        for policy_id in policy_ids
-        for passage in retriever.retrieve(policy_id, question, PASSAGES_PER_POLICY)
-    ]
+    passages = sorted(
+        (
+            passage
+            for policy_id in policy_ids
+            for passage in retriever.retrieve(policy_id, question, PASSAGES_PER_POLICY)
+        ),
+        key=lambda passage: -passage.score,  # best first, whichever policy it comes from
+    )
     if not passages:
         return PolicyAnswer(
             question=question,

@@ -29,6 +29,7 @@ import json
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any, Literal, Protocol
 
 from fastapi import FastAPI, Header, Query, Request
@@ -62,6 +63,7 @@ from pa_agent.fhir.pas import (
 )
 from pa_agent.limits import CASES, QUESTIONS, DailyCounter
 from pa_agent.logs import log_event
+from pa_agent.policies.loader import PolicySet, default_policies
 from pa_agent.policy_qa import MAX_QUESTION_CHARS, PolicyAnswer
 
 log = logging.getLogger(__name__)
@@ -111,13 +113,51 @@ class SupportingInfoBody(BaseModel):
     documents: list[dict[str, Any]] = Field(min_length=1, max_length=10)
 
 
+class CriterionView(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    id: str
+    text: str
+    source_quote: str  # verbatim NCD text, so the reviewer can check the encoding
+
+
+class PolicyView(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    policy_id: str
+    title: str
+    source_url: str
+    criteria: list[CriterionView]
+
+
 class CaseView(CaseRecord):
     """``GET /cases/{case_id}``: the case without the raw Bundle, plus what a reviewer reads."""
 
     request_bundle: dict[str, Any] = Field(default_factory=dict, exclude=True)
     request: PasRequest | None = None
+    policy: PolicyView | None = None
     documents: list[ViewDocument] = []
     audit: list[AuditEvent] = []
+
+
+@lru_cache(maxsize=1)
+def _policies() -> PolicySet:
+    return default_policies()
+
+
+def policy_view(hcpcs: str) -> PolicyView | None:
+    policy = _policies().for_hcpcs(hcpcs) if hcpcs else None
+    if policy is None:
+        return None
+    return PolicyView(
+        policy_id=policy.policy_id,
+        title=policy.title,
+        source_url=policy.source_url,
+        criteria=[
+            CriterionView(id=c.id, text=c.text, source_quote=c.source_quote)
+            for c in policy.criteria
+        ],
+    )
 
 
 # --- errors -----------------------------------------------------------------------------------
@@ -211,6 +251,7 @@ def create_app(services: ApiServices, docs: bool = True) -> FastAPI:
             {
                 **case.model_dump(),
                 "request": request,
+                "policy": policy_view(case.hcpcs),
                 "documents": documents,
                 "audit": services.cases.audit(case.case_id),
             }

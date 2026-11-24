@@ -206,7 +206,8 @@ def local_services(
                 guardrails=NoopGuardrails(),
                 policy_ids=policy_ids,
             )
-        passages = [p for pid in policy_ids for p in retriever.retrieve(pid, question, 3)]
+        found = [p for pid in policy_ids for p in retriever.retrieve(pid, question, 3)]
+        passages = sorted(found, key=lambda passage: -passage.score)
         return PolicyAnswer(
             question=question,
             answer="Model calls are off (replay mode); these are the closest policy passages.",
