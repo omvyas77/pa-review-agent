@@ -66,11 +66,14 @@ class UiStack(Stack):
         super().__init__(scope, construct_id, **kwargs)
         bundle = s3_assets.Asset(self, "UiBundle", path=str(ui_bundle_dir))
 
+        # Retained when the stack is deleted or rolled back: the first two console deploys
+        # failed inside the container and each rollback deleted the only logs that could say
+        # why (2026-11-24). One month of retention keeps the cost at cents.
         log_group = logs.LogGroup(
             self,
             "ConsoleLogs",
             retention=logs.RetentionDays.ONE_MONTH,
-            removal_policy=RemovalPolicy.DESTROY,
+            removal_policy=RemovalPolicy.RETAIN,
         )
         task = ecs.FargateTaskDefinition(
             self,
@@ -94,7 +97,15 @@ class UiStack(Stack):
             logging=ecs.LogDrivers.aws_logs(stream_prefix="fetch", log_group=log_group),
         )
         fetch.add_mount_points(app_mount)
-        bundle.grant_read(task.task_role)
+        # Only the console zip. `bundle.grant_read` would allow the whole CDK assets bucket
+        # (every stack's code); the bucket's AWS-managed KMS key decrypts for S3 readers.
+        task.task_role.add_to_principal_policy(
+            iam.PolicyStatement(
+                sid="ReadConsoleBundle",
+                actions=["s3:GetObject"],
+                resources=[bundle.bucket.arn_for_objects(bundle.s3_object_key)],
+            )
+        )
 
         main = task.add_container(
             "Main",

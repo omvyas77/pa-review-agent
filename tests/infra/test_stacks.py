@@ -691,9 +691,17 @@ def test_the_console_runs_stock_images_with_its_code_from_s3(stacks: dict[str, T
     (port,) = containers["Main"]["PortMappings"]
     assert (port["ContainerPort"], port["Name"]) == (8501, "streamlit")
     assert "streamlit run ui/app.py" in containers["Main"]["Command"][0]
-    # The task role reads the console zip and nothing else.
-    task_actions = _role_actions(template, "TaskTaskRole")
-    assert task_actions and all(a.startswith("s3:") for a in task_actions)
+    # The task role reads the console zip and nothing else (not the whole assets bucket).
+    assert _role_actions(template, "TaskTaskRole") == ["s3:GetObject"]
+    task_policy = next(
+        p
+        for k, p in resources(template, "AWS::IAM::Policy").items()
+        if k.startswith("TaskTaskRole")
+    )
+    (statement,) = task_policy["Properties"]["PolicyDocument"]["Statement"]
+    assert ".zip" in json.dumps(statement["Resource"])
+    (logs_group,) = resources(template, "AWS::Logs::LogGroup").values()
+    assert logs_group["DeletionPolicy"] == "Retain"  # a failed deploy keeps its logs
 
 
 def test_no_stack_builds_or_pushes_an_image(stacks: dict[str, Template], tmp_path: Path) -> None:
