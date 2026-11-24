@@ -139,3 +139,30 @@ def test_demo_reset_deletes_cases_only_after_confirmation(cases_table: Any) -> N
     assert asked == [30] and cases_table.scan()["Count"] == 30
     assert clear_cases(cases_table, lambda n: True) == 30
     assert cases_table.scan()["Count"] == 0
+
+
+class FakeCloudFormation:
+    def __init__(self, error: Exception | None = None) -> None:
+        self.error = error
+
+    def describe_stacks(self, StackName: str) -> dict[str, Any]:  # noqa: N803 (boto3 name)
+        if self.error is not None:
+            raise self.error
+        return {"Stacks": [{"Outputs": [{"OutputKey": "ApiUrl", "OutputValue": "https://x/"}]}]}
+
+
+def test_a_missing_stack_says_how_to_deploy_it() -> None:
+    from botocore.exceptions import ClientError
+
+    from pa_agent.runtime.deployed import StackNotDeployed, stack_outputs
+
+    assert stack_outputs(FakeCloudFormation(), "PaApi") == {"ApiUrl": "https://x/"}
+    missing = ClientError(
+        {"Error": {"Code": "ValidationError", "Message": "Stack with id PaApi does not exist"}},
+        "DescribeStacks",
+    )
+    with pytest.raises(StackNotDeployed, match="PaApi is not deployed.*section 6"):
+        stack_outputs(FakeCloudFormation(missing), "PaApi")
+    denied = ClientError({"Error": {"Code": "AccessDenied", "Message": "no"}}, "DescribeStacks")
+    with pytest.raises(ClientError):  # any other error is not hidden
+        stack_outputs(FakeCloudFormation(denied), "PaApi")

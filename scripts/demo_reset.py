@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from pa_agent.runtime.deployed import clear_cases, owner_session, stack_outputs
+from pa_agent.runtime.deployed import StackNotDeployed, clear_cases, owner_session, stack_outputs
 
 REGION = "us-east-2"
 
@@ -36,4 +36,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except StackNotDeployed as error:
+        sys.exit(str(error))  # the message on stderr, exit status 1, no traceback

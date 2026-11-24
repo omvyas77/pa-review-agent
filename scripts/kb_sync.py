@@ -15,7 +15,13 @@ import argparse
 import sys
 
 from pa_agent.retrieval import BedrockKbRetriever
-from pa_agent.runtime.deployed import owner_session, stack_outputs, sync_knowledge_base, to_json
+from pa_agent.runtime.deployed import (
+    StackNotDeployed,
+    owner_session,
+    stack_outputs,
+    sync_knowledge_base,
+    to_json,
+)
 
 REGION = "us-east-2"
 
@@ -43,4 +49,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except StackNotDeployed as error:
+        sys.exit(str(error))  # the message on stderr, exit status 1, no traceback

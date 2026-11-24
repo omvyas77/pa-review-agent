@@ -45,9 +45,30 @@ class Check(BaseModel):
     detail: str = ""
 
 
+class StackNotDeployed(RuntimeError):
+    """A stack the script needs doesn't exist yet; the message says how to deploy it."""
+
+
 def stack_outputs(cloudformation: Any, stack_name: str) -> dict[str, str]:
-    """A stack's CloudFormation outputs as ``{OutputKey: OutputValue}``."""
-    (stack,) = cloudformation.describe_stacks(StackName=stack_name)["Stacks"]
+    """A stack's CloudFormation outputs as ``{OutputKey: OutputValue}``.
+
+    A stack that doesn't exist raises ``StackNotDeployed`` with the next step, instead of
+    botocore's traceback: running a check before the deploy is an easy mistake (2026-11-23,
+    ``make verify-live`` before the Phase 6 stacks existed).
+    """
+    from botocore.exceptions import ClientError
+
+    try:
+        (stack,) = cloudformation.describe_stacks(StackName=stack_name)["Stacks"]
+    except ClientError as error:
+        message = error.response.get("Error", {}).get("Message", "")
+        if "does not exist" not in message:
+            raise
+        raise StackNotDeployed(
+            f"Stack {stack_name} is not deployed in this account and region yet. Deploy first "
+            "(docs/AWS_SETUP.md: section 5 for the Phase 5 stacks, section 6 for PaApi and "
+            "PaUi), then run this again."
+        ) from error
     return {o["OutputKey"]: o["OutputValue"] for o in stack.get("Outputs", [])}
 
 

@@ -27,7 +27,14 @@ import httpx
 from boto3.dynamodb.conditions import Key
 
 from pa_agent.limits import CASES
-from pa_agent.runtime.deployed import Check, case_ids, owner_session, report, stack_outputs
+from pa_agent.runtime.deployed import (
+    Check,
+    StackNotDeployed,
+    case_ids,
+    owner_session,
+    report,
+    stack_outputs,
+)
 from pa_agent.runtime.live_checks import (
     LiveApi,
     check_daily_cap,
@@ -96,4 +103,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except StackNotDeployed as error:
+        sys.exit(str(error))  # the message on stderr, exit status 1, no traceback

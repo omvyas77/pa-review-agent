@@ -30,6 +30,7 @@ from pa_agent.runtime.contract import InvocationRequest
 from pa_agent.runtime.deployed import (
     SMOKE_CASES,
     Check,
+    StackNotDeployed,
     check_case,
     check_tools,
     check_violation,
@@ -96,4 +97,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except StackNotDeployed as error:
+        sys.exit(str(error))  # the message on stderr, exit status 1, no traceback
