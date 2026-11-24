@@ -788,3 +788,21 @@ def test_the_console_imports_nothing_from_pa_agent() -> None:
     """The console talks to the API over HTTP only; it ships without the pa_agent package."""
     for path in (REPO_ROOT / "ui").rglob("*.py"):
         assert "pa_agent" not in path.read_text(encoding="utf-8"), path
+
+
+def test_express_mode_can_look_up_internet_gateways_before_the_service_starts(
+    stacks: dict[str, Template],
+) -> None:
+    """The managed policy lacks ec2:DescribeInternetGateways; the first deploy failed on it."""
+    template = stacks["PaUi"]
+    policies = {
+        logical_id: policy
+        for logical_id, policy in resources(template, "AWS::IAM::Policy").items()
+        if logical_id.startswith("ExpressInternetGatewayLookup")
+    }
+    ((policy_id, policy),) = policies.items()
+    (statement,) = policy["Properties"]["PolicyDocument"]["Statement"]
+    assert actions(statement) == ["ec2:DescribeInternetGateways"]
+    assert json.dumps(policy["Properties"]["Roles"]).count("ExpressInfrastructureRole") == 1
+    (service,) = resources(template, "AWS::ECS::ExpressGatewayService").values()
+    assert policy_id in service["DependsOn"]

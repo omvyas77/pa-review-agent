@@ -125,6 +125,23 @@ class UiStack(Stack):
                 iam.ManagedPolicy.from_aws_managed_policy_name(INFRASTRUCTURE_POLICY)
             ],
         )
+        # The managed policy (v6, edited 2026-02-12) allows DescribeVpcs, DescribeSubnets and
+        # DescribeRouteTables but not DescribeInternetGateways, which Express Mode calls to check
+        # that the default VPC's subnets are public. The first deploy failed on exactly that
+        # denial (2026-11-24, seen in CloudTrail via `cdk diagnose`). Read-only, and EC2
+        # Describe calls don't support resource-level permissions, hence "*".
+        gateway_lookup = iam.Policy(
+            self,
+            "ExpressInternetGatewayLookup",
+            roles=[infrastructure_role],
+            statements=[
+                iam.PolicyStatement(
+                    sid="DescribeInternetGateways",
+                    actions=["ec2:DescribeInternetGateways"],
+                    resources=["*"],
+                )
+            ],
+        )
         # An L1 cluster: the L2 `ecs.Cluster` would create a whole new VPC.
         cluster = ecs.CfnCluster(self, "Cluster", cluster_name="pa-review")
         network = (
@@ -147,5 +164,7 @@ class UiStack(Stack):
                 min_task_count=1, max_task_count=1
             ),
         )
+        # The role's ARN alone doesn't make CloudFormation wait for the extra policy.
+        self.service.node.add_dependency(gateway_lookup)
         CfnOutput(self, "ConsoleUrl", value=self.service.attr_endpoint)
         CfnOutput(self, "ConsoleLogGroup", value=log_group.log_group_name)
