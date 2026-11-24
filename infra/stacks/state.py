@@ -9,6 +9,10 @@
 Both are on-demand (no idle cost), encrypted with an AWS-managed key, and keep point-in-time
 recovery (35 days of restore points), so even a buggy writer can be rolled back.
 
+A third, tiny table (Phase 6, owner decision 2026-11-23), ``pa_counters``, holds the API's daily
+caps: one item per cap and day, incremented atomically, deleted by DynamoDB's TTL two days
+later. It has no point-in-time recovery: losing a day's count only resets a cap.
+
 Deleted with the stack because all data is synthetic; a production deployment would retain the
 audit table and turn on deletion protection.
 """
@@ -55,5 +59,16 @@ class StateStack(Stack):
             sort_key=dynamodb.Attribute(name="created_at", type=STRING),
         )
         self.audit = _table(self, "Audit", audit_name, sort_key="ts_event")
+        self.counters = dynamodb.Table(
+            self,
+            "Counters",
+            table_name=Settings.model_fields["pa_table_counters"].default,
+            partition_key=dynamodb.Attribute(name="counter_id", type=STRING),
+            billing_mode=dynamodb.BillingMode.PAY_PER_REQUEST,
+            encryption=dynamodb.TableEncryption.AWS_MANAGED,
+            time_to_live_attribute="expires_at",
+            removal_policy=RemovalPolicy.DESTROY,
+        )
         CfnOutput(self, "CasesTable", value=self.cases.table_name)
         CfnOutput(self, "AuditTable", value=self.audit.table_name)
+        CfnOutput(self, "CountersTable", value=self.counters.table_name)

@@ -11,6 +11,8 @@ folder and uploads it to S3 with the rest of the file assets.
    3.12, binary wheels only (``--only-binary :all:``), nothing re-resolved (``--no-deps``).
 3. Copy ``src/pa_agent``, ``config/`` and ``data/policies/``, and ``bundle_main.py`` as
    ``main.py``; drop ``__pycache__`` folders.
+4. Write ``metrics_latest.json``: the headline numbers of the committed eval runs, which the
+   API serves at ``GET /metrics/latest`` (the deployed API can't read ``results/``).
 
 The same folder serves the agent and both Lambdas, so CDK uploads it once. Its size is checked
 against Lambda's 250 MB unzipped limit (AgentCore allows 750 MB).
@@ -18,12 +20,14 @@ against Lambda's 250 MB unzipped limit (AgentCore allows 750 MB).
 
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 import tempfile
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
+from pa_agent.api.metrics import latest_metrics
 from stacks.common import REPO_ROOT
 
 DEFAULT_BUNDLE_DIR = REPO_ROOT / "build" / "bundle"
@@ -98,6 +102,8 @@ def build_bundle(out_dir: Path = DEFAULT_BUNDLE_DIR, run: Runner = _run) -> Path
     shutil.copytree(REPO_ROOT / "config", out_dir / "config", ignore=ignore)
     shutil.copytree(REPO_ROOT / "data" / "policies", out_dir / "data" / "policies", ignore=ignore)
     shutil.copy2(REPO_ROOT / "infra" / "bundle_main.py", out_dir / "main.py")
+    metrics = latest_metrics(REPO_ROOT / "results")
+    (out_dir / "metrics_latest.json").write_text(json.dumps(metrics, indent=2, sort_keys=True))
     for cache in [p for p in out_dir.rglob("__pycache__") if p.is_dir()]:
         shutil.rmtree(cache)
     # AgentCore asks for 644 files and 755 folders in a code package.

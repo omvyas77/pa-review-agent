@@ -1,12 +1,14 @@
-"""Upload the deployment bundle in retried chunks before `cdk deploy` (owner only).
+"""Upload the two zip bundles in retried chunks before `cdk deploy` (owner only).
 
     make publish-bundle        # = make synth, then this script with --profile pa-deploy
 
-The bundle (agent and both Lambdas) is a ~51 MB zip. CDK uploads it in one stream, which the
-owner's network dropped on the first deploy; this script uploads it in 8 MB chunks with
-retries, to the exact S3 key CDK expects, so `cdk deploy` then finds it and skips its own
-upload. If the zip is already in S3 it does nothing. Run it whenever src/, config/ or
-data/policies/ changed since the last deploy.
+* the deployment bundle (agent, tool, API and runner Lambdas), about 51 MB zipped;
+* the console bundle (Streamlit and ui/), about 107 MB zipped (Phase 6).
+
+CDK uploads each in one stream, which the owner's network dropped on the first deploy; this
+script uploads them in 8 MB chunks with retries, to the exact S3 keys CDK expects, so
+`cdk deploy` then finds them and skips its own upload. A zip already in S3 is skipped. Run it
+whenever src/, config/, data/policies/, ui/ or data/demo/ changed since the last deploy.
 """
 
 from __future__ import annotations
@@ -20,6 +22,8 @@ from pa_agent.config import REPO_ROOT
 from pa_agent.runtime.deployed import bundle_asset, owner_session, publish_bundle, resolve_bucket
 
 REGION = "us-east-2"
+# The stack whose assets manifest names each zip: the shared bundle, then the console.
+ASSET_STACKS = ("PaTools", "PaUi")
 
 
 def main() -> int:
@@ -27,11 +31,12 @@ def main() -> int:
     parser.add_argument("--profile", default=None, help="AWS profile (the owner's pa-deploy)")
     args = parser.parse_args()
     session = owner_session(args.profile, REGION)
-    asset = bundle_asset(REPO_ROOT / "infra" / "cdk.out" / "PaTools.assets.json")
     account = session.client("sts").get_caller_identity()["Account"]
     s3 = session.client("s3", config=Config(retries={"mode": "adaptive", "max_attempts": 10}))
-    bucket = resolve_bucket(asset.bucket, account, REGION)
-    print(publish_bundle(s3, bucket, asset, REPO_ROOT / "build" / "upload"))
+    for stack in ASSET_STACKS:
+        asset = bundle_asset(REPO_ROOT / "infra" / "cdk.out" / f"{stack}.assets.json")
+        bucket = resolve_bucket(asset.bucket, account, REGION)
+        print(f"{stack}: {publish_bundle(s3, bucket, asset, REPO_ROOT / 'build' / 'upload')}")
     return 0
 
 

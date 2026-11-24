@@ -9,13 +9,16 @@ Context values (``cdk.json``, ``~/.cdk.json`` or ``-c key=value``):
 * ``agentTracing``: ``true`` sends the runtime's traces to X-Ray. It needs CloudWatch
   Transaction Search turned on for the account first (``docs/AWS_SETUP.md`` section 5), so it is
   ``false`` in ``cdk.json``.
+* ``uiSubnetIds`` (optional): comma-separated public subnet ids for the console. Without it,
+  ECS Express Mode uses the account's default VPC.
 
 Before synthesis, two local folders are rebuilt, both reproducibly, so their asset hashes
 only change when their inputs do:
 
 * the case-patient warehouse (Parquet) from the committed case charts;
 * the deployment bundle (``infra/bundle.py``): Linux arm64 libraries from ``uv.lock`` plus the
-  ``pa_agent`` source, used by the agent and both Lambdas. No Docker is involved.
+  ``pa_agent`` source, used by the agent and the four Lambdas. No Docker is involved.
+* the console bundle (``infra/ui_bundle.py``): Streamlit's Linux arm64 libraries plus ``ui/``.
 """
 
 from __future__ import annotations
@@ -29,6 +32,7 @@ from bundle import build_bundle
 from pa_agent.data.flatten import build_case_warehouse
 from stacks import build_app
 from stacks.common import REGION
+from ui_bundle import build_ui_bundle
 
 
 def main() -> None:
@@ -42,6 +46,8 @@ def main() -> None:
     policy_mode = app.node.try_get_context("policyMode") or "LOG_ONLY"
     # Context values given with -c arrive as strings, values from cdk.json as JSON booleans.
     tracing = str(app.node.try_get_context("agentTracing")).lower() == "true"
+    subnets = str(app.node.try_get_context("uiSubnetIds") or "")
+    ui_subnet_ids = [s.strip() for s in subnets.split(",") if s.strip()] or None
     # The account comes from the credentials the CDK CLI runs with; the region is fixed.
     env = Environment(account=os.environ.get("CDK_DEFAULT_ACCOUNT"), region=REGION)
     build_app(
@@ -51,7 +57,9 @@ def main() -> None:
         policy_mode=policy_mode,
         warehouse_dir=build_case_warehouse(),
         bundle_dir=build_bundle(),
+        ui_bundle_dir=build_ui_bundle(),
         tracing=tracing,
+        ui_subnet_ids=ui_subnet_ids,
     )
     app.synth()
 

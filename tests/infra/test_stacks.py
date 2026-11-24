@@ -58,6 +58,7 @@ def synth(
         policy_mode=policy_mode,
         warehouse_dir=warehouse,
         bundle_dir=fake_bundle(tmp / "bundle"),
+        ui_bundle_dir=fake_bundle(tmp / "ui_bundle"),
         tracing=tracing,
     )
 
@@ -99,6 +100,8 @@ def test_the_app_has_one_stack_per_concern(stacks: dict[str, Template]) -> None:
         "PaState",
         "PaTools",
         "PaAgent",
+        "PaApi",
+        "PaUi",
         "PaObservability",
     }
 
@@ -226,8 +229,9 @@ def test_tables_are_on_demand_with_point_in_time_recovery(stacks: dict[str, Temp
         t["Properties"]["TableName"]: t["Properties"]
         for t in resources(template, "AWS::DynamoDB::Table").values()
     }
-    assert set(tables) == {"pa_cases", "pa_audit"}
-    for props in tables.values():
+    assert set(tables) == {"pa_cases", "pa_audit", "pa_counters"}
+    for name in ("pa_cases", "pa_audit"):
+        props = tables[name]
         assert props["BillingMode"] == "PAY_PER_REQUEST"
         assert props["PointInTimeRecoverySpecification"] == {"PointInTimeRecoveryEnabled": True}
         assert props["SSESpecification"]["SSEEnabled"] is True
@@ -517,6 +521,8 @@ def test_bundle_installs_linux_arm64_wheels_from_the_lock_without_pyarrow(tmp_pa
     assert (bundle / "data" / "policies" / "ncd_240_4.json").exists()
     assert not list(bundle.rglob("__pycache__"))
     assert oct((bundle / "main.py").stat().st_mode & 0o777) == "0o644"
+    metrics = json.loads((bundle / "metrics_latest.json").read_text())
+    assert {run["case_set"] for run in metrics["runs"]} == {"all", "hard"}
 
 
 def test_an_oversized_bundle_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -525,21 +531,32 @@ def test_an_oversized_bundle_is_refused(tmp_path: Path, monkeypatch: pytest.Monk
         build_bundle(tmp_path / "bundle", run=lambda command: None)
 
 
-def test_bundle_main_exposes_both_lambda_handlers(tmp_path: Path) -> None:
+def test_bundle_main_exposes_every_lambda_handler(tmp_path: Path) -> None:
     """``main.py`` puts ``src`` on the path and re-exports the handlers Lambda calls."""
     (tmp_path / "main.py").write_text((REPO_ROOT / "infra" / "bundle_main.py").read_text())
     (tmp_path / "src").symlink_to(REPO_ROOT / "src")
-    probe = "import main; print(main.tools_handler.__name__, main.record_handler.__name__)"
+    probe = (
+        "import sys, main; print(*(f.__name__ for f in (main.tools_handler, main.record_handler,"
+        " main.api_handler, main.runner_handler)), 'fastapi.routing' in sys.modules)"
+    )
     out = subprocess.run(
         [sys.executable, "-c", probe], cwd=tmp_path, capture_output=True, text=True, check=True
     )
-    assert out.stdout.split() == ["tools_handler", "record_handler"]
+    # The API is imported only when its handler runs, so the tool Lambdas stay lean.
+    assert out.stdout.split() == [
+        "tools_handler",
+        "record_handler",
+        "api_handler",
+        "runner_handler",
+        "False",
+    ]
 
 
 def test_the_deployed_code_paths_never_import_pyarrow() -> None:
     probe = (
         "import sys; import pa_agent.runtime.tool_lambdas, pa_agent.runtime.agentcore_app, "
-        "pa_agent.agent.factory, pa_agent.tools.gateway; print('pyarrow' in sys.modules)"
+        "pa_agent.agent.factory, pa_agent.tools.gateway, pa_agent.api.handler, "
+        "pa_agent.runtime.runner; print('pyarrow' in sys.modules)"
     )
     out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, check=True)
     assert out.stdout.strip() == "False"
@@ -551,5 +568,223 @@ def test_ui_and_report_libraries_are_not_runtime_dependencies() -> None:
     for library in ("streamlit", "plotly", "matplotlib", "pandas"):
         assert library not in runtime
     groups = project["dependency-groups"]
-    assert {"streamlit", "plotly"} <= {d.split(">")[0] for d in groups["ui"]}
+    # Plotly left the ui group in Phase 6: nothing used it, and the group is now exactly what
+    # the deployed console installs (infra/ui_bundle.py).
+    assert {d.split(">")[0] for d in groups["ui"]} == {"streamlit", "httpx"}
     assert set(project["tool"]["uv"]["default-groups"]) == {"dev", "infra", "ui", "reports"}
+
+
+# --- Phase 6: counters, API, runner, console --------------------------------------------------
+
+
+def test_the_counters_table_expires_old_days(stacks: dict[str, Template]) -> None:
+    stacks["PaState"].has_resource_properties(
+        "AWS::DynamoDB::Table",
+        {
+            "TableName": "pa_counters",
+            "BillingMode": "PAY_PER_REQUEST",
+            "KeySchema": [{"AttributeName": "counter_id", "KeyType": "HASH"}],
+            "TimeToLiveSpecification": {"AttributeName": "expires_at", "Enabled": True},
+        },
+    )
+
+
+def test_the_http_api_stage_is_throttled(stacks: dict[str, Template]) -> None:
+    template = stacks["PaApi"]
+    template.has_resource_properties(
+        "AWS::ApiGatewayV2::Stage",
+        {
+            "StageName": "$default",
+            "AutoDeploy": True,
+            "DefaultRouteSettings": {"ThrottlingRateLimit": 5, "ThrottlingBurstLimit": 10},
+        },
+    )
+    (route,) = resources(template, "AWS::ApiGatewayV2::Route").values()
+    assert route["Properties"]["RouteKey"] == "ANY /{proxy+}"
+
+
+def test_the_api_secret_is_generated_never_written(stacks: dict[str, Template]) -> None:
+    (secret,) = resources(stacks["PaApi"], "AWS::SecretsManager::Secret").values()
+    props = secret["Properties"]
+    assert "SecretString" not in props
+    assert props["GenerateSecretString"] == {"ExcludePunctuation": True, "PasswordLength": 32}
+    assert props["Name"] == "pa-review-agent/api-secret"
+
+
+def _functions(template: Template) -> dict[str, dict[str, Any]]:
+    return {
+        f["Properties"]["Handler"]: f["Properties"]
+        for f in resources(template, "AWS::Lambda::Function").values()
+        if f["Properties"].get("Handler", "").startswith("main.")
+    }
+
+
+def _role_actions(template: Template, prefix: str) -> list[str]:
+    granted: list[str] = []
+    for logical_id, policy in resources(template, "AWS::IAM::Policy").items():
+        if logical_id.startswith(prefix):
+            for statement in policy["Properties"]["PolicyDocument"]["Statement"]:
+                granted += actions(statement)
+    return sorted(set(granted))
+
+
+def test_api_and_runner_are_arm64_zips_from_the_shared_bundle(
+    stacks: dict[str, Template],
+) -> None:
+    functions = _functions(stacks["PaApi"])
+    assert set(functions) == {"main.api_handler", "main.runner_handler"}
+    for props in functions.values():
+        assert props.get("PackageType", "Zip") == "Zip"
+        assert (props["Runtime"], props["Architectures"]) == ("python3.12", ["arm64"])
+    api, runner = functions["main.api_handler"], functions["main.runner_handler"]
+    assert api["Timeout"] == 29 and runner["Timeout"] == 300
+    env = api["Environment"]["Variables"]
+    assert env["PA_DAILY_CASE_CAP"] == "200" and env["PA_LLM_MODE"] == "live"
+    assert env["PA_RETRIEVER"] == "bedrock_kb" and env["PA_GUARDRAILS"] == "bedrock"
+
+
+def test_the_runner_has_no_automatic_retries(stacks: dict[str, Template]) -> None:
+    stacks["PaApi"].has_resource_properties(
+        "AWS::Lambda::EventInvokeConfig",
+        {"MaximumRetryAttempts": 0, "MaximumEventAgeInSeconds": 900},
+    )
+
+
+def test_api_and_runner_roles_are_least_privilege(stacks: dict[str, Template]) -> None:
+    template = stacks["PaApi"]
+    assert _role_actions(template, "RunnerFunction") == [
+        "bedrock-agentcore:InvokeAgentRuntime",
+        "bedrock-agentcore:StopRuntimeSession",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+    ]
+    api = _role_actions(template, "ApiFunction")
+    assert {
+        "bedrock:ApplyGuardrail",
+        "bedrock:InvokeModel",
+        "bedrock:Retrieve",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:UpdateItem",
+        "lambda:InvokeFunction",
+        "secretsmanager:GetSecretValue",
+    } <= set(api)
+    assert not [a for a in api if a.startswith(("dynamodb:Delete", "dynamodb:Scan", "s3:"))]
+
+
+def test_the_console_runs_stock_images_with_its_code_from_s3(stacks: dict[str, Template]) -> None:
+    template = stacks["PaUi"]
+    (task,) = resources(template, "AWS::ECS::TaskDefinition").values()
+    props = task["Properties"]
+    assert (props["Cpu"], props["Memory"]) == ("512", "1024")
+    assert props["RuntimePlatform"]["CpuArchitecture"] == "ARM64"
+    containers = {c["Name"]: c for c in props["ContainerDefinitions"]}
+    assert set(containers) == {"Main", "Fetch"}
+    assert containers["Fetch"]["Image"] == "public.ecr.aws/aws-cli/aws-cli:2.32.0"
+    assert containers["Main"]["Image"] == (
+        "public.ecr.aws/docker/library/python:3.12.12-slim-bookworm"
+    )
+    assert containers["Fetch"]["Essential"] is False
+    assert containers["Main"]["DependsOn"] == [{"Condition": "SUCCESS", "ContainerName": "Fetch"}]
+    (port,) = containers["Main"]["PortMappings"]
+    assert (port["ContainerPort"], port["Name"]) == (8501, "streamlit")
+    assert "streamlit run ui/app.py" in containers["Main"]["Command"][0]
+    # The task role reads the console zip and nothing else.
+    task_actions = _role_actions(template, "TaskTaskRole")
+    assert task_actions and all(a.startswith("s3:") for a in task_actions)
+
+
+def test_no_stack_builds_or_pushes_an_image(stacks: dict[str, Template], tmp_path: Path) -> None:
+    """Images are pulled from ECR Public as published; no Docker build, no ECR push."""
+    for name, template in stacks.items():
+        body = json.dumps(template.to_json())
+        assert "ContainerAssetPublishing" not in body and ".dkr.ecr." not in body, name
+
+
+def test_express_mode_serves_the_console_behind_its_health_check(
+    stacks: dict[str, Template],
+) -> None:
+    template = stacks["PaUi"]
+    (service,) = resources(template, "AWS::ECS::ExpressGatewayService").values()
+    props = service["Properties"]
+    assert props["ServiceName"] == "pa-review-console"
+    assert props["HealthCheckPath"] == "/_stcore/health"
+    assert props["ScalingTarget"] == {"MaxTaskCount": 1, "MinTaskCount": 1}
+    assert "TaskDefinitionArn" in props and "PrimaryContainer" not in props
+    assert "NetworkConfiguration" not in props  # the default VPC unless uiSubnetIds is set
+    template.has_resource_properties(
+        "AWS::IAM::Role",
+        {
+            "AssumeRolePolicyDocument": Match.object_like(
+                {"Statement": [Match.object_like({"Principal": {"Service": "ecs.amazonaws.com"}})]}
+            ),
+            "ManagedPolicyArns": [
+                Match.object_like(
+                    {
+                        "Fn::Join": Match.array_with(
+                            [
+                                Match.array_with(
+                                    [
+                                        ":iam::aws:policy/service-role/"
+                                        "AmazonECSInfrastructureRoleforExpressGatewayServices"
+                                    ]
+                                )
+                            ]
+                        )
+                    }
+                )
+            ],
+        },
+    )
+
+
+def test_ui_subnets_come_from_context(case_warehouse_dir: Path, tmp_path: Path) -> None:
+    app = App(outdir=str(tmp_path / "cdk.out"))
+    built = build_app(
+        app,
+        env=ENV,
+        budget_email=EMAIL,
+        policy_mode="LOG_ONLY",
+        warehouse_dir=case_warehouse_dir,
+        bundle_dir=fake_bundle(tmp_path / "bundle"),
+        ui_bundle_dir=fake_bundle(tmp_path / "ui_bundle"),
+        ui_subnet_ids=["subnet-aaa", "subnet-bbb"],
+    )
+    Template.from_stack(built["PaUi"]).has_resource_properties(
+        "AWS::ECS::ExpressGatewayService",
+        {"NetworkConfiguration": {"Subnets": ["subnet-aaa", "subnet-bbb"]}},
+    )
+
+
+def test_ui_bundle_carries_the_console_demo_cases_and_linux_wheels(tmp_path: Path) -> None:
+    from ui_bundle import build_ui_bundle, demo_case_ids
+
+    commands: list[list[str]] = []
+
+    def run(command: Sequence[str]) -> None:
+        commands.append(list(command))
+        if command[:3] == ["uv", "pip", "install"]:
+            target = Path(command[command.index("--target") + 1])
+            (target / "streamlit").mkdir(parents=True)
+            (target / "streamlit" / "__init__.py").write_text("")
+
+    bundle = build_ui_bundle(tmp_path / "ui_bundle", run=run)
+    export, install = commands
+    assert export[export.index("--only-group") + 1] == "ui" and "--frozen" in export
+    assert install[install.index("--python-platform") + 1] == "aarch64-manylinux_2_28"
+    assert (bundle / "site" / "streamlit" / "__init__.py").exists()
+    assert (bundle / "ui" / "app.py").exists() and (bundle / "ui" / "screens" / "case.py").exists()
+    ids = demo_case_ids()
+    assert len(ids) == 6 and "O-P1-01" in ids
+    for case_id in ids:
+        assert (bundle / "ui" / "demo" / "cases" / case_id / "request_bundle.json").exists()
+    assert (bundle / "ui" / "demo" / "resubmissions" / "O-P1-01.json").exists()
+    assert not list(bundle.rglob("__pycache__"))
+
+
+def test_the_console_imports_nothing_from_pa_agent() -> None:
+    """The console talks to the API over HTTP only; it ships without the pa_agent package."""
+    for path in (REPO_ROOT / "ui").rglob("*.py"):
+        assert "pa_agent" not in path.read_text(encoding="utf-8"), path

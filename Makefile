@@ -13,10 +13,11 @@ export AWS_DEFAULT_REGION := us-east-2
 endif
 
 .PHONY: help setup check lint format test data warehouse cases cases-estimate eval-replay \
-        eval-live eval-rules report api ui cost synth bundle publish-bundle diff destroy
+        eval-live eval-rules report api ui record-demo verify-live demo-reset cost synth bundle \
+        publish-bundle diff destroy
 
 help:
-	@echo "setup check lint format test data warehouse cases cases-estimate eval-replay eval-live eval-rules report api ui cost synth bundle publish-bundle diff destroy"
+	@echo "setup check lint format test data warehouse cases cases-estimate eval-replay eval-live eval-rules report api ui record-demo verify-live demo-reset cost synth bundle publish-bundle diff destroy"
 
 setup:
 	uv sync
@@ -119,8 +120,35 @@ diff:
 destroy:
 	cd infra && cdk destroy --all --profile pa-deploy
 
-# Targets below are wired as the project grows. Until then they fail loudly instead of
-# pretending to succeed.
-api ui cost:
+# The API on http://127.0.0.1:8000 with in-memory cases and the agent in this process.
+# MODE=replay (default) serves recorded model answers ($0): the demo cases and the prepared
+# O-P1-01 resubmission. MODE=live calls Bedrock with pa-dev (about $0.02 per case).
+# The X-PA-Secret is PA_API_SECRET if set, else local-dev-secret.
+MODE ?= replay
+api:
+	PA_LLM_MODE=$(MODE) $(UV_RUN) python -m pa_agent.api.local
+
+# The console on http://localhost:8501, talking to API_URL (default: the local API).
+# Its password is the API's secret.
+API_URL ?= http://127.0.0.1:8000
+ui:
+	cd ui && PA_API_URL=$(API_URL) $(UV_RUN) streamlit run app.py \
+		--server.headless true --browser.gatherUsageStats false
+
+# Owner only: re-record the demo resubmission (O-P1-01 + the prepared blood gas report) with
+# live Bedrock calls, about $0.03. CHECK=1 replays the existing recording instead, $0.
+record-demo:
+	$(UV_RUN) python scripts/record_demo_resubmission.py $(if $(CHECK),--replay)
+
+# Owner only: the Phase 6 acceptance checks against the deployed API (about $0.10).
+verify-live:
+	uv run --frozen python scripts/verify_live.py --profile pa-deploy
+
+# Owner only: deletes every case from pa_cases after asking (the audit trail stays).
+demo-reset:
+	uv run --frozen python scripts/demo_reset.py --profile pa-deploy
+
+# Wired as the project grows. Until then it fails loudly instead of pretending to succeed.
+cost:
 	@echo "make $@: not implemented yet" >&2
 	@exit 1

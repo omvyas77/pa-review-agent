@@ -305,3 +305,33 @@ def report(checks: list[Check]) -> str:
 
 def to_json(value: object) -> str:
     return json.dumps(value, default=str, indent=2)
+
+
+# --- demo reset (make demo-reset) -------------------------------------------------------------
+
+
+def case_ids(cases_table: Any) -> list[str]:
+    """Every ``pa_cases`` key (a paginated scan of the key attribute only)."""
+    ids: list[str] = []
+    kwargs: dict[str, Any] = {"ProjectionExpression": "case_id"}
+    while True:
+        page = cases_table.scan(**kwargs)
+        ids += [item["case_id"] for item in page["Items"]]
+        if "LastEvaluatedKey" not in page:
+            return sorted(ids)
+        kwargs["ExclusiveStartKey"] = page["LastEvaluatedKey"]
+
+
+def clear_cases(cases_table: Any, confirm: Callable[[int], bool]) -> int:
+    """Delete every case after ``confirm(count)`` says yes; returns how many were deleted.
+
+    Only ``pa_cases``: the audit trail is append-only and stays (no writer role may delete from
+    it, and this reset doesn't either), so even a reset demo keeps its history.
+    """
+    ids = case_ids(cases_table)
+    if not ids or not confirm(len(ids)):
+        return 0
+    with cases_table.batch_writer() as batch:
+        for case_id in ids:
+            batch.delete_item(Key={"case_id": case_id})
+    return len(ids)

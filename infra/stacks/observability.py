@@ -61,6 +61,8 @@ class ObservabilityStack(Stack):
         gateway: agentcore.IGateway,
         tools_fn: lambda_.IFunction,
         record_fn: lambda_.IFunction,
+        api_fn: lambda_.IFunction,
+        runner_fn: lambda_.IFunction,
         budget_email: str,
         **kwargs: Any,
     ) -> None:
@@ -78,12 +80,14 @@ class ObservabilityStack(Stack):
         )
 
         errors = cloudwatch.MathExpression(
-            label="Case and tool errors",
-            expression="cases + tools + record",
+            label="Case, tool, API and runner errors",
+            expression="cases + tools + record + api + runner",
             using_metrics={
                 "cases": custom("CaseErrors"),
                 "tools": tools_fn.metric_errors(period=FIVE_MINUTES),
                 "record": record_fn.metric_errors(period=FIVE_MINUTES),
+                "api": api_fn.metric_errors(period=FIVE_MINUTES),
+                "runner": runner_fn.metric_errors(period=FIVE_MINUTES),
             },
             period=FIVE_MINUTES,
         )
@@ -94,7 +98,7 @@ class ObservabilityStack(Stack):
             period=FIVE_MINUTES,
         )
         for construct_id_, metric, description in (
-            ("ErrorsAlarm", errors, "A case ended with an error, or a tool Lambda failed"),
+            ("ErrorsAlarm", errors, "A case ended with an error, or a Lambda failed"),
             ("PolicyBlocksAlarm", blocks, "record_decision was refused (Cedar or the code guard)"),
         ):
             alarm = cloudwatch.Alarm(
