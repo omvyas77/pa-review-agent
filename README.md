@@ -42,7 +42,13 @@ with `PROCESSING_ERROR`. A failure can never produce an approval.
 
 ```mermaid
 flowchart LR
-    C[InvokeAgentRuntime] --> RT["AgentCore Runtime<br/>LangGraph agent<br/>(zip, no container)"]
+    P["Provider or console"] -->|"HTTPS, X-PA-Secret"| API["HTTP API<br/>5 req/s, burst 10"]
+    UI["Streamlit console<br/>ECS Express Mode<br/>(stock image + zip)"] --> API
+    API --> AF["api Lambda<br/>FastAPI"]
+    AF -->|"async"| RUN["runner Lambda"]
+    AF --> DDB
+    RUN --> C[InvokeAgentRuntime]
+    C --> RT["AgentCore Runtime<br/>LangGraph agent<br/>(zip, no container)"]
     RT -->|Converse| M[Claude Haiku 4.5]
     RT -->|Retrieve| KB["Bedrock Knowledge Base<br/>S3 Vectors"]
     RT -->|ApplyGuardrail| G[Bedrock Guardrails]
@@ -50,18 +56,29 @@ flowchart LR
     GW --> POL{"AgentCore Policy<br/>(Cedar)"}
     POL --> T["tools Lambda<br/>DuckDB over S3 Parquet"]
     POL --> REC["record Lambda<br/>code guard"]
-    REC --> DDB[("DynamoDB<br/>pa_cases, pa_audit")]
+    REC --> DDB[("DynamoDB<br/>pa_cases, pa_audit,<br/>pa_counters")]
 ```
 
 The same rule is enforced twice for `record_decision`: Cedar at the Gateway (no `DENY`; `APPROVE`
 only when every criterion is met with zero unverified facts) and the same check in code inside
 the Lambda. Nothing runs in a container: the agent (AgentCore direct code deployment) and both
 Lambdas run from one zip bundle of Linux arm64 libraries that uv downloads, so deploying needs no
-Docker. The CDK app in `infra/` builds seven stacks (data, knowledge base, guardrail, state,
-tools, agent, observability with a dashboard, alarms and a budget). Tests replay recorded cases
+Docker. The CDK app in `infra/` builds nine stacks (data, knowledge base, guardrail, state,
+tools, agent, API, console, observability with a dashboard, alarms and a budget). Tests replay recorded cases
 through a fake Gateway that runs the real Lambda code, so the deployed tool path is shown to give
 the model byte-identical tool results. `make synth` and `make diff` run without deploying;
-`docs/AWS_SETUP.md` section 5 is the deploy runbook.
+`docs/AWS_SETUP.md` sections 5 and 6 are the deploy runbook.
+
+**The API and the console (Phase 6).** A provider posts a PAS-style Bundle to
+`POST /fhir/Claim/$submit` and gets `202` with a queued ClaimResponse at once (a case takes 10 to
+30 seconds, PAS expects about 15), then polls `GET /fhir/ClaimResponse/{id}`. The runner Lambda
+invokes the agent with one retry and refuses any result outside the agent's four statuses, so
+no path through the API can deny: only `POST /cases/{id}/review`, with a reviewer id and a
+reason, writes `CLINICIAN_DENIED`. Every action is an append-only `pa_audit` event. Abuse
+controls: a shared secret (Secrets Manager) on every route, stage throttling, and an atomic
+daily cap of 200 runs (a conditional DynamoDB update). The Streamlit console runs on ECS Express
+Mode with two stock public images (an AWS CLI sidecar copies the console zip from S3, the
+Python image runs it), so it too needs no Docker.
 
 ## Results (v1, synthetic test set)
 
@@ -172,6 +189,17 @@ make eval-live N=10 MODEL=haiku            # the 10-case smoke set
 uv run pa-agent run --case C-A2-01         # one case, live
 ```
 
+Run the whole system locally, the API and the review console, with recorded model answers ($0):
+
+```bash
+make api            # http://127.0.0.1:8000, X-PA-Secret: local-dev-secret
+make ui             # in a second terminal: http://localhost:8501, password local-dev-secret
+```
+
+Submit O-P1-01 (it pends: no blood gas on file), open the case's Actions tab and send the
+prepared lab report: version 2 is approved. Submit O-R1-01 (routed) and deny it as a clinician
+with a reason. `make api MODE=live` uses live Bedrock calls instead (about $0.02 per case).
+
 Rebuilding the Synthea population (`make data`) needs Java 17 or newer; the tests and the CI gate
 use only the committed case charts.
 
@@ -196,9 +224,12 @@ src/pa_agent/
   evals/        runner, metrics, baselines, citation judge, report
   casegen/      synthetic case generator
   fhir/         FHIR parsing and PAS-style request/response
-  runtime/      CLI, AgentCore Runtime entry point, tool Lambdas, post-deploy checks
-infra/          CDK app (seven stacks) and the zip bundle builder (no Docker)
-scripts/        kb_sync.py and smoke_test.py (run by the owner after deploy)
+  api/          FastAPI app (SPEC 7), auth, Lambda handler, local server
+  cases.py      case lifecycle as conditional writes; limits.py: daily caps
+  runtime/      CLI, AgentCore entry point, runner, tool Lambdas, post-deploy checks
+ui/             Streamlit review console (talks to the API only)
+infra/          CDK app (nine stacks) and the zip bundle builders (no Docker)
+scripts/        owner scripts: kb_sync, smoke_test, verify_live, demo_reset, publish_bundle
 data/policies/  NCD text, policies as JSON, CMS reason codes
 data/cases/     the 70 labeled cases
 tests/replays/  recorded model calls for every case (CI runs on these)
@@ -211,6 +242,11 @@ reports/        eval reports and charts
 - **Synthetic data.** Notes generated from specs are far more regular than real clinical notes
   (a rules-only baseline written from the templates gets every case right). The 54-case hard
   set is closer to real charts but still synthetic, and its patterns were chosen by one person.
+- **Demo-grade auth.** One shared secret guards the API and the console; `X-Reviewer-Id` is
+  asserted, not proven. Production would use SMART backend services for providers and single
+  sign-on for reviewers, so the audit trail names a verified person.
+- **Simplified PAS.** Bundles are checked for the shape the agent needs, not validated against
+  the Da Vinci PAS profiles; the ClaimResponse mapping is simplified.
 - **Small samples.** 70 cases; with 0 false approvals out of 38, the true rate could still be up
   to about 9% (Wilson 95% upper bound).
 - **One labeler.** Labels were written by one person from the NCD text.
