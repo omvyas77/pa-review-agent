@@ -691,6 +691,9 @@ def test_the_console_runs_stock_images_with_its_code_from_s3(stacks: dict[str, T
     (port,) = containers["Main"]["PortMappings"]
     assert (port["ContainerPort"], port["Name"]) == (8501, "streamlit")
     assert "streamlit run ui/app.py" in containers["Main"]["Command"][0]
+    # Outside a site-packages folder Streamlit enters development mode and rejects
+    # --server.port: the crash behind the first two console deploys.
+    assert "--global.developmentMode false" in containers["Main"]["Command"][0]
     # The task role reads the console zip and nothing else (not the whole assets bucket).
     assert _role_actions(template, "TaskTaskRole") == ["s3:GetObject"]
     task_policy = next(

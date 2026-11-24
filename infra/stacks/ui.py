@@ -44,9 +44,14 @@ INFRASTRUCTURE_POLICY = "service-role/AmazonECSInfrastructureRoleforExpressGatew
 
 # Unzip with the standard library (the slim image has no unzip), then run Streamlit with the
 # zip's libraries on the path. `exec` makes Streamlit PID 1, so ECS's stop signal reaches it.
+# `global.developmentMode false` is required: Streamlit turns development mode on whenever its
+# own files are not under a folder named site-packages (here /app/site), and in development
+# mode it refuses --server.port. The first two console deploys crashed on exactly that
+# (2026-11-24, "server.port does not work when global.developmentMode is true").
 START_COMMAND = (
     "cd /app && python -m zipfile -e ui.zip . && "
     "PYTHONPATH=/app/site exec python -m streamlit run ui/app.py "
+    "--global.developmentMode false "
     f"--server.port {PORT} --server.address 0.0.0.0 --server.headless true "
     "--browser.gatherUsageStats false"
 )
