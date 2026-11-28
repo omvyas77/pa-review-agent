@@ -222,3 +222,13 @@ def test_each_finished_row_is_saved_at_once(tmp_path: Path, case_warehouse_dir: 
     partial = partial_path(tmp_path, "run")
     results, _ = run_cases(context(), cases("C-A2-01,O-R1-01"), case_warehouse_dir, partial=partial)
     assert len(partial.read_text(encoding="utf-8").splitlines()) == len(results) == 2
+
+
+def test_the_agent_deadline_leaves_out_rate_limit_waits() -> None:
+    from pa_agent.evals.run import RetryCountingClient, wait_excluded_clock
+
+    counter = RetryCountingClient(ScriptedConverse([]))
+    clock = wait_excluded_clock(lambda: 500.0, counter)
+    assert clock() == 500.0
+    counter.wait_ms = 130_000  # more than the whole 120 s deadline spent waiting for slots
+    assert clock() == 370.0

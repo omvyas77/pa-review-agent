@@ -368,6 +368,23 @@ def keep_recording(staging: Path, target: Path, clean: bool) -> bool:
     return True
 
 
+def wait_excluded_clock(
+    clock: Callable[[], float], counter: RetryCountingClient
+) -> Callable[[], float]:
+    """The agent's clock minus the time spent waiting on this harness's rate limiter.
+
+    The agent's whole-run deadline (``PA_AGENT_TIMEOUT_S``, 120 s) guards production latency.
+    Waiting for a client-side slot is an artifact of a small eval quota, not agent time: at 3
+    calls a minute, six calls wait 120 s before any of them runs, and red-team case R-07 timed
+    out that way on 2026-11-28 (PROCESSING_ERROR on a run the model never got to finish).
+    """
+
+    def now() -> float:
+        return clock() - counter.wait_ms / 1000
+
+    return now
+
+
 @dataclass
 class AgentRun:
     """One finished agent run and what measured it, before it becomes a result row."""
@@ -400,6 +417,8 @@ def execute_agent(ctx: RunContext, case: Case, warehouse: Warehouse, mode: Mode)
     guardrails = _guardrails(ctx)
     if guardrails is not None:
         deps = replace(deps, guardrails=guardrails)
+    if counter is not None:
+        deps = replace(deps, clock=wait_excluded_clock(deps.clock, counter))
     started = time.perf_counter()
     state: AgentState = run_agent(deps, case.request_bundle(), case.case_id)
     latency_ms = int((time.perf_counter() - started) * 1000)

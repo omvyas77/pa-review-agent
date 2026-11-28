@@ -105,11 +105,34 @@ def _label(config: str, meta: RunMeta, suffix: str = "") -> str:
     return f"{config} {approach}{model}{guard}{suffix}"
 
 
+def patched(
+    results: Sequence[CaseResult], patch: Sequence[CaseResult]
+) -> tuple[list[CaseResult], list[str]]:
+    """``results`` with the rows of ``patch`` in place of the same (case, repeat).
+
+    For cases re-run after a harness fault (a client-side wait counted against the agent's
+    deadline): the report names every replaced case, so nothing is swapped silently.
+    """
+    fixes = {(r.case_id, r.repeat): r for r in patch}
+    rows = [fixes.get((r.case_id, r.repeat), r) for r in results]
+    replaced = sorted(
+        case
+        for case, repeat in fixes
+        if any(r.case_id == case and r.repeat == repeat for r in results)
+    )
+    return rows, replaced
+
+
 def load_cell(entry: dict[str, Any], results_dir: Path) -> list[Cell]:
     """A manifest entry -> its cell, or one cell per repeat when ``split_repeats`` is set."""
     run_dir = results_dir / entry["run"]
     meta, results = load_meta(run_dir), load_results(run_dir)
     config, note = entry["config"], str(entry.get("note", ""))
+    if entry.get("patch"):
+        results, replaced = patched(results, load_results(results_dir / entry["patch"]))
+        note = (f"{note} " if note else "") + (
+            f"{len(replaced)} case(s) re-run in `{entry['patch']}`: {', '.join(replaced)}"
+        )
     if not entry.get("split_repeats"):
         return [Cell(config, _label(config, meta), meta, results, compute_metrics(results), note)]
     cells = []

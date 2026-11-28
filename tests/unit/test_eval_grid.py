@@ -64,3 +64,13 @@ def test_stability_lists_every_changed_case() -> None:
     changed_rate, changed = stability(rows, flipped)
     assert changed_rate is not None and (changed_rate.k, changed_rate.n) == (1, 70)
     assert changed == [f"{rows[0].case_id}: APPROVE -> PEND_INFO (label APPROVE)"]
+
+
+def test_a_patch_replaces_only_the_named_cases_and_says_so(tmp_path: Path) -> None:
+    from pa_agent.evals.grid import patched
+
+    rows = load_results(RESULTS_DIR / AGENT)
+    fix = rows[3].model_copy(update={"outcome": "PEND_INFO", "run_id": "patch"})
+    merged, replaced = patched(rows, [fix])
+    assert replaced == [rows[3].case_id]
+    assert merged[3].run_id == "patch" and merged[:3] == rows[:3] and merged[4:] == rows[4:]
