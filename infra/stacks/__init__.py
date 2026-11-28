@@ -8,7 +8,8 @@ from aws_cdk import App, Environment, Stack, Tags
 
 from stacks.agent import AgentStack
 from stacks.api import ApiStack
-from stacks.common import TAG_KEY, TAG_VALUE
+from stacks.ci import CiStack
+from stacks.common import NIGHTLY_MODEL_ID, TAG_KEY, TAG_VALUE
 from stacks.data import DataStack
 from stacks.guardrail import GuardrailStack
 from stacks.knowledge import KnowledgeStack
@@ -29,6 +30,8 @@ def build_app(
     ui_bundle_dir: Path,
     tracing: bool = False,
     ui_subnet_ids: list[str] | None = None,
+    github_repo: str = "omvyas77/pa-review-agent",
+    github_oidc_provider_arn: str | None = None,
 ) -> dict[str, Stack]:
     """Add every stack to ``app``; the CDK entry point and the tests both call this."""
     data = DataStack(app, "PaData", env=env, warehouse_dir=warehouse_dir)
@@ -95,9 +98,18 @@ def build_app(
         runner_fn=api.runner_fn,
         budget_email=budget_email,
     )
+    ci = CiStack(
+        app,
+        "PaCi",
+        env=env,
+        artifacts_bucket=data.artifacts_bucket,
+        github_repo=github_repo,
+        model_id=NIGHTLY_MODEL_ID,
+        oidc_provider_arn=github_oidc_provider_arn,
+    )
     # BUILD_PLAN: tag every resource project=pa-review-agent (also used to find costs).
     Tags.of(app).add(TAG_KEY, TAG_VALUE)
     return {
         stack.stack_name: stack
-        for stack in (data, knowledge, guardrail, state, tools, agent, api, ui, observability)
+        for stack in (data, knowledge, guardrail, state, tools, agent, api, ui, observability, ci)
     }

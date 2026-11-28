@@ -22,6 +22,7 @@ data/warehouse/
 # Build and scratch output
 cdk.out/
 results/tmp/
+results/nightly/
 
 # OS and editors
 .DS_Store

@@ -103,6 +103,7 @@ def test_the_app_has_one_stack_per_concern(stacks: dict[str, Template]) -> None:
         "PaApi",
         "PaUi",
         "PaObservability",
+        "PaCi",
     }
 
 
@@ -817,3 +818,63 @@ def test_express_mode_can_look_up_internet_gateways_before_the_service_starts(
     assert json.dumps(policy["Properties"]["Roles"]).count("ExpressInfrastructureRole") == 1
     (service,) = resources(template, "AWS::ECS::ExpressGatewayService").values()
     assert policy_id in service["DependsOn"]
+
+
+# --- PaCi: the nightly live eval's role (Phase 7) ----------------------------------------------
+
+
+def test_only_this_repos_main_branch_can_assume_the_nightly_role(
+    stacks: dict[str, Template],
+) -> None:
+    template = stacks["PaCi"]
+    [provider] = resources(template, "AWS::IAM::OIDCProvider").values()
+    assert provider["Properties"]["Url"] == "https://token.actions.githubusercontent.com"
+    assert provider["Properties"]["ClientIdList"] == ["sts.amazonaws.com"]
+    [role] = resources(template, "AWS::IAM::Role").values()
+    assert role["Properties"]["MaxSessionDuration"] == 3600
+    [trust] = role["Properties"]["AssumeRolePolicyDocument"]["Statement"]
+    assert trust["Action"] == "sts:AssumeRoleWithWebIdentity"
+    assert trust["Condition"] == {
+        "StringEquals": {
+            "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+            "token.actions.githubusercontent.com:sub": (
+                "repo:omvyas77/pa-review-agent:ref:refs/heads/main"
+            ),
+        }
+    }
+
+
+def test_the_nightly_role_can_only_call_one_model_and_read_the_eval_bucket(
+    stacks: dict[str, Template],
+) -> None:
+    granted = statements(stacks["PaCi"])
+    every_action = sorted({a for st in granted for a in actions(st)})
+    assert all(a.startswith(("bedrock:InvokeModel", "s3:Get", "s3:List")) for a in every_action)
+    assert not any(
+        a.startswith(("s3:Put", "s3:Delete", "dynamodb:", "bedrock-agentcore:"))
+        for a in every_action
+    )
+    [invoke] = [st for st in granted if st.get("Sid") == "InvokeNightlyModel"]
+    assert actions(invoke) == ["bedrock:InvokeModel"]
+    text = json.dumps(invoke["Resource"])
+    assert AGENT_MODEL_ID in text and text.count("arn:aws:bedrock") == 2
+
+
+def test_an_existing_github_provider_is_reused(case_warehouse_dir: Path, tmp_path: Path) -> None:
+    app = App(outdir=str(tmp_path / "cdk.out"))
+    arn = "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+    built = build_app(
+        app,
+        env=ENV,
+        budget_email=EMAIL,
+        policy_mode="LOG_ONLY",
+        warehouse_dir=case_warehouse_dir,
+        bundle_dir=fake_bundle(tmp_path / "bundle"),
+        ui_bundle_dir=fake_bundle(tmp_path / "ui_bundle"),
+        github_oidc_provider_arn=arn,
+    )
+    template = Template.from_stack(built["PaCi"])
+    assert resources(template, "AWS::IAM::OIDCProvider") == {}
+    [role] = resources(template, "AWS::IAM::Role").values()
+    principal = role["Properties"]["AssumeRolePolicyDocument"]["Statement"][0]["Principal"]
+    assert principal == {"Federated": arn}

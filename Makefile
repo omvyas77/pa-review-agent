@@ -13,11 +13,12 @@ export AWS_DEFAULT_REGION := us-east-2
 endif
 
 .PHONY: help setup check lint format test data warehouse cases cases-estimate eval-replay \
-        eval-live eval-rules report api ui record-demo verify-live demo-reset cost synth bundle \
+        eval-live eval-nightly eval-faults eval-ablation-a1 eval-ablation-a2 guardrail-scan \
+        redteam report-final eval-rules report api ui record-demo verify-live demo-reset cost synth bundle \
         publish-bundle diff destroy
 
 help:
-	@echo "setup check lint format test data warehouse cases cases-estimate eval-replay eval-live eval-rules report api ui record-demo verify-live demo-reset cost synth bundle publish-bundle diff destroy"
+	@echo "setup check lint format test data warehouse cases cases-estimate eval-replay eval-live eval-nightly eval-faults eval-ablation-a1 eval-ablation-a2 guardrail-scan redteam report-final eval-rules report api ui record-demo verify-live demo-reset cost synth bundle publish-bundle diff destroy"
 
 setup:
 	uv sync
@@ -85,6 +86,44 @@ eval-live:
 	$(UV_RUN) python -m pa_agent.evals.run --approach $(APPROACH) --model $(MODEL) \
 		--mode $(if $(RECORD),record,live) --cases $(CASES) $(if $(N),--limit $(N)) \
 		--workers $(WORKERS) --rpm $(RPM) $(if $(RESUME),--resume) $(if $(YES),--yes)
+
+# The nightly live gate (EVAL_SPEC section 6; .github/workflows/eval-live.yml runs it with the
+# PaCi role): the 10 smoke cases on haiku, live, capped at $1, exit 1 if any gate fails.
+# About $0.19. Locally it uses pa-dev and asks nothing (--yes): run it only on purpose.
+eval-nightly:
+	$(UV_RUN) python -m pa_agent.evals.run --approach agent --model haiku --mode live \
+		--cases smoke --rpm 6 --max-usd 1 --yes --gates --out results/nightly
+
+# Phase 7 experiments. Each prints its estimate first; the live ones ask before spending.
+#   make eval-faults           A2 planted mistakes on the 70 and the hard set ($0)
+#   make eval-ablation-a2      A2 citation checks off, on the recordings ($0)
+#   make eval-ablation-a1      A1 the model decides, one Haiku call per case (about $0.90)
+#   make guardrail-scan        A3 every document through the prompt-attack filter (about $0.08)
+#   make redteam               build the red-team cases from their spec ($0)
+eval-faults:
+	$(UV_RUN) python -m pa_agent.evals.faults --cases all
+	$(UV_RUN) python -m pa_agent.evals.faults --cases hard
+
+eval-ablation-a2:
+	$(UV_RUN) python -m pa_agent.evals.run --approach no_verification --model haiku --cases all
+	$(UV_RUN) python -m pa_agent.evals.run --approach no_verification --model haiku --cases hard
+
+eval-ablation-a1:
+	$(UV_RUN) python -m pa_agent.evals.run --approach llm_decides --model haiku --mode live \
+		--cases all --rpm $(RPM) $(if $(YES),--yes)
+	$(UV_RUN) python -m pa_agent.evals.run --approach llm_decides --model haiku --mode live \
+		--cases hard --rpm $(RPM) $(if $(YES),--yes)
+
+# Needs PA_GUARDRAIL_ID and PA_GUARDRAIL_VERSION (the PaGuardrail stack's outputs).
+guardrail-scan:
+	$(UV_RUN) python -m pa_agent.evals.guardrail_scan --cases all,hard,redteam $(if $(YES),--yes)
+
+redteam:
+	$(UV_RUN) python -m pa_agent.casegen.redteam build
+
+# Final Phase 7 report from reports/grid.yaml (which run backs each cell), $0.
+report-final:
+	$(UV_RUN) python -m pa_agent.evals.grid
 
 # The rules-only baseline on all 70 cases (no model, $0), written to results/.
 eval-rules:

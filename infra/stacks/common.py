@@ -38,6 +38,9 @@ _MODELS = load_models()
 AGENT_MODEL_ALIAS = "haiku"
 AGENT_MODEL_ID = _MODELS.models[AGENT_MODEL_ALIAS].model_id
 EMBEDDING_MODEL_ID = _MODELS.embeddings["titan-v2"].model_id
+# The nightly live eval (Phase 7, .github/workflows/eval-live.yml) runs the agent on this alias.
+NIGHTLY_MODEL_ALIAS = "haiku"
+NIGHTLY_MODEL_ID = _MODELS.models[NIGHTLY_MODEL_ALIAS].model_id
 EMBEDDING_DIMENSIONS = _MODELS.embeddings["titan-v2"].dimensions
 
 
