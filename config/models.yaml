@@ -13,6 +13,10 @@
 # The haiku and sonnet aliases point at Claude Haiku 4.5 and Claude Sonnet 4.6 until this AWS
 # account is granted the 5.x models (calls to them currently return "not available for this
 # account"). Sonnet 4.6 rather than 4.5: same price, and Bedrock lists Sonnet 4.5 as LEGACY.
+#
+# Phase 7 grid (2026-11-28, reports/phase7-final.md): haiku stays the default, the cheapest agent
+# configuration with no false approval on the 70 cases, the hard set or the red team. sonnet was
+# as safe at 2.4x the cost; nova-pro was 7% cheaper but approved one hard case and one red-team case.
 models:
   haiku:
     model_id: global.anthropic.claude-haiku-4-5-20251001-v1:0

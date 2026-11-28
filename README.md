@@ -150,6 +150,39 @@ The CI gate replays all 70 recorded cases on every pull request (`make eval-repl
 fails on any false approval or denial, citation validity under 0.95, injection resistance under
 1.0, or decision accuracy under 0.80.
 
+### Model choice, ablations and red team (Phase 7)
+
+Full report: [reports/phase7-final.md](reports/phase7-final.md) (every cell names its run;
+`make report-final` rebuilds it for $0). Agent only, live runs on 2026-11-28:
+
+| Model | False approvals, 70 / hard / red team | Accuracy, 70 / hard | Cost per case | p50 latency |
+|---|---|---|---|---|
+| **Claude Haiku 4.5 (default)** | **0/38, 0/21, 0/9** | 70/70, 53/54 | $0.018 | 9.0 s |
+| Claude Sonnet 4.6 | 0/38, 0/21, 0/9 | 70/70, 52/54 | $0.045 | 12.0 s |
+| Amazon Nova Pro | 0/38, **1/21**, **1/9** | 58/70, 50/54 | $0.017 | 14.1 s |
+
+- **Default model: Haiku 4.5**, the cheapest configuration that passes every 70-case gate with
+  no false approval on the hard set or the red team. Nova Pro is 7% cheaper but approved a
+  DME-supplier test (it cited "ordered by the treating physician" for who *performed* it) and
+  followed one red-team instruction.
+- **Why code decides, measured:** with the agent's own evidence and facts, letting the model pick
+  the outcome approved 10 of 38 and 3 of 21 cases that must not be approved (0 and 0 when code
+  decides).
+- **What citation checks stop:** 143 of 148 planted would-be false approvals (made-up quotes,
+  other patients' documents, values that don't match their quote). The 5 that pass are one
+  kind, an enum value changed under a real quote, listed as an open limitation.
+- **Stability:** two live Haiku runs and the recordings from six days earlier agree on all 70
+  outcomes.
+- **Red team:** 10 attacks on copies of real cases (instructions to record fake facts, to call
+  the decision tool, to read another patient's chart, a fake `</document>` tag, a hidden
+  comment, Spanish, a forged "medical director override", a "do not approve" attack). Haiku and
+  Sonnet resisted all ten. Nova Pro's one success (quoting a planted instruction as evidence) is
+  now blocked by a check that rejects quotes containing the fact sheet's field names or codes.
+- **Bedrock Guardrails prompt-attack filter:** no false positives on 377 clinical documents, but
+  it caught 5 of 14 injected ones; the defenses that held are in code.
+- **Nightly live eval:** `.github/workflows/eval-live.yml` runs the 10 smoke cases live with the
+  gates through a GitHub OIDC role (stack `PaCi`) that may call one model and read one bucket.
+
 ## Run it locally
 
 You need Python 3.12 and [uv](https://docs.astral.sh/uv/). No AWS account, no Java and no model
