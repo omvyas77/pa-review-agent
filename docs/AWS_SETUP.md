@@ -429,3 +429,79 @@ leaves the API working. Agent runs cost about $0.02 each and the daily cap (200)
 
 **If the console doesn't come up**, the task's logs are in the `PaUi.ConsoleLogGroup` output's
 log group: the `fetch/...` stream shows the S3 copy, the `console/...` stream Streamlit's start.
+
+## 7. Nightly live eval in GitHub Actions (Phase 7, owner only)
+
+Adds one stack, `PaCi`: a GitHub OIDC identity provider and one role,
+`NightlyEvalRole`, that only this repository's `main` branch can assume (for at most an hour).
+The role may call one Bedrock model (Claude Haiku 4.5 through its global profile) and read
+the eval-artifacts bucket. Nothing else: no tables, no Gateway, no writes. No access key is
+created or stored. `make diff` on 2026-11-28 showed `PaCi` as new (provider, role, policy,
+output) and nothing replaced or deleted anywhere.
+
+**Cost:** IAM is free; each nightly run is about $0.19 (10 cases on Haiku 4.5, capped at $1),
+so about **$6 a month** while the schedule is on. Turn it off any time: GitHub → Actions →
+eval-live → "Disable workflow".
+
+1. Sign in:
+
+   ```bash
+   aws login --profile pa-deploy
+   ```
+
+2. **Check whether the account already has a GitHub OIDC provider.** An account can hold only
+   one per issuer, and an organization may have created it:
+
+   ```bash
+   aws iam list-open-id-connect-providers --profile pa-deploy
+   ```
+
+   No entry ending in `token.actions.githubusercontent.com`: go on. One exists: add
+   `-c githubOidcProviderArn=<that ARN>` to the deploy below, so `PaCi` reuses it.
+
+3. Deploy only the new stack (it reads one export from `PaData`, which is already deployed):
+
+   ```bash
+   cd infra && cdk deploy PaCi --profile pa-deploy
+   ```
+
+   CDK lists the IAM changes and asks. Copy the `PaCi.NightlyEvalRoleArn` output.
+
+4. Give the workflow the role ARN as a **repository variable** (an ARN identifies the role and
+   is not a secret; the trust policy is what protects it):
+
+   ```bash
+   gh variable set PA_EVAL_ROLE_ARN --repo omvyas77/pa-review-agent --body "<the NightlyEvalRoleArn>"
+   ```
+
+5. **The workflow must be on `main`.** GitHub runs scheduled workflows, and offers the "Run
+   workflow" button, only for workflow files on the default branch. As of 2026-11-28, PR #4
+   (`agent-core` into `main`) is open, and `origin/agent-core` stops at the region move
+   (e2e9d1d): Phases 5 to 7 are 26 local commits not yet pushed. Pushing them updates PR #4,
+   CI runs on it, and merging it puts `eval-live.yml` on `main`. Both are your call: Claude
+   Code asks before pushing anything.
+
+6. Run it once by hand, then watch it:
+
+   ```bash
+   gh workflow run eval-live.yml --repo omvyas77/pa-review-agent --ref main
+   ```
+
+   ```bash
+   gh run watch --repo omvyas77/pa-review-agent
+   ```
+
+   Expect "Live smoke eval with the gates" to print the headline and five `PASS` gates, and an
+   artifact `eval-live-<run id>` with `results.jsonl`. That run is the Phase 7 acceptance item
+   "the nightly workflow has passed at least once".
+
+7. Sign out:
+
+   ```bash
+   aws logout --profile pa-deploy
+   ```
+
+Deploying `PaCi` does not touch the other stacks. The next full deploy (`cdk deploy --all`)
+also ships this phase's code to the agent and the Lambdas: the repair fix for split tool
+calls, the `quote_is_chart_text` citation check, and the red-team charts in the warehouse.
+Run `make publish-bundle` first, as in section 6.
