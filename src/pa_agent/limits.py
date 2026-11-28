@@ -1,6 +1,6 @@
 """Daily caps: at most N agent runs (and N policy questions) per UTC day (BUILD_PLAN Phase 6).
 
-The API Gateway stage throttle (5 requests per second, burst 10) stops a burst; this stops a
+The API Gateway stage throttle (5 requests per second, burst 5) stops a burst; this stops a
 slow, steady drain of the model budget. Every run costs about $0.02, so the default cap of 200
 bounds the agent's model spend near $4 a day however the URL leaks.
 

@@ -1,12 +1,12 @@
 """ApiStack: the PA API (HTTP API -> Lambda) and the runner Lambda it starts (BUILD_PLAN Phase 6).
 
-    provider/console --HTTPS--> HTTP API (5 req/s, burst 10) --> api Lambda (FastAPI, Mangum)
+    provider/console --HTTPS--> HTTP API (5 req/s, burst 5) --> api Lambda (FastAPI, Mangum)
                                                                    | InvocationType=Event
                                                                    v
                                     AgentCore Runtime <--Invoke-- runner Lambda
 
 * **API Gateway HTTP API** with one ``$default`` stage throttled to 5 requests per second
-  (burst 10): a burst gets ``429`` from API Gateway before any Lambda runs or costs money.
+  (burst 5): a burst gets ``429`` from API Gateway before any Lambda runs or costs money.
   The daily caps (``pa_counters``) stop a slow drain. Every route forwards to one Lambda.
 * **api Lambda**: the FastAPI app from the shared zip bundle. Its role may create, read, update
   and query cases (never delete), append audit events, count caps, start the runner, read
@@ -38,9 +38,13 @@ from constructs import Construct
 from pa_agent.config import Settings
 from stacks.common import AGENT_MODEL_ALIAS, AGENT_MODEL_ID, foundation_model_id
 
-# BUILD_PLAN Phase 6: "HTTP API stage throttling (for example 5 requests per second, burst 10)".
+# BUILD_PLAN Phase 6 suggests "for example 5 requests per second, burst 10". The burst is 5:
+# this account's Lambda concurrency limit is 10, shared by all four functions (API, runner,
+# tools, record), and a burst of 10 cold API invocations took every slot. The first
+# `make verify-live` saw 16 of 40 burst requests refused by Lambda (503) instead of by API
+# Gateway (429), which could also starve the agent's tool calls (2026-11-24, owner OK).
 RATE_LIMIT = 5
-BURST_LIMIT = 10
+BURST_LIMIT = 5
 SECRET_NAME = "pa-review-agent/api-secret"
 
 

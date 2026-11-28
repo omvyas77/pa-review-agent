@@ -596,7 +596,7 @@ def test_the_http_api_stage_is_throttled(stacks: dict[str, Template]) -> None:
         {
             "StageName": "$default",
             "AutoDeploy": True,
-            "DefaultRouteSettings": {"ThrottlingRateLimit": 5, "ThrottlingBurstLimit": 10},
+            "DefaultRouteSettings": {"ThrottlingRateLimit": 5, "ThrottlingBurstLimit": 5},
         },
     )
     (route,) = resources(template, "AWS::ApiGatewayV2::Route").values()

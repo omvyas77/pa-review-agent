@@ -189,13 +189,13 @@ def check_secret_required(client: httpx.Client) -> Check:
 
 
 def check_throttling(send: Callable[[], int], requests: int = 40, workers: int = 20) -> Check:
-    """Fire a burst of cheap requests; the stage throttle (5/s, burst 10) must answer 429s."""
+    """Fire a burst of cheap requests; the stage throttle (5/s, burst 5) must answer 429s."""
     with ThreadPoolExecutor(max_workers=workers) as pool:
         codes = list(pool.map(lambda _: send(), range(requests)))
     counts = {code: codes.count(code) for code in sorted(set(codes))}
     ok = counts.get(429, 0) > 0 and not any(code >= 500 for code in codes)
     return Check(
-        name="Stage throttle (5/s, burst 10)",
+        name="Stage throttle (5/s, burst 5)",
         ok=ok,
         detail=f"{requests} requests in a burst: {counts}",
     )

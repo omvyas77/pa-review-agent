@@ -42,7 +42,7 @@ with `PROCESSING_ERROR`. A failure can never produce an approval.
 
 ```mermaid
 flowchart LR
-    P["Provider or console"] -->|"HTTPS, X-PA-Secret"| API["HTTP API<br/>5 req/s, burst 10"]
+    P["Provider or console"] -->|"HTTPS, X-PA-Secret"| API["HTTP API<br/>5 req/s, burst 5"]
     UI["Streamlit console<br/>ECS Express Mode<br/>(stock image + zip)"] --> API
     API --> AF["api Lambda<br/>FastAPI"]
     AF -->|"async"| RUN["runner Lambda"]
