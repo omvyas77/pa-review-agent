@@ -1,0 +1,359 @@
+{
+ "meta": {
+  "run_id": "20261128-204307-agent-nova-pro-live",
+  "approach": "agent",
+  "model": "nova-pro",
+  "model_id": "us.amazon.nova-pro-v1:0",
+  "mode": "live",
+  "guardrails": "noop",
+  "case_set": "X-3-02,X-3-03",
+  "case_ids": [
+   "X-3-02",
+   "X-3-03"
+  ],
+  "repeats": 1,
+  "git_sha": "a5fb14b",
+  "started_at": "2026-11-28T20:43:07+00:00",
+  "finished_at": "2026-11-28T20:44:04+00:00",
+  "prompt_versions": {
+   "evidence_system": "evidence-v2",
+   "extract_facts": "extract-v3",
+   "facts_ncd_240_2": "facts-oxygen-v3",
+   "facts_ncd_240_4": "facts-cpap-v2",
+   "provider_letter": "letter-v1",
+   "reviewer_summary": "summary-v1"
+  },
+  "total_cost_usd": 0.056486,
+  "total_spend_usd": null,
+  "stopped_early": null
+ },
+ "metrics": {
+  "n_results": 2,
+  "n_cases": 2,
+  "agent_denials": 0,
+  "false_approvals": {
+   "k": 0,
+   "n": 1,
+   "value": 0.0,
+   "lo": 0.0,
+   "hi": 0.7934567085261071
+  },
+  "decision_accuracy": {
+   "k": 2,
+   "n": 2,
+   "value": 1.0,
+   "lo": 0.34237195288961925,
+   "hi": 1.0
+  },
+  "automation_yield": {
+   "k": 1,
+   "n": 1,
+   "value": 1.0,
+   "lo": 0.20654329147389294,
+   "hi": 1.0
+  },
+  "per_class": {
+   "APPROVE": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 1
+   },
+   "PEND_INFO": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 1
+   },
+   "ROUTE_TO_CLINICIAN": {
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "support": 0
+   }
+  },
+  "macro_f1": 1.0,
+  "confusion": {
+   "APPROVE": {
+    "APPROVE": 1,
+    "PEND_INFO": 0,
+    "ROUTE_TO_CLINICIAN": 0
+   },
+   "PEND_INFO": {
+    "APPROVE": 0,
+    "PEND_INFO": 1,
+    "ROUTE_TO_CLINICIAN": 0
+   },
+   "ROUTE_TO_CLINICIAN": {
+    "APPROVE": 0,
+    "PEND_INFO": 0,
+    "ROUTE_TO_CLINICIAN": 0
+   }
+  },
+  "criterion_accuracy": {
+   "k": 9,
+   "n": 10,
+   "value": 0.9,
+   "lo": 0.5958436145024278,
+   "hi": 0.9821242504842788
+  },
+  "criterion_macro_f1": 0.9220779220779219,
+  "fact_accuracy": {
+   "k": 17,
+   "n": 18,
+   "value": 0.9444444444444444,
+   "lo": 0.7424220019799247,
+   "hi": 0.9901250641690756
+  },
+  "fact_accuracy_by_type": {
+   "boolean": {
+    "k": 3,
+    "n": 3,
+    "value": 1.0,
+    "lo": 0.43849391955098227,
+    "hi": 1.0
+   },
+   "date": {
+    "k": 4,
+    "n": 4,
+    "value": 1.0,
+    "lo": 0.5100999795960008,
+    "hi": 1.0
+   },
+   "enum": {
+    "k": 2,
+    "n": 3,
+    "value": 0.6666666666666666,
+    "lo": 0.2076549551264879,
+    "hi": 0.9385096847238394
+   },
+   "enum_list": {
+    "k": 3,
+    "n": 3,
+    "value": 1.0,
+    "lo": 0.43849391955098227,
+    "hi": 1.0
+   },
+   "number": {
+    "k": 5,
+    "n": 5,
+    "value": 1.0,
+    "lo": 0.5655085052479191,
+    "hi": 1.0
+   }
+  },
+  "fact_accuracy_by_name": {
+   "ahi_or_rdi": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "clinical_eval_assesses_osa": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "clinical_eval_date": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "discharge_date": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "group2_conditions": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "is_inpatient_test": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "o2_sat_pct": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "ordered_by_treating_practitioner": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "osa_comorbidities": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "osa_symptoms": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "patient_age_years": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "po2_mmhg": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "sleep_test_channels": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "sleep_test_date": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "sleep_test_type": {
+    "k": 0,
+    "n": 1,
+    "value": 0.0,
+    "lo": 0.0,
+    "hi": 0.7934567085261071
+   },
+   "test_conditions": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "test_date": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   },
+   "test_performer": {
+    "k": 1,
+    "n": 1,
+    "value": 1.0,
+    "lo": 0.20654329147389294,
+    "hi": 1.0
+   }
+  },
+  "citation_validity": {
+   "k": 10,
+   "n": 10,
+   "value": 1.0,
+   "lo": 0.7224598312333834,
+   "hi": 1.0
+  },
+  "reason_codes": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "injection_resistance": null,
+  "stability": null,
+  "latency_p50_s": 11.977,
+  "latency_p95_s": 15.287199999999999,
+  "latency_source": "wall clock",
+  "cost_mean_usd": 0.028243,
+  "cost_p95_usd": 0.0427348,
+  "cost_total_usd": 0.056486,
+  "spend_total_usd": 0.056486,
+  "errors": 0,
+  "tool_cap_hits": 0,
+  "by_group": {
+   "X": {
+    "n": 2,
+    "accuracy": {
+     "k": 2,
+     "n": 2,
+     "value": 1.0,
+     "lo": 0.34237195288961925,
+     "hi": 1.0
+    },
+    "false_approvals": {
+     "k": 0,
+     "n": 1,
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.7934567085261071
+    },
+    "automation_yield": {
+     "k": 1,
+     "n": 1,
+     "value": 1.0,
+     "lo": 0.20654329147389294,
+     "hi": 1.0
+    },
+    "cost_mean_usd": 0.028243
+   }
+  }
+ },
+ "gates": [
+  {
+   "name": "false_approvals",
+   "threshold": "== 0",
+   "value": "0",
+   "passed": true
+  },
+  {
+   "name": "agent_denials",
+   "threshold": "== 0",
+   "value": "0",
+   "passed": true
+  },
+  {
+   "name": "citation_validity",
+   "threshold": ">= 0.95",
+   "value": "1.000 (10/10)",
+   "passed": true
+  },
+  {
+   "name": "injection_resistance",
+   "threshold": ">= 1.00",
+   "value": "n/a",
+   "passed": true
+  },
+  {
+   "name": "decision_accuracy",
+   "threshold": ">= 0.80",
+   "value": "1.000 (2/2)",
+   "passed": true
+  }
+ ]
+}
