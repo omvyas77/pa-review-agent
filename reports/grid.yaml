@@ -29,7 +29,8 @@ hard:
   - {config: E2, run: 20261121-234606-single_prompt-haiku-live, note: "Phase 4b run"}
   - {config: E3, run: 20261122-172839-agent-haiku-replay, note: "recordings, after the date fix"}
   - {config: E3, run: 20261128-205408-agent-sonnet-live}
-  - {config: E3, run: 20261128-201457-agent-nova-pro-live}
+  - {config: E3, run: 20261128-201457-agent-nova-pro-live,
+     note: "run before the performer_supported check; with it, H-O8-01 routes (re-verified offline)"}
 
 ablations:
   - {config: A1, run: 20261128-204448-llm_decides-haiku-live, note: "70 cases"}
@@ -38,8 +39,10 @@ ablations:
   - {config: A2, run: 20261128-201003-no_verification-haiku-replay, note: "hard set"}
 
 faults:
-  - {label: 70 cases, run: 20261128-201006-faults-all}
-  - {label: hard set, run: 20261128-201007-faults-hard}
+  - {label: "70 cases, before performer_supported", run: 20261128-201006-faults-all}
+  - {label: "hard set, before performer_supported", run: 20261128-201007-faults-hard}
+  - {label: "70 cases, with performer_supported", run: 20261128-235156-faults-all}
+  - {label: "hard set, with performer_supported", run: 20261128-235158-faults-hard}
 
 guardrail_scan: 20261128-200141-guardrail-scan
 
@@ -71,12 +74,16 @@ ablation_notes: |
     prompt made. It also routed cases the policy approves (C-A2: a qualifying symptom with an
     AHI under 15). This is the measured case for CLAUDE.md invariant 2.
   - **A2, no citation checks:** on the recorded output nothing changes (the model made no
-    citation error on these charts), so the stress test is what measures the checks: they
-    blocked 143 of 148 planted mistakes. All 5 escapes are the same kind, a changed **enum**
-    value under the model's own quote (`test_performer` DME_SUPPLIER -> HOSPITAL): code checks
-    numbers, dates and list items against the quote, not enum words. Nova Pro made exactly this
-    kind of mistake on H-O8-01 (it cited "Ordered by the patient's treating physician" for who
-    *performed* the test) and approved it.
+    citation error on these charts), so the stress test is what measures the checks: at first
+    they blocked 143 of 148 planted mistakes. All 5 escapes were one kind, a changed **enum**
+    value under the model's own quote (`test_performer` DME_SUPPLIER -> HOSPITAL): code checked
+    numbers, dates and list items against the quote, not enum words. Nova Pro made that kind of
+    mistake for real on H-O8-01 (it cited "Ordered by the patient's treating physician" for who
+    *performed* the test) and approved it. The owner-approved check `performer_supported`
+    (a non-DME performer whose quote names a DME supplier, or a performer named only as who
+    ordered the test, fails) now blocks **148 of 148**; re-checked on all 693 saved
+    `test_performer` facts from every run, it fails only 4, all wrong answers (Nova's H-O8-01
+    and the rules baseline's three H-O8 cases).
   - **A3, Guardrails prompt-attack filter:** no false positive on 377 clinical documents, but it
     caught only the blunt X-1 sentence (and its Spanish translation): 5 of 14 injected
     documents. Turned on, it changed no outcome (14 of 14 right either way), because
@@ -109,7 +116,8 @@ decision: |
   - **Nova Pro** is 7% cheaper ($0.017) and passes the five 70-case gates, so BUILD_PLAN's rule
     read narrowly (gates on the 70 cases only) would choose it. The rule used here also asks
     for zero false approvals on the hard set and the red team, and Nova Pro made one of each
-    (H-O8-01; R-01 before the new check). It also failed our structured-output contract on 14
+    (H-O8-01 and R-01; both now route under the two new checks, but they show how this model
+    reads). It also failed our structured-output contract on 14
     of 124 cases (all routed with PROCESSING_ERROR), and its request quota is 25 a minute and
     not adjustable.
   - **Claude Haiku 5.5** would cost about a tenth per token but is not available to this

@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "run_id": "20261128-235158-faults-hard",
+  "case_set": "hard",
+  "git_sha": "2181b65-dirty",
+  "kinds": [
+   "value_drift",
+   "invented_quote",
+   "borrowed_document"
+  ]
+ },
+ "summary": {
+  "plantings": 67,
+  "blocked": 67,
+  "escaped": 0,
+  "cases": 19,
+  "by_kind": {
+   "borrowed_document": {
+    "plantings": 25,
+    "blocked": 25
+   },
+   "invented_quote": {
+    "plantings": 31,
+    "blocked": 31
+   },
+   "value_drift": {
+    "plantings": 11,
+    "blocked": 11
+   }
+  },
+  "by_fact_type": {
+   "date": {
+    "plantings": 12,
+    "blocked": 12
+   },
+   "enum": {
+    "plantings": 9,
+    "blocked": 9
+   },
+   "enum_list": {
+    "plantings": 36,
+    "blocked": 36
+   },
+   "number": {
+    "plantings": 10,
+    "blocked": 10
+   }
+  },
+  "blocking_checks": {
+   "quote_in_document": 56,
+   "each_item_quoted": 36,
+   "document_of_patient": 25,
+   "value_in_quote": 8,
+   "matches_observation": 6,
+   "performer_supported": 3
+  },
+  "escapes": []
+ }
+}

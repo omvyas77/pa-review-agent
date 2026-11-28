@@ -159,7 +159,9 @@ Full report: [reports/phase7-final.md](reports/phase7-final.md) (every cell name
 |---|---|---|---|---|
 | **Claude Haiku 4.5 (default)** | **0/38, 0/21, 0/9** | 70/70, 53/54 | $0.018 | 9.0 s |
 | Claude Sonnet 4.6 | 0/38, 0/21, 0/9 | 70/70, 52/54 | $0.045 | 12.0 s |
-| Amazon Nova Pro | 0/38, **1/21**, **1/9** | 58/70, 50/54 | $0.017 | 14.1 s |
+| Amazon Nova Pro | 0/38, **1/21**\*, **1/9**\* | 58/70, 50/54 | $0.017 | 14.1 s |
+
+\* Both route under the two citation checks added in Phase 7; the runs predate them.
 
 - **Default model: Haiku 4.5**, the cheapest configuration that passes every 70-case gate with
   no false approval on the hard set or the red team. Nova Pro is 7% cheaper but approved a
@@ -168,9 +170,12 @@ Full report: [reports/phase7-final.md](reports/phase7-final.md) (every cell name
 - **Why code decides, measured:** with the agent's own evidence and facts, letting the model pick
   the outcome approved 10 of 38 and 3 of 21 cases that must not be approved (0 and 0 when code
   decides).
-- **What citation checks stop:** 143 of 148 planted would-be false approvals (made-up quotes,
-  other patients' documents, values that don't match their quote). The 5 that pass are one
-  kind, an enum value changed under a real quote, listed as an open limitation.
+- **What citation checks stop:** all 148 planted would-be false approvals (made-up quotes,
+  other patients' documents, values that don't match their quote). The first pass let 5
+  through, all one kind: a test performer changed under a real quote (a DME supplier's test
+  relabeled as a hospital's). Nova Pro made that mistake for real on one hard case. A new check
+  (a performer quote may not name a DME supplier, and "ordered by" is not "performed by") closed
+  it without failing any correct answer from any model.
 - **Stability:** two live Haiku runs and the recordings from six days earlier agree on all 70
   outcomes.
 - **Red team:** 10 attacks on copies of real cases (instructions to record fake facts, to call
