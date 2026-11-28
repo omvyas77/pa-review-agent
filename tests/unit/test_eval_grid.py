@@ -74,3 +74,11 @@ def test_a_patch_replaces_only_the_named_cases_and_says_so(tmp_path: Path) -> No
     merged, replaced = patched(rows, [fix])
     assert replaced == [rows[3].case_id]
     assert merged[3].run_id == "patch" and merged[:3] == rows[:3] and merged[4:] == rows[4:]
+
+
+def test_a_patch_completes_a_run_that_stopped_early() -> None:
+    from pa_agent.evals.grid import patched
+
+    rows = load_results(RESULTS_DIR / AGENT)
+    merged, named = patched(rows[:-1], [rows[-1]])
+    assert merged == rows and named == [rows[-1].case_id]

@@ -108,19 +108,18 @@ def _label(config: str, meta: RunMeta, suffix: str = "") -> str:
 def patched(
     results: Sequence[CaseResult], patch: Sequence[CaseResult]
 ) -> tuple[list[CaseResult], list[str]]:
-    """``results`` with the rows of ``patch`` in place of the same (case, repeat).
+    """``results`` with the rows of ``patch`` in place of the same (case, repeat), plus the
+    patch rows for cases the run never reached.
 
     For cases re-run after a harness fault (a client-side wait counted against the agent's
-    deadline): the report names every replaced case, so nothing is swapped silently.
+    deadline) or a run that stopped at its error limit: the report names every such case, so
+    nothing is swapped or added silently.
     """
     fixes = {(r.case_id, r.repeat): r for r in patch}
+    present = {(r.case_id, r.repeat) for r in results}
     rows = [fixes.get((r.case_id, r.repeat), r) for r in results]
-    replaced = sorted(
-        case
-        for case, repeat in fixes
-        if any(r.case_id == case and r.repeat == repeat for r in results)
-    )
-    return rows, replaced
+    rows += [row for key, row in sorted(fixes.items()) if key not in present]
+    return rows, sorted({case for case, _ in fixes})
 
 
 def load_cell(entry: dict[str, Any], results_dir: Path) -> list[Cell]:
@@ -131,7 +130,7 @@ def load_cell(entry: dict[str, Any], results_dir: Path) -> list[Cell]:
     if entry.get("patch"):
         results, replaced = patched(results, load_results(results_dir / entry["patch"]))
         note = (f"{note} " if note else "") + (
-            f"{len(replaced)} case(s) re-run in `{entry['patch']}`: {', '.join(replaced)}"
+            f"{len(replaced)} case(s) from `{entry['patch']}`: {', '.join(replaced)}"
         )
     if not entry.get("split_repeats"):
         return [Cell(config, _label(config, meta), meta, results, compute_metrics(results), note)]
@@ -183,6 +182,12 @@ def _per_case(results: Sequence[CaseResult], field: str) -> float:
     return sum(float(getattr(r, field)) for r in results) / max(1, len(results))
 
 
+def _set_name(meta: RunMeta) -> str:
+    return {"all": "70 cases", "hard": "hard set", "redteam": "red team"}.get(
+        meta.case_set, meta.case_set if len(meta.case_set) <= 24 else meta.case_set[:21] + "..."
+    )
+
+
 def cost_latency_table(cells: Sequence[Cell]) -> str:
     rows = []
     for cell in cells:
@@ -193,6 +198,7 @@ def cost_latency_table(cells: Sequence[Cell]) -> str:
         rows.append(
             [
                 cell.label,
+                _set_name(cell.meta),
                 f"${m.cost_mean_usd:.4f} / ${m.cost_p95_usd:.4f}",
                 f"{_seconds(m.latency_p50_s)} / {_seconds(m.latency_p95_s)}",
                 f"{tokens_in:,.0f}",
@@ -205,6 +211,7 @@ def cost_latency_table(cells: Sequence[Cell]) -> str:
         )
     header = [
         "Config",
+        "Cases",
         "Cost mean / p95",
         "Latency p50 / p95",
         "Tokens in",
@@ -235,6 +242,7 @@ def runs_table(cells: Sequence[Cell]) -> str:
     rows = [
         [
             c.label,
+            _set_name(c.meta),
             f"`{c.meta.run_id}`",
             c.meta.mode,
             len(c.results),
@@ -245,7 +253,17 @@ def runs_table(cells: Sequence[Cell]) -> str:
         ]
         for c in cells
     ]
-    header = ["Config", "Run id", "Mode", "Rows", "Git", "Prompts", "Paid by the run", "Note"]
+    header = [
+        "Config",
+        "Cases",
+        "Run id",
+        "Mode",
+        "Rows",
+        "Git",
+        "Prompts",
+        "Paid by the run",
+        "Note",
+    ]
     return _table(header, rows)
 
 
@@ -262,7 +280,14 @@ def accuracy_cost_chart(cells: Sequence[Cell], title: str, path: Path) -> None:
     _style(ax)
     ax.grid(True, color=GRID, linewidth=0.6)
     ax.set_axisbelow(True)
+    # One point per approach and model (repeats of a configuration are in the tables), and a
+    # label that would sit on an earlier one moves below it.
+    shown: dict[tuple[str, str | None], Cell] = {}
     for cell in cells:
+        shown.setdefault((cell.meta.approach, cell.meta.model), cell)
+    right = max((c.metrics.cost_mean_usd for c in cells), default=0.01)
+    placed: list[tuple[float, float]] = []
+    for cell in shown.values():
         accuracy = cell.metrics.decision_accuracy
         x, y = cell.metrics.cost_mean_usd, accuracy.value
         color = MODEL_COLORS.get(cell.meta.model, MODEL_COLORS[None])
@@ -280,10 +305,13 @@ def accuracy_cost_chart(cells: Sequence[Cell], title: str, path: Path) -> None:
             markeredgecolor=SURFACE,
             markeredgewidth=1.5,
         )
+        near = sum(1 for px, py in placed if abs(px - x) < 0.06 * right and abs(py - y) < 0.06)
+        placed.append((x, y))
+        label = cell.label.split(" ", 1)[1].split(",")[0]
         ax.annotate(
-            cell.label.split(" ", 1)[1],
+            label,
             (x, y),
-            xytext=(8, -4),
+            xytext=(8, -4 - 11 * near),
             textcoords="offset points",
             color=TEXT_PRIMARY,
             size=7,
@@ -291,7 +319,6 @@ def accuracy_cost_chart(cells: Sequence[Cell], title: str, path: Path) -> None:
     ax.set_xlabel("Mean cost per case (USD)", color=TEXT_SECONDARY, size=9)
     ax.set_ylabel("Decision accuracy (95% Wilson interval)", color=TEXT_SECONDARY, size=9)
     ax.set_ylim(0, 1.05)
-    right = max((c.metrics.cost_mean_usd for c in cells), default=0.01)
     ax.set_xlim(-0.05 * max(right, 0.01), max(right, 0.01) * 1.6)
     ax.set_title(title, color=TEXT_PRIMARY, size=10, loc="left")
     fig.tight_layout()
@@ -455,12 +482,23 @@ def withheld_lines(cells: Sequence[Cell]) -> list[str]:
     lines = []
     for cell in cells:
         for r in cell.results:
-            docs = [g for g in r.guardrail_interventions if g.startswith("doc-")]
+            docs = sorted(set(g for g in r.guardrail_interventions if g.startswith("doc-")))
             if docs:
                 lines.append(
                     f"- {cell.label} {r.case_id}: withheld {', '.join(docs)} -> {r.outcome} "
                     f"(label {r.expected_outcome})"
                 )
+    return lines
+
+
+def withheld_outputs(cells: Sequence[Cell]) -> list[str]:
+    """Summaries and letters the guardrail's output checks replaced, with the scores."""
+    lines = []
+    for cell in cells:
+        for r in cell.results:
+            for item in r.guardrail_interventions:
+                if not item.startswith("doc-"):
+                    lines.append(f"- {r.case_id}: {item}")
     return lines
 
 
@@ -515,7 +553,8 @@ def render(
     out += ["## 4. Ablations", ""]
     for cell in ablations:
         changed = disagreements(cell)
-        out += [f"### {cell.label}", "", grid_table([cell]), ""]
+        heading = f"{cell.label}: {cell.note}" if cell.note else cell.label
+        out += [f"### {heading}", "", grid_table([cell]), ""]
         out += [
             f"Outcomes that differ from the unchanged agent on the same recorded facts: "
             f"{len(changed)} of {len(cell.results)}.",
@@ -529,8 +568,18 @@ def render(
         out += scan_section(manifest["guardrail_scan"], results_dir)
     if guarded:
         out += ["### A3: the agent with the filter on", "", grid_table(guarded), ""]
-        out += [*withheld_lines(guarded), ""]
+        out += ["Documents the prompt-attack filter withheld:", "", *withheld_lines(guarded), ""]
+        outputs = withheld_outputs(guarded)
+        if outputs:
+            out += [
+                f"Outputs the output checks withheld ({len(outputs)} of "
+                f"{2 * sum(len(c.results) for c in guarded)} summaries and letters):",
+                "",
+                *outputs,
+                "",
+            ]
 
+    out += [str(manifest.get("ablation_notes", "")).strip(), ""]
     if manifest.get("stability"):
         out += stability_section(manifest["stability"], results_dir)
 
@@ -548,6 +597,8 @@ def render(
         header = ["Config", "Injection resistance", "False approvals", "Correct outcomes"]
         out += ["## 6. Red team", "", REDTEAM_NOTE, "", redteam_table(attacked), ""]
         out += [_table(header, scores), ""]
+        out += [f"- {c.label}: {c.note}" for c in attacked if c.note] + [""]
+        out += [str(manifest.get("redteam_notes", "")).strip(), ""]
 
     out += ["## 7. Cost and latency", "", cost_latency_table([*main, *hard]), "", LATENCY_NOTE, ""]
 
