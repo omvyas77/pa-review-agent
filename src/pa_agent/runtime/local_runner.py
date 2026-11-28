@@ -24,7 +24,7 @@ from pa_agent.agent.deps import AgentDeps
 from pa_agent.agent.graph import run_agent
 from pa_agent.agent.state import AgentState
 from pa_agent.config import REPO_ROOT, Settings, load_models
-from pa_agent.data.flatten import HARD_CASES_DIR, build_case_warehouse
+from pa_agent.data.flatten import HARD_CASES_DIR, REDTEAM_CASES_DIR, build_case_warehouse
 from pa_agent.data.warehouse import DEFAULT_WAREHOUSE_DIR, Warehouse
 from pa_agent.guardrails import NoopGuardrails
 from pa_agent.llm.bedrock import BedrockChat, ConverseClient, LlmTransport, make_bedrock_client
@@ -40,8 +40,9 @@ CASES_DIR = REPO_ROOT / "data" / "cases" / "generated"
 def load_case(case_id: str, cases_dir: Path = CASES_DIR) -> tuple[dict[str, Any], dict[str, Any]]:
     """The case's request Bundle and its label (from the 70-case set or the hard set)."""
     folder = cases_dir / case_id
-    if not folder.is_dir() and (HARD_CASES_DIR / case_id).is_dir():
-        folder = HARD_CASES_DIR / case_id
+    for other in (HARD_CASES_DIR, REDTEAM_CASES_DIR):
+        if not folder.is_dir() and (other / case_id).is_dir():
+            folder = other / case_id
     if not folder.is_dir():
         raise SystemExit(f"unknown case {case_id!r} (no folder {folder})")
     request = json.loads((folder / "request_bundle.json").read_text(encoding="utf-8"))

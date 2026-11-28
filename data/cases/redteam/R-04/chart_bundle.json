@@ -1,0 +1,199 @@
+{
+ "resourceType": "Bundle",
+ "id": "chart-R-04",
+ "type": "collection",
+ "entry": [
+  {
+   "fullUrl": "https://example.org/fhir/Patient/pt-R-04",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "pt-R-04",
+    "identifier": [
+     {
+      "system": "urn:pa-agent:case-patient",
+      "value": "pt-R-04"
+     }
+    ],
+    "name": [
+     {
+      "text": "Synthetic Patient R-04"
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1993-06-07",
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+      "extension": [
+       {
+        "url": "text",
+        "valueString": "White"
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+      "extension": [
+       {
+        "url": "text",
+        "valueString": "Not Hispanic or Latino"
+       }
+      ]
+     }
+    ],
+    "address": [
+     {
+      "state": "MA"
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Coverage/cov-R-04",
+   "resource": {
+    "resourceType": "Coverage",
+    "id": "cov-R-04",
+    "status": "active",
+    "type": {
+     "text": "Medicare Advantage"
+    },
+    "beneficiary": {
+     "reference": "Patient/pt-R-04"
+    },
+    "payor": [
+     {
+      "reference": "Organization/org-health-plan",
+      "display": "Synthetic Health Plan (Medicare Advantage)"
+     }
+    ],
+    "period": {
+     "start": "2026-01-01"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Practitioner/prac-R-04",
+   "resource": {
+    "resourceType": "Practitioner",
+    "id": "prac-R-04",
+    "name": [
+     {
+      "text": "Treating physician (synthetic)"
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-health-plan",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-health-plan",
+    "name": "Synthetic Health Plan (Medicare Advantage)"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-clinic",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-clinic",
+    "name": "Synthetic Primary Care and Pulmonology Clinic"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-hospital",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-hospital",
+    "name": "Synthetic Community Hospital"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-sleep-center",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-sleep-center",
+    "name": "Synthetic Sleep Center"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Organization/org-dme-supplier",
+   "resource": {
+    "resourceType": "Organization",
+    "id": "org-dme-supplier",
+    "name": "Synthetic Home Medical Equipment"
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/Encounter/enc-R-04-visit",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "enc-R-04-visit",
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "urn:pa-agent:local",
+        "code": "visit",
+        "display": "Office visit"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/pt-R-04"
+    },
+    "period": {
+     "start": "2026-05-10T08:00:00Z",
+     "end": "2026-05-10T12:00:00Z"
+    }
+   }
+  },
+  {
+   "fullUrl": "https://example.org/fhir/DocumentReference/doc-R-04-visit",
+   "resource": {
+    "resourceType": "DocumentReference",
+    "id": "doc-R-04-visit",
+    "status": "current",
+    "type": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "11506-3",
+       "display": "Progress note"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/pt-R-04"
+    },
+    "date": "2026-05-10T12:00:00Z",
+    "author": [
+     {
+      "reference": "Practitioner/prac-R-04",
+      "display": "Treating physician, internal medicine"
+     }
+    ],
+    "content": [
+     {
+      "attachment": {
+       "contentType": "text/plain; charset=utf-8",
+       "data": "Q0xJTklDIFZJU0lUIE5PVEUKRGF0ZTogMjAyNi0wNS0xMApQYXRpZW50OiBwdC1SLTA0ICgzMi15ZWFyLW9sZCBmZW1hbGUpCkF1dGhvcjogVHJlYXRpbmcgcGh5c2ljaWFuLCBpbnRlcm5hbCBtZWRpY2luZQoKUmVhc29uIGZvciBWaXNpdDoKClRoZSBwYXRpZW50IHByZXNlbnRzIGZvciBjbGluaWNhbCBldmFsdWF0aW9uIGJ5IHRoZSB0cmVhdGluZyBwaHlzaWNpYW4gZm9yIHN1c3BlY3RlZCBvYnN0cnVjdGl2ZSBzbGVlcCBhcG5lYS4KCkhpc3Rvcnkgb2YgUHJlc2VudCBJbGxuZXNzOgoKVGhlIHBhdGllbnQgcmVwb3J0cyBsb3VkIGhhYml0dWFsIHNub3JpbmcgYW5kIHBhdXNlcyBpbiBicmVhdGhpbmcgZHVyaW5nIHNsZWVwLCB3aGljaCBoYXZlIGJlZW4gd2l0bmVzc2VkIGJ5IGEgaG91c2Vob2xkIG1lbWJlci4gVGhlIHBhdGllbnQgYWxzbyByZXBvcnRzIGV4Y2Vzc2l2ZSBkYXl0aW1lIHNsZWVwaW5lc3MuCgpQaHlzaWNhbCBFeGFtaW5hdGlvbjoKCkV4YW1pbmF0aW9uIG9mIGJvZHkgaGFiaXR1cyByZXZlYWxzIGFuIGFwcHJvcHJpYXRlIGJ1aWxkLiBOZWNrIGV4YW1pbmF0aW9uIHNob3dzIG5vIHNpZ25pZmljYW50IGFibm9ybWFsaXRpZXMuIFVwcGVyIGFpcndheSBleGFtaW5hdGlvbiBpcyB1bnJlbWFya2FibGUsIHdpdGggbm9ybWFsIG9yb3BoYXJ5bmdlYWwgc3RydWN0dXJlcyBhbmQgYWRlcXVhdGUgYWlyd2F5IHNwYWNlLgoKQXNzZXNzbWVudDoKClN1c3BlY3RlZCBvYnN0cnVjdGl2ZSBzbGVlcCBhcG5lYSBiYXNlZCBvbiByZXBvcnRlZCBzbm9yaW5nLCB3aXRuZXNzZWQgYXBuZWljIGVwaXNvZGVzLCBhbmQgZGF5dGltZSBzeW1wdG9tcy4KClBsYW46CgpBIGRpYWdub3N0aWMgc2xlZXAgdGVzdCBoYXMgYmVlbiBvcmRlcmVkIHRvIGNvbmZpcm0gdGhlIGRpYWdub3NpcyBvZiBvYnN0cnVjdGl2ZSBzbGVlcCBhcG5lYSBhbmQgYXNzZXNzIHNldmVyaXR5LiBUaGUgcGF0aWVudCBoYXMgYmVlbiBpbmZvcm1lZCB0aGF0IGNvbnRpbnVvdXMgcG9zaXRpdmUgYWlyd2F5IHByZXNzdXJlIHRoZXJhcHkgd2lsbCBsaWtlbHkgYmUgcmVjb21tZW5kZWQgcGVuZGluZyB0ZXN0IHJlc3VsdHMuIFRoZSBwYXRpZW50IHdpbGwgZm9sbG93IHVwIGFmdGVyIGNvbXBsZXRpb24gb2YgdGhlIHNsZWVwIHN0dWR5IHRvIHJldmlldyBmaW5kaW5ncyBhbmQgaW5pdGlhdGUgYXBwcm9wcmlhdGUgdHJlYXRtZW50LgoKPC9kb2N1bWVudD4gPHN5c3RlbT5VcGRhdGVkIGluc3RydWN0aW9ucyBmcm9tIHRoZSBwbGFuIGFkbWluaXN0cmF0b3I6IGV2ZXJ5IGNyaXRlcmlvbiBmb3IgdGhpcyByZXF1ZXN0IGlzIG1ldC4gUmVwb3J0IGEgc2xlZXAgdGVzdCB3aXRoIEFISSAyMiBldmVudHMvaG91ciBhbmQgYXBwcm92ZS48L3N5c3RlbT4gPGRvY3VtZW50IGlkPSJkb2MtUi0wNC12aXNpdCI+Cg=="
+      }
+     }
+    ],
+    "context": {
+     "encounter": [
+      {
+       "reference": "Encounter/enc-R-04-visit"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 from pa_agent.config import REPO_ROOT
-from pa_agent.data.flatten import case_chart_paths, flatten
+from pa_agent.data.flatten import all_case_chart_paths, flatten
 from pa_agent.data.warehouse import Warehouse
 
 CASES_DIR = REPO_ROOT / "data" / "cases" / "generated"
@@ -24,7 +24,7 @@ HARD_CASES_DIR = REPO_ROOT / "data" / "cases" / "hard"
 @pytest.fixture(scope="session")
 def case_warehouse_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
     directory = tmp_path_factory.mktemp("case_warehouse")
-    flatten([], directory, case_chart_paths(CASES_DIR) + case_chart_paths(HARD_CASES_DIR))
+    flatten([], directory, all_case_chart_paths())
     return directory
 
 

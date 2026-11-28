@@ -289,16 +289,16 @@ class BedrockChat:
                 feedback: Message = user_text(f"Call the {tool.name} tool. Problem: {problem}")
             elif turn.truncated:
                 problem = "the output was cut off at max_tokens"
-                feedback = tool_result_message(call.tool_use_id, {"error": problem}, error=True)
+                feedback = _answer_every_call(turn, call, {"error": problem})
             else:
                 try:
                     return Structured(value=parse(call.input), usage=usage)
                 except ValueError as error:
                     problem = str(error)
-                feedback = tool_result_message(
-                    call.tool_use_id,
+                feedback = _answer_every_call(
+                    turn,
+                    call,
                     {"error": f"Invalid input: {problem}. Call {tool.name} again, corrected."},
-                    error=True,
                 )
             messages = [*messages, turn.message, feedback]
         raise StructuredOutputError(f"{step}: no valid {tool.name} output after repair: {problem}")
@@ -395,6 +395,28 @@ def tool_result_block(tool_use_id: str, payload: Any, error: bool = False) -> di
 
 def tool_result_message(tool_use_id: str, payload: Any, error: bool = False) -> Message:
     return {"role": "user", "content": [tool_result_block(tool_use_id, payload, error)]}
+
+
+def _answer_every_call(turn: TurnResult, read: ToolCall, payload: Any) -> Message:
+    """The repair message: ``payload`` for the call that was read, a short note for the rest.
+
+    The Converse API needs a ``toolResult`` for every ``toolUse`` of the previous turn. Claude
+    makes one call when a tool is forced; Amazon Nova Pro sometimes splits one answer into
+    several calls (seen 2026-11-28), and answering only the first made Bedrock reject the
+    repair with a ValidationException. With a single call this is exactly the one-block
+    message used before, so recorded replays are unchanged.
+    """
+    blocks = [
+        tool_result_block(
+            call.tool_use_id,
+            payload
+            if call.tool_use_id == read.tool_use_id
+            else {"error": f"Only the first {read.name} call is read; make exactly one call."},
+            error=True,
+        )
+        for call in turn.tool_calls
+    ]
+    return {"role": "user", "content": blocks}
 
 
 def make_bedrock_client(settings: Settings) -> ConverseClient:

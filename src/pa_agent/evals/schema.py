@@ -14,11 +14,20 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from pa_agent.policies.schema import FactData, FactStatus, Subject
 
-Approach = Literal["agent", "rules_only", "single_prompt"]
+# ``llm_decides`` (EVAL_SPEC A1) and ``no_verification`` (A2) are ablations: the agent's own
+# recorded evidence and fact sheet, with one step changed. They exist to be measured against
+# the agent and are never used by the product.
+Approach = Literal["agent", "rules_only", "single_prompt", "llm_decides", "no_verification"]
 Mode = Literal["live", "record", "replay", "offline"]
+Guardrails = Literal["noop", "bedrock"]
 
-# Approaches that produce a fact sheet and criteria (the single prompt outputs an outcome only).
-APPROACHES_WITH_FACTS: frozenset[str] = frozenset({"agent", "rules_only"})
+# Approaches that produce a fact sheet (the single prompt outputs an outcome only).
+APPROACHES_WITH_FACTS: frozenset[str] = frozenset(
+    {"agent", "rules_only", "llm_decides", "no_verification"}
+)
+# Approaches whose criteria come from the engine. ``llm_decides`` shares the agent's facts, but
+# its outcome is the model's, so it has no criteria of its own to score.
+APPROACHES_WITH_CRITERIA: frozenset[str] = frozenset({"agent", "rules_only", "no_verification"})
 
 
 class _Row(BaseModel):
@@ -56,6 +65,8 @@ class CaseResult(_Row):
     model: str | None
     model_id: str | None
     mode: Mode
+    # EVAL_SPEC A3: whether Bedrock Guardrails screened every document before the model read it.
+    guardrails: Guardrails = "noop"
 
     # The label (copied from label.json)
     expected_outcome: str
@@ -74,7 +85,12 @@ class CaseResult(_Row):
     unverified_facts: int = 0
     summary: str = ""
     provider_letter: str = ""
-    rationale: str = ""  # single prompt only: the model's stated reason
+    rationale: str = ""  # single prompt and llm_decides: the model's stated reason
+    # Ablations: what the unchanged agent (code deciding, citations checked) decided on the
+    # same recorded facts, so every changed outcome can be traced to the one step that differs.
+    engine_outcome: str | None = None
+    # Documents the guardrail withheld from the model (their ids and the filters that fired).
+    guardrail_interventions: list[str] = []
 
     # Effort
     tool_calls: int = 0
@@ -86,6 +102,10 @@ class CaseResult(_Row):
     cache_read_tokens: int = 0
     cache_write_tokens: int = 0
     cost_usd: float = 0.0
+    # What this row actually paid when it differs from ``cost_usd``: an ablation replays the
+    # agent's recorded calls ($0) and pays only for its own step; ``cost_usd`` stays the full
+    # per-case cost of the approach, so cost comparisons are like for like.
+    spend_usd: float | None = None
     # Wall clock for this case in this run. On a replay the model answers instantly, so the
     # Bedrock-reported time of each recorded call (``metrics.latencyMs``) is kept separately.
     latency_ms: int = 0
@@ -97,6 +117,10 @@ class CaseResult(_Row):
 
     errors: list[str] = []
     prompt_versions: dict[str, str] = {}
+
+    @property
+    def spent_usd(self) -> float:
+        return self.cost_usd if self.spend_usd is None else self.spend_usd
 
     @property
     def correct(self) -> bool:
@@ -118,6 +142,7 @@ class RunMeta(_Row):
     model: str | None
     model_id: str | None
     mode: Mode
+    guardrails: Guardrails = "noop"
     case_set: str
     case_ids: list[str]
     repeats: int
@@ -126,4 +151,5 @@ class RunMeta(_Row):
     finished_at: str
     prompt_versions: dict[str, str]
     total_cost_usd: float
+    total_spend_usd: float | None = None  # when it differs from the cost (ablations)
     stopped_early: str | None = None  # why, if the run hit its spend cap

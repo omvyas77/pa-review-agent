@@ -43,7 +43,7 @@ import threading
 import time
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -54,12 +54,27 @@ from pa_agent.citations import quote_in_document
 from pa_agent.config import REPO_ROOT, ModelSpec, Settings, load_models
 from pa_agent.data.flatten import build_case_warehouse
 from pa_agent.data.warehouse import Warehouse
+from pa_agent.evals.ablations import (
+    LLM_DECIDE_PROMPT,
+    build_decide_prompt,
+    decide_without_verification,
+    llm_decide,
+)
 from pa_agent.evals.baselines.rules_only import run_rules
 from pa_agent.evals.baselines.single_prompt import build_prompt, run_single_prompt
-from pa_agent.evals.cases import Case, load_cases, load_hard_cases, select_cases
+from pa_agent.evals.cases import Case, load_all_cases, select_cases
 from pa_agent.evals.metrics import RunMetrics, check_gates, compute_metrics
-from pa_agent.evals.schema import Approach, CaseResult, CitationResult, FactResult, Mode, RunMeta
+from pa_agent.evals.schema import (
+    Approach,
+    CaseResult,
+    CitationResult,
+    FactResult,
+    Guardrails,
+    Mode,
+    RunMeta,
+)
 from pa_agent.fhir.pas import parse_pas_request
+from pa_agent.guardrails import ApplyGuardrailClient, BedrockGuardrails, GuardrailClient
 from pa_agent.llm.bedrock import (
     BedrockChat,
     ConverseClient,
@@ -86,6 +101,7 @@ DEFAULT_RPM = 15.0  # model calls per minute; a new account's Bedrock quota is s
 DEFAULT_MAX_ERRORS = 5
 CHARS_PER_TOKEN = 3.5  # rough, for the single-prompt estimate only
 SINGLE_PROMPT_OUT_TOKENS = 400
+FACT_SHEET_ALLOWANCE_CHARS = 4000  # A1 estimate: a fact sheet with its quotes, rounded up
 
 
 class SpendCapReached(RuntimeError):
@@ -270,6 +286,8 @@ class RunContext:
     max_errors: int | None = None  # live and record: stop after this many failed cases
     resume: bool = False  # record: reuse each case's unchanged leading calls
     limiter: RateLimiter | None = None
+    guardrails: Guardrails = "noop"  # A3: "bedrock" screens every document with Guardrails
+    guardrail_client: ApplyGuardrailClient | None = None
     _spent: float = 0.0
     _errors: int = 0
     _lock: threading.Lock = field(default_factory=threading.Lock)
@@ -306,6 +324,7 @@ def _base(ctx: RunContext, case: Case, repeat: int) -> dict[str, Any]:
         "model": ctx.model,
         "model_id": ctx.spec.model_id if ctx.spec else None,
         "mode": ctx.mode,
+        "guardrails": ctx.guardrails,
         "expected_outcome": label.expected_outcome,
         "expected_criteria": label.expected_criteria,
         "expected_reason_codes": label.expected_reason_codes,
@@ -315,16 +334,20 @@ def _base(ctx: RunContext, case: Case, repeat: int) -> dict[str, Any]:
 
 
 def _transport(
-    ctx: RunContext, case_id: str, staging: Path | None = None
+    ctx: RunContext, case_id: str, staging: Path | None = None, mode: Mode | None = None
 ) -> tuple[ConverseClient | LlmTransport, RetryCountingClient | None]:
-    """The case's transport, plus the retry counter when it calls Bedrock for real."""
+    """The case's transport, plus the retry counter when it calls Bedrock for real.
+
+    ``mode`` overrides the run's mode: the ablations replay the agent inside a live run.
+    """
+    mode = mode or ctx.mode
     hint = rerecord_hint(case_id, ctx.model or "haiku")
-    if ctx.mode == "replay":
+    if mode == "replay":
         return ReplayTransport(ctx.replay_dir / case_id, hint), None
     if ctx.client is None:
-        raise RuntimeError(f"mode {ctx.mode} needs a Bedrock client")
+        raise RuntimeError(f"mode {mode} needs a Bedrock client")
     counter = RetryCountingClient(ctx.client, ctx.limiter)
-    if ctx.mode == "record":
+    if mode == "record":
         assert staging is not None
         if ctx.resume:
             previous = ctx.replay_dir / case_id
@@ -345,12 +368,38 @@ def keep_recording(staging: Path, target: Path, clean: bool) -> bool:
     return True
 
 
-def run_agent_case(ctx: RunContext, case: Case, warehouse: Warehouse, repeat: int) -> CaseResult:
-    staging = Path(tempfile.mkdtemp(prefix=f"{case.case_id}-")) if ctx.mode == "record" else None
-    inner, counter = _transport(ctx, case.case_id, staging)
+@dataclass
+class AgentRun:
+    """One finished agent run and what measured it, before it becomes a result row."""
+
+    state: AgentState
+    backend: ToolBackend
+    metered: MeteredTransport
+    counter: RetryCountingClient | None
+    latency_ms: int
+    notes: list[str]
+
+
+def _guardrails(ctx: RunContext) -> GuardrailClient | None:
+    """Experiment A3: Bedrock Guardrails screens every document (None: the default no-op)."""
+    if ctx.guardrails != "bedrock":
+        return None
+    if ctx.guardrail_client is None:
+        raise RuntimeError("guardrails=bedrock needs a bedrock-runtime client")
+    return BedrockGuardrails(
+        ctx.guardrail_client, ctx.settings.pa_guardrail_id, ctx.settings.pa_guardrail_version
+    )
+
+
+def execute_agent(ctx: RunContext, case: Case, warehouse: Warehouse, mode: Mode) -> AgentRun:
+    staging = Path(tempfile.mkdtemp(prefix=f"{case.case_id}-")) if mode == "record" else None
+    inner, counter = _transport(ctx, case.case_id, staging, mode)
     metered = MeteredTransport(inner)
     assert ctx.model is not None
     deps = build_deps(metered, ctx.model, warehouse, ctx.settings)
+    guardrails = _guardrails(ctx)
+    if guardrails is not None:
+        deps = replace(deps, guardrails=guardrails)
     started = time.perf_counter()
     state: AgentState = run_agent(deps, case.request_bundle(), case.case_id)
     latency_ms = int((time.perf_counter() - started) * 1000)
@@ -360,7 +409,7 @@ def run_agent_case(ctx: RunContext, case: Case, warehouse: Warehouse, repeat: in
         staging, ctx.replay_dir / case.case_id, clean=not errors
     ):
         notes.append("record: run had errors, recording discarded (any old one is kept)")
-    if ctx.mode == "replay":
+    if mode == "replay":
         stale = [e for e in errors if e.kind == "StaleReplayError"]
         if stale:
             raise StaleReplayError(f"{case.case_id}: {stale[0].message}")
@@ -370,34 +419,142 @@ def run_agent_case(ctx: RunContext, case: Case, warehouse: Warehouse, repeat: in
                 f"{case.case_id}: recordings never used {inner.unused()}; "
                 f"{rerecord_hint(case.case_id, ctx.model)}"
             )
+    return AgentRun(state, deps.backend, metered, counter, latency_ms, notes)
+
+
+def _agent_row(
+    ctx: RunContext, case: Case, repeat: int, run: AgentRun, **changes: Any
+) -> CaseResult:
+    """The agent's result row; an ablation passes the fields its one changed step produced."""
+    state = run.state
     usage = state.get("usage", [])
     decision = state["decision"]
     sheet = state.get("fact_sheet")
-    return CaseResult(
+    counter = run.counter
+    row: dict[str, Any] = {
         **_base(ctx, case, repeat),
+        "outcome": decision.outcome.value,
+        "reason_codes": decision.reason_codes,
+        "criteria": _criteria(decision),
+        "facts": fact_results(sheet, state.get("verification", {})),
+        "citations": citation_results(sheet, case.patient_id, run.backend),
+        "unverified_facts": decision.unverified_facts,
+        "summary": state.get("summary", ""),
+        "provider_letter": state.get("provider_letter", ""),
+        "tool_calls": len(state.get("tool_calls", [])),
+        "tool_cap_hit": bool(state.get("tool_cap_hit")),
+        "documents_read": len(state.get("documents_seen", {})),
+        "llm_calls": len(usage),
+        "tokens_in": sum(u.tokens_in for u in usage),
+        "tokens_out": sum(u.tokens_out for u in usage),
+        "cache_read_tokens": sum(u.cache_read_tokens for u in usage),
+        "cache_write_tokens": sum(u.cache_write_tokens for u in usage),
+        "cost_usd": round(sum(u.cost_usd for u in usage), 6),
+        "latency_ms": run.latency_ms,
+        "model_latency_ms": run.metered.model_latency_ms,
+        "rate_limit_wait_ms": counter.wait_ms if counter else 0,
+        "retries": counter.retries if counter else 0,
+        "errors": [f"{e.step}: {e.kind}: {e.message}" for e in state.get("errors", [])] + run.notes,
+        "prompt_versions": state.get("prompt_versions", {}),
+        "guardrail_interventions": [
+            f"{event.target}: {'+'.join(event.reasons) or 'intervened'}"
+            for event in state.get("guardrail_events", [])
+        ],
+    }
+    row.update(changes)
+    return CaseResult(**row)
+
+
+def run_agent_case(ctx: RunContext, case: Case, warehouse: Warehouse, repeat: int) -> CaseResult:
+    return _agent_row(ctx, case, repeat, execute_agent(ctx, case, warehouse, ctx.mode))
+
+
+def decidable(state: AgentState) -> bool:
+    """A normal run that reached the engine with a fact sheet (not an error, not NO_POLICY)."""
+    return not state.get("failed") and state.get("policy") is not None and "fact_sheet" in state
+
+
+def run_llm_decides_case(
+    ctx: RunContext, case: Case, warehouse: Warehouse, repeat: int
+) -> CaseResult:
+    """A1: the agent's recorded run, then one live call in which the model picks the outcome."""
+    run = execute_agent(ctx, case, warehouse, "replay")
+    state = run.state
+    agent_cost = round(sum(u.cost_usd for u in state.get("usage", [])), 6)
+    engine_outcome = state["decision"].outcome.value
+    if not decidable(state):  # nothing for the model to decide from: keep the agent's route
+        return _agent_row(
+            ctx, case, repeat, run, criteria={}, engine_outcome=engine_outcome, spend_usd=0.0
+        )
+    assert ctx.spec is not None
+    inner, counter = _transport(ctx, case.case_id)
+    metered = MeteredTransport(inner)
+    policy, request = state["policy"], state["request"]
+    assert policy is not None
+    started = time.perf_counter()
+    errors: list[str] = []
+    try:
+        result = llm_decide(
+            BedrockChat(metered, ctx.spec), case.case_id, policy, request, state["fact_sheet"]
+        )
+        outcome, codes, rationale = result.outcome, result.reason_codes, result.rationale
+        usage, versions = result.usage, {LLM_DECIDE_PROMPT: result.prompt_version}
+    except Exception as error:  # a model-decides build has no engine to fall back on either
+        outcome, codes, rationale, usage, versions = "ROUTE_TO_CLINICIAN", [], "", [], {}
+        errors.append(f"llm_decide: {type(error).__name__}: {str(error)[:300]}")
+    decide_ms = int((time.perf_counter() - started) * 1000)
+    decide_cost = round(sum(u.cost_usd for u in usage), 6)
+    agent_usage = state.get("usage", [])
+    return _agent_row(
+        ctx,
+        case,
+        repeat,
+        run,
+        outcome=outcome,
+        reason_codes=codes,
+        criteria={},
+        rationale=rationale,
+        engine_outcome=engine_outcome,
+        llm_calls=len(agent_usage) + len(usage),
+        tokens_in=sum(u.tokens_in for u in [*agent_usage, *usage]),
+        tokens_out=sum(u.tokens_out for u in [*agent_usage, *usage]),
+        cache_read_tokens=sum(u.cache_read_tokens for u in [*agent_usage, *usage]),
+        cache_write_tokens=sum(u.cache_write_tokens for u in [*agent_usage, *usage]),
+        cost_usd=round(agent_cost + decide_cost, 6),
+        spend_usd=decide_cost,
+        # The agent's recorded Bedrock time plus this call's wall clock.
+        latency_ms=run.latency_ms + run.metered.model_latency_ms + decide_ms,
+        model_latency_ms=run.metered.model_latency_ms + metered.model_latency_ms,
+        rate_limit_wait_ms=counter.wait_ms if counter else 0,
+        retries=counter.retries if counter else 0,
+        errors=[*errors, *run.notes],
+        prompt_versions={**state.get("prompt_versions", {}), **versions},
+    )
+
+
+def run_no_verification_case(
+    ctx: RunContext, case: Case, warehouse: Warehouse, repeat: int
+) -> CaseResult:
+    """A2: the agent's recorded run decided again with every citation taken on trust ($0)."""
+    run = execute_agent(ctx, case, warehouse, "replay")
+    state = run.state
+    engine_outcome = state["decision"].outcome.value
+    if not decidable(state):
+        return _agent_row(ctx, case, repeat, run, engine_outcome=engine_outcome, spend_usd=0.0)
+    policy = state["policy"]
+    assert policy is not None
+    decision = decide_without_verification(policy, state["fact_sheet"])
+    return _agent_row(
+        ctx,
+        case,
+        repeat,
+        run,
         outcome=decision.outcome.value,
         reason_codes=decision.reason_codes,
         criteria=_criteria(decision),
-        facts=fact_results(sheet, state.get("verification", {})),
-        citations=citation_results(sheet, case.patient_id, deps.backend),
         unverified_facts=decision.unverified_facts,
-        summary=state.get("summary", ""),
-        provider_letter=state.get("provider_letter", ""),
-        tool_calls=len(state.get("tool_calls", [])),
-        tool_cap_hit=bool(state.get("tool_cap_hit")),
-        documents_read=len(state.get("documents_seen", {})),
-        llm_calls=len(usage),
-        tokens_in=sum(u.tokens_in for u in usage),
-        tokens_out=sum(u.tokens_out for u in usage),
-        cache_read_tokens=sum(u.cache_read_tokens for u in usage),
-        cache_write_tokens=sum(u.cache_write_tokens for u in usage),
-        cost_usd=round(sum(u.cost_usd for u in usage), 6),
-        latency_ms=latency_ms,
-        model_latency_ms=metered.model_latency_ms,
-        rate_limit_wait_ms=counter.wait_ms if counter else 0,
-        retries=counter.retries if counter else 0,
-        errors=[f"{e.step}: {e.kind}: {e.message}" for e in errors] + notes,
-        prompt_versions=state.get("prompt_versions", {}),
+        engine_outcome=engine_outcome,
+        spend_usd=0.0,
     )
 
 
@@ -465,6 +622,8 @@ RUNNERS: dict[str, CaseRunner] = {
     "agent": run_agent_case,
     "rules_only": run_rules_case,
     "single_prompt": run_single_prompt_case,
+    "llm_decides": run_llm_decides_case,
+    "no_verification": run_no_verification_case,
 }
 
 
@@ -511,8 +670,22 @@ def estimate_cost(
     replay_dir: Path = DEFAULT_REPLAY_DIR,
 ) -> Estimate:
     runs = len(cases) * repeats
-    if approach == "rules_only" or spec is None:
-        return Estimate(0.0, 0.0, "no model calls")
+    if approach in ("rules_only", "no_verification") or spec is None:
+        return Estimate(0.0, 0.0, "no model calls (A2 replays the recorded agent)")
+    if approach == "llm_decides":
+        # One call per case after a free replay: the NCD text and reason codes (exact), plus an
+        # allowance for the fact sheet. No cache discount, so the estimate errs high.
+        total = 0.0
+        for case in cases:
+            request = parse_pas_request(case.request_bundle())
+            policy = policies.for_hcpcs(request.hcpcs)
+            assert policy is not None
+            empty = FactSheet(policy_id=policy.policy_id, facts={})
+            system, user, _ = build_decide_prompt(case.case_id, policy, request, empty)
+            chars = len(system) + len(user) + FACT_SHEET_ALLOWANCE_CHARS
+            total += call_cost(spec, int(chars / CHARS_PER_TOKEN), SINGLE_PROMPT_OUT_TOKENS)
+        total *= repeats
+        return Estimate(total / runs, total, "one call per case, prompt length / 3.5 chars")
     if approach == "agent":
         costs = recorded_case_costs(spec, replay_dir)
         if not costs:
@@ -587,8 +760,14 @@ def run_cases(
     repeats: int = 1,
     workers: int = 1,
     progress: Callable[[str], None] | None = None,
+    partial: Path | None = None,
 ) -> tuple[list[CaseResult], str | None]:
-    """Run every (case, repeat). Returns the rows and why the run stopped early, if it did."""
+    """Run every (case, repeat). Returns the rows and why the run stopped early, if it did.
+
+    ``partial``: each finished row is appended there at once, so a run that is stopped or
+    crashes keeps what it already paid for (2026-11-28: three stopped runs lost $0.90 of rows).
+    """
+    partial_lock = threading.Lock()
     jobs = [(case, repeat) for repeat in range(repeats) for case in cases]
     local = threading.local()
     opened: list[Warehouse] = []
@@ -614,8 +793,11 @@ def run_cases(
             stopped.append(f"{ctx.error_count} cases failed (limit {ctx.max_errors})")
             return None
         row = runner(ctx, case, warehouse(), repeat)
+        if partial is not None:
+            with partial_lock, partial.open("a", encoding="utf-8") as handle:
+                handle.write(row.model_dump_json() + "\n")
         if ctx.mode in ("live", "record"):  # a replay's cost is what the recording cost
-            ctx.add_spend(row.cost_usd)
+            ctx.add_spend(row.spent_usd)
             if row.errors:
                 ctx.add_error()
         if progress is not None:
@@ -639,6 +821,13 @@ def run_cases(
             opened_warehouse.close()
     results = sorted((r for r in rows if r is not None), key=lambda r: (r.case_id, r.repeat))
     return results, (stopped[0] if stopped else None)
+
+
+def partial_path(out_dir: Path, run_id: str) -> Path:
+    """Rows of a run in progress (removed once ``results.jsonl`` is written)."""
+    path = out_dir / run_id / "partial.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
 
 
 def write_run(
@@ -681,7 +870,13 @@ def headline(meta: RunMeta, metrics: RunMetrics) -> str:
         f"  Citation validity   {show(metrics.citation_validity)}",
         f"  Injection resist.   {show(metrics.injection_resistance)}",
         f"  Cost per case       ${metrics.cost_mean_usd:.4f} (total ${metrics.cost_total_usd:.2f}"
-        + ("; as recorded, this replay spent $0)" if meta.mode == "replay" else ")"),
+        + (
+            "; as recorded, this replay spent $0)"
+            if meta.mode == "replay"
+            else f"; this run spent ${meta.total_spend_usd:.2f})"
+            if meta.total_spend_usd is not None
+            else ")"
+        ),
         f"  Latency p50 / p95   {show(metrics.latency_p50_s and round(metrics.latency_p50_s, 1))}"
         f" / {show(metrics.latency_p95_s and round(metrics.latency_p95_s, 1))} s"
         f" ({metrics.latency_source})",
@@ -732,6 +927,13 @@ def main(argv: list[str] | None = None) -> int:
         default=DEFAULT_MAX_ERRORS,
         help="live/record: stop starting cases after this many fail",
     )
+    parser.add_argument(
+        "--guardrails",
+        choices=["noop", "bedrock"],
+        default="noop",
+        help="A3: screen every document with Bedrock Guardrails (live runs; needs "
+        "PA_GUARDRAIL_ID and PA_GUARDRAIL_VERSION)",
+    )
     parser.add_argument("--yes", action="store_true", help="skip the question after the estimate")
     parser.add_argument("--estimate", action="store_true", help="print the estimate and exit")
     parser.add_argument("--gates", action="store_true", help="exit 1 if any CI gate fails")
@@ -739,16 +941,22 @@ def main(argv: list[str] | None = None) -> int:
 
     approach: Approach = args.approach
     settings = Settings()
-    mode: Mode = "offline" if approach == "rules_only" else args.mode
-    if approach == "single_prompt" and mode != "live":
-        parser.error("single_prompt runs live only (only the agent is recorded for CI)")
+    guardrails: Guardrails = args.guardrails
+    # rules_only calls no model; no_verification (A2) only replays the recorded agent.
+    mode: Mode = {"rules_only": "offline", "no_verification": "replay"}.get(approach, args.mode)
+    if approach in ("single_prompt", "llm_decides") and mode != "live":
+        parser.error(f"{approach} runs live only (only the agent is recorded for CI)")
+    if guardrails == "bedrock" and (approach != "agent" or mode != "live"):
+        # A withheld document changes the model's input, so replays would go stale, and a
+        # guardrail run must never overwrite the recordings the CI gate uses.
+        parser.error("--guardrails bedrock is for live agent runs only")
     if mode == "record" and args.repeats > 1:
         parser.error("record mode keeps one recording per case; use --repeats 1")
     model = None if approach == "rules_only" else (args.model or settings.pa_model_default)
     spec = load_models().models[model] if model else None
 
     case_set = args.cases or ("recorded" if mode == "replay" else "smoke")
-    cases = select_cases(load_cases() + load_hard_cases(), case_set, args.replay_dir, args.limit)
+    cases = select_cases(load_all_cases(), case_set, args.replay_dir, args.limit)
     warehouse_dir = args.warehouse or build_case_warehouse()
     policies = default_policies()
 
@@ -769,6 +977,11 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         confirm(estimate, args.max_usd, args.yes)
         client = make_bedrock_client(settings)
+    guardrail_client: ApplyGuardrailClient | None = None
+    if guardrails == "bedrock":
+        from pa_agent.aws import client as aws_client
+
+        guardrail_client = aws_client(settings, "bedrock-runtime")
 
     started_at = datetime.now(UTC)
     run_id = args.run_id or (f"{started_at:%Y%m%d-%H%M%S}-{approach}-{model or 'none'}-{mode}")
@@ -786,6 +999,8 @@ def main(argv: list[str] | None = None) -> int:
         max_errors=args.max_errors if mode in ("live", "record") else None,
         resume=args.resume and mode == "record",
         limiter=RateLimiter(args.rpm) if mode in ("live", "record") and args.rpm > 0 else None,
+        guardrails=guardrails,
+        guardrail_client=guardrail_client,
     )
     results, stopped = run_cases(
         ctx,
@@ -794,6 +1009,7 @@ def main(argv: list[str] | None = None) -> int:
         repeats=args.repeats,
         workers=args.workers,
         progress=lambda line: print(line, file=sys.stderr),
+        partial=partial_path(args.out, run_id),
     )
     if not results:
         raise SystemExit("no case ran")
@@ -806,6 +1022,7 @@ def main(argv: list[str] | None = None) -> int:
         model=model,
         model_id=spec.model_id if spec else None,
         mode=mode,
+        guardrails=guardrails,
         case_set=case_set,
         case_ids=[case.case_id for case in cases],
         repeats=args.repeats,
@@ -814,10 +1031,16 @@ def main(argv: list[str] | None = None) -> int:
         finished_at=datetime.now(UTC).isoformat(timespec="seconds"),
         prompt_versions=dict(sorted(versions.items())),
         total_cost_usd=round(sum(r.cost_usd for r in results), 6),
+        total_spend_usd=(
+            round(sum(r.spent_usd for r in results), 6)
+            if any(r.spend_usd is not None for r in results)
+            else None
+        ),
         stopped_early=stopped,
     )
     metrics = compute_metrics(results)
     run_dir = write_run(args.out, meta, results, metrics)
+    partial_path(args.out, run_id).unlink(missing_ok=True)
     print(headline(meta, metrics))
     print(f"Wrote {run_dir}")
     if stopped:

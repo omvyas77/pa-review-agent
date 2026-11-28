@@ -85,18 +85,28 @@ def flatten(
 
 CASES_DIR = REPO_ROOT / "data" / "cases" / "generated"
 HARD_CASES_DIR = REPO_ROOT / "data" / "cases" / "hard"
+REDTEAM_CASES_DIR = REPO_ROOT / "data" / "cases" / "redteam"
 # The case-only warehouse lives with other scratch output (gitignored).
 DEFAULT_CASE_WAREHOUSE = REPO_ROOT / "results" / "tmp" / "case_warehouse"
 
 
+def all_case_chart_paths() -> list[Path]:
+    """Every test-case chart: the 70 cases, the hard set and the red-team set."""
+    return [
+        *case_chart_paths(CASES_DIR),
+        *case_chart_paths(HARD_CASES_DIR),
+        *case_chart_paths(REDTEAM_CASES_DIR),
+    ]
+
+
 def build_case_warehouse(directory: Path = DEFAULT_CASE_WAREHOUSE) -> Path:
-    """A warehouse of the test-case charts only: the 70 cases and the hard set (no Synthea).
+    """A warehouse of the test-case charts only: the 70 cases, the hard and red-team sets.
 
     Case patients carry no Synthea history, so every tool output for them is identical to the
     full ``make data`` warehouse (see ``tests/conftest.py``). The evals, CI and the CLI use it
     when the full warehouse has not been built.
     """
-    flatten([], directory, case_chart_paths(CASES_DIR) + case_chart_paths(HARD_CASES_DIR))
+    flatten([], directory, all_case_chart_paths())
     return directory
 
 

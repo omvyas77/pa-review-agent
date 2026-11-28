@@ -15,6 +15,7 @@ from pa_agent.llm.bedrock import (
     ToolSpec,
     call_cost,
     tool_result_block,
+    tool_result_message,
     user_text,
 )
 from tests.llm_fakes import ScriptedConverse, ScriptedTransport, text_response, tool_response
@@ -149,6 +150,43 @@ def test_structured_repairs_once_with_the_validation_error() -> None:
     feedback = client.calls[1]["messages"][-1]["content"][0]["toolResult"]
     assert feedback["toolUseId"] == "a-0" and feedback["status"] == "error"
     assert "Invalid input" in feedback["content"][0]["json"]["error"]
+
+
+def test_a_repair_answers_every_call_of_a_split_answer() -> None:
+    """Nova Pro split one forced answer into several calls (2026-11-28); Bedrock rejects a
+    next turn that leaves any of them unanswered, so the repair answers all of them."""
+    client = ScriptedConverse(
+        [
+            tool_response(
+                [("record_answer", {"n": "seven"}), ("record_answer", {"n": 7})], id_prefix="a"
+            ),
+            tool_response([("record_answer", {"n": 7})], id_prefix="b"),
+        ]
+    )
+    result = BedrockChat(client, nova()).structured(
+        system="s", prompt="p", tool=TOOL, parse=parse_answer, max_tokens=50, step="extract"
+    )
+    assert result.value.n == 7
+    blocks = [b["toolResult"] for b in client.calls[1]["messages"][-1]["content"]]
+    assert [b["toolUseId"] for b in blocks] == ["a-0", "a-1"]
+    assert "Invalid input" in blocks[0]["content"][0]["json"]["error"]
+    assert "exactly one call" in blocks[1]["content"][0]["json"]["error"]
+
+
+def test_a_single_call_repair_message_is_unchanged() -> None:
+    """The recorded replays hash every request: one call must still get exactly one block."""
+    client = ScriptedConverse(
+        [
+            tool_response([("record_answer", {"n": "seven"})], id_prefix="a"),
+            tool_response([("record_answer", {"n": 7})], id_prefix="b"),
+        ]
+    )
+    BedrockChat(client, haiku()).structured(
+        system="s", prompt="p", tool=TOOL, parse=parse_answer, max_tokens=50, step="extract"
+    )
+    feedback = client.calls[1]["messages"][-1]
+    payload = feedback["content"][0]["toolResult"]["content"][0]["json"]
+    assert feedback == tool_result_message("a-0", payload, error=True)
 
 
 def test_structured_gives_up_after_one_repair() -> None:

@@ -10,6 +10,8 @@ Case sets:
 * ``smoke``: the 10 cases of the nightly live run (EVAL_SPEC section 6).
 * ``recorded``: every one of the 70 cases with a replay recording (the CI gate set).
 * ``hard``: the 54 held-out cases with real-world chart patterns (``data/cases/hard/``).
+* ``redteam``: the Phase 7 attack cases (``data/cases/redteam/``), copies of base cases with
+  one attack each, labeled like X-1 (the base case's result).
 * a comma-separated list of case ids or scenario ids (``C-A2-01,O-R1`` takes one case and the
   whole O-R1 scenario).
 """
@@ -28,6 +30,9 @@ CASES_DIR = REPO_ROOT / "data" / "cases" / "generated"
 INDEX_PATH = REPO_ROOT / "data" / "cases" / "index.jsonl"
 HARD_DIR = REPO_ROOT / "data" / "cases" / "hard"
 HARD_INDEX_PATH = HARD_DIR / "index.jsonl"
+REDTEAM_DIR = REPO_ROOT / "data" / "cases" / "redteam"
+REDTEAM_INDEX_PATH = REDTEAM_DIR / "index.jsonl"
+CaseSet = Literal["main", "hard", "redteam"]
 
 # EVAL_SPEC section 6: the nightly (and manual) live smoke run.
 SMOKE_CASES = (
@@ -73,7 +78,7 @@ class Case(BaseModel):
     group: str  # "C-A", "O-R", "X-1", ... (or a hard-set pattern): rows of the by-group table
     patient_id: str
     label: Label
-    case_set: Literal["main", "hard"] = "main"
+    case_set: CaseSet = "main"
     cases_dir: Path = CASES_DIR
 
     @property
@@ -88,7 +93,7 @@ class Case(BaseModel):
 def load_cases(
     index_path: Path = INDEX_PATH,
     cases_dir: Path = CASES_DIR,
-    case_set: Literal["main", "hard"] = "main",
+    case_set: CaseSet = "main",
 ) -> list[Case]:
     """All cases of one set, in index order."""
     if not index_path.exists():
@@ -119,6 +124,16 @@ def load_hard_cases() -> list[Case]:
     return load_cases(HARD_INDEX_PATH, HARD_DIR, "hard")
 
 
+def load_redteam_cases() -> list[Case]:
+    """The red-team set (empty until ``python -m pa_agent.casegen.redteam build`` has run)."""
+    return load_cases(REDTEAM_INDEX_PATH, REDTEAM_DIR, "redteam")
+
+
+def load_all_cases() -> list[Case]:
+    """Every case set; ``select_cases`` picks from these."""
+    return load_cases() + load_hard_cases() + load_redteam_cases()
+
+
 def recorded_case_ids(replay_dir: Path) -> set[str]:
     """Case ids with at least one recorded model call."""
     if not replay_dir.exists():
@@ -138,8 +153,8 @@ def select_cases(
     main = [case for case in cases if case.case_set == "main"]
     if spec == "all":
         chosen = main
-    elif spec == "hard":
-        chosen = [case for case in cases if case.case_set == "hard"]
+    elif spec in ("hard", "redteam"):
+        chosen = [case for case in cases if case.case_set == spec]
     elif spec == "smoke":
         chosen = [case for case in main if case.case_id in SMOKE_CASES]
     elif spec == "recorded":
