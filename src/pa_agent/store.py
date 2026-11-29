@@ -11,7 +11,7 @@ Two tables, two write patterns:
   the item is new (Phase 6's API creates it on submit; in Phase 5 the decision may come first).
 
 The tables are injected (boto3 ``Table`` resources in production, moto in tests), matching the
-CLAUDE.md rule that business code never builds its own AWS clients.
+project rule that business code never builds its own AWS clients.
 """
 
 from __future__ import annotations

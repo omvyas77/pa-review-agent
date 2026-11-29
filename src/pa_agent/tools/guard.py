@@ -18,7 +18,7 @@ def record_decision_problems(args: RecordDecisionArgs) -> list[str]:
     """Every reason to refuse this call; empty when it may be recorded."""
     problems: list[str] = []
     if args.decision not in AGENT_OUTCOMES:
-        # CLAUDE.md invariant 1: DENY exists only as a clinician action.
+        # Project rule: the agent never denies; DENY exists only as a clinician action.
         problems.append(f"the agent may not record {args.decision!r}")
     if args.decision == Outcome.APPROVE:
         if not args.all_criteria_met:

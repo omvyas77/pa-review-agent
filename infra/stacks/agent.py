@@ -91,7 +91,8 @@ def cedar_policies(gateway_arn: str) -> dict[str, tuple[str, str]]:
     OAuth, these policies must name that principal type too.
 
     ``context.input`` holds the tool's arguments, typed from the Gateway tool schema:
-    ``all_criteria_met`` is a Cedar Bool, ``unverified_facts`` a Long (CLAUDE.md invariants 1-3).
+    ``all_criteria_met`` is a Cedar Bool and ``unverified_facts`` a Long: the two inputs the
+    APPROVE rule checks.
     """
     gateway = f'AgentCore::Gateway::"{gateway_arn}"'
     read_actions = ",\n    ".join(f'AgentCore::Action::"{name}"' for name in READ_ACTIONS)

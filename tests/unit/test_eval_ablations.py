@@ -149,22 +149,25 @@ def test_no_verification_changes_nothing_on_the_recorded_runs(case_warehouse_dir
 # --- The planted-mistakes stress test (A2) ---------------------------------------------------
 
 
-def test_planted_mistakes_are_blocked_except_enum_value_drift(case_warehouse: Any) -> None:
-    """Every invented quote and borrowed document is blocked. The one kind that escapes is a
-    changed enum value under the model's own quote: code checks numbers, dates and list items
-    against the quote, not enum words. Kept as a known gap (docs/PROGRESS.md) until the owner
-    decides on a fix; this test is meant to change when that gap is closed."""
-    rows = run_faults(
-        cases("O-A1-01,O-R1-01,O-R3-01,C-A1-01,C-R1-01"), case_warehouse, DEFAULT_REPLAY_DIR
-    )
+def test_every_planted_mistake_is_blocked(case_warehouse: Any) -> None:
+    """Every invented quote, borrowed document and value drift that would approve is blocked.
+
+    Until 2026-11-28 one kind escaped: an enum value changed under the model's own quote
+    (O-R3-01 test_performer DME_SUPPLIER -> HOSPITAL). The performer_supported check closed it.
+    """
+    ids = "O-A1-01,O-R1-01,O-R3-01,C-A1-01,C-R1-01"
+    rows = run_faults(cases(ids), case_warehouse, DEFAULT_REPLAY_DIR)
     summary = summarize(rows)
-    assert summary.plantings > 0
-    assert all(not r.escaped for r in rows if r.kind != "value_drift")
-    escapes = {(r.case_id, r.fact, r.planted_value) for r in rows if r.escaped}
-    assert escapes == {("O-R3-01", "test_performer", "HOSPITAL")}
+    assert summary.plantings > 0 and summary.escaped == 0
+    assert {r.kind for r in rows} == {"value_drift", "invented_quote", "borrowed_document"}
     assert all(r.unchecked_outcome == "APPROVE" for r in rows)  # only would-be false approvals
-    blocked = [r for r in rows if not r.escaped]
-    assert all(r.failed_checks for r in blocked)
+    assert all(r.failed_checks for r in rows)
+    drift = [
+        r
+        for r in rows
+        if r.case_id == "O-R3-01" and r.fact == "test_performer" and r.kind == "value_drift"
+    ]
+    assert drift and all("performer_supported" in r.failed_checks for r in drift)
 
 
 # --- A3: guardrails on document text ---------------------------------------------------------

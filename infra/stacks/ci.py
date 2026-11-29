@@ -9,9 +9,14 @@ Who can assume it (the trust policy):
 
 * only tokens issued by GitHub (``token.actions.githubusercontent.com``) for audience
   ``sts.amazonaws.com``;
-* only for this repository's ``main`` branch (``repo:<owner>/<repo>:ref:refs/heads/main``).
-  Scheduled runs and manual runs from ``main`` carry that subject; a pull request from a fork,
-  or any other branch, does not.
+* only for this repository's ``main`` branch: subject ``<prefix>:ref:refs/heads/main``. This
+  repository uses GitHub's *immutable* subject format, where the prefix names the owner and the
+  repository by their numeric ids as well (``repo:omvyas77@130580363/pa-review-agent@1465839864``;
+  read it with ``gh api repos/<owner>/<repo>/actions/oidc/customization/sub``). A repository
+  created later under the same name gets a different id, so it can't match. The first nightly
+  run failed on exactly this: the role trusted the name-only form and STS refused the token
+  (2026-11-29). Scheduled runs and manual runs from ``main`` carry this subject; a pull request
+  from a fork, or any other branch, does not.
 
 What it can do (BUILD_PLAN: "allowed only to invoke Bedrock models and read the eval bucket"):
 
@@ -28,6 +33,7 @@ context value and this stack reuses it instead of creating a second, which would
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from aws_cdk import CfnOutput, Duration, Stack
@@ -48,14 +54,17 @@ class CiStack(Stack):
         construct_id: str,
         *,
         artifacts_bucket: s3.IBucket,
-        github_repo: str,
+        oidc_subject_prefix: str,
         model_id: str,
         oidc_provider_arn: str | None = None,
         **kwargs: Any,
     ) -> None:
         super().__init__(scope, construct_id, **kwargs)
-        if github_repo.count("/") != 1:
-            raise ValueError(f"githubRepo must be '<owner>/<repo>', got {github_repo!r}")
+        if not re.fullmatch(r"repo:[^/:]+/[^/:]+", oidc_subject_prefix):
+            raise ValueError(
+                f"githubOidcSubjectPrefix must look like 'repo:<owner>/<repo>' (immutable form "
+                f"'repo:<owner>@<id>/<repo>@<id>'), got {oidc_subject_prefix!r}"
+            )
         if oidc_provider_arn:
             provider_arn = oidc_provider_arn
         else:
@@ -71,7 +80,7 @@ class CiStack(Stack):
             conditions={
                 "StringEquals": {
                     f"{GITHUB_ISSUER}:aud": STS_AUDIENCE,
-                    f"{GITHUB_ISSUER}:sub": f"repo:{github_repo}:ref:refs/heads/main",
+                    f"{GITHUB_ISSUER}:sub": f"{oidc_subject_prefix}:ref:refs/heads/main",
                 }
             },
         )

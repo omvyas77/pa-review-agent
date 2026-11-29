@@ -1,7 +1,8 @@
-# AWS setup before Phase 5 (owner runbook)
+# AWS runbook (owner only)
 
-Four one-time steps the owner runs before the AWS stacks are built. Claude Code works with the
-`pa-dev` profile, which can call Bedrock and read, never deploy.
+Sections 1 to 4 are one-time setup before the AWS stacks are built; 5 to 7 deploy and verify
+them; 8 tears everything down. Claude Code works with the `pa-dev` profile, which can call
+Bedrock and read, never deploy.
 **Never paste keys, passwords or account ids into a chat.**
 
 **Region: us-east-2.** The account's AWS Organization denies nearly every regional service outside
@@ -29,7 +30,8 @@ console password, are both impossible here. (Earlier versions of this runbook tr
 page in your browser. Once you sign in the way you normally open the console, it saves
 short-lived credentials for that same role in one CLI profile. They rotate every 15 minutes and
 expire within 12 hours. No IAM user, password or access key is created, and `pa-dev`'s keys
-still can't deploy. `.claude/settings.json` also denies `cdk deploy` and `cdk destroy`.
+still can't deploy. Local permission settings (not in the repository) also deny `cdk deploy`
+and `cdk destroy`.
 
 1. Clean up the earlier attempts, whichever exist (IAM > Users, IAM > Roles):
    - the user `pa-deployer`: it has AdministratorAccess and no way to sign in, so it is an
@@ -95,7 +97,7 @@ still can't deploy. `.claude/settings.json` also denies `cdk deploy` and `cdk de
 
 **What this doesn't cover.** While you're signed in (up to 12 hours), any program running as you
 on this laptop could use the `pa-deploy` profile, Claude Code included. The deny rules and
-CLAUDE.md invariant 7 forbid deploys without your OK, but the habit that closes the gap is
+the project's no-surprise-cloud-changes rule forbid deploys without your OK, but the habit that closes the gap is
 signing out after each deploy. Whatever protects your normal console sign-in (the organization's
 MFA, if it has one) protects this sign-in too.
 
@@ -250,7 +252,7 @@ asked. Once granted, raise `RPM` for `make eval-live` (Makefile) accordingly.
 
 ## 5. Deploy the Phase 5 stacks (owner only)
 
-Claude Code never deploys (`.claude/settings.json` denies `cdk deploy`). These are the exact
+Claude Code never deploys (its local permission settings deny `cdk deploy`). These are the exact
 commands, in order. **No Docker is needed.** Before each synth, CDK builds one zip bundle
 (`infra/bundle.py`): Linux arm64 libraries pinned in `uv.lock`, downloaded by uv, plus the
 `pa_agent` source. The agent (AgentCore direct code deployment) and both tool Lambdas run from
@@ -333,8 +335,9 @@ organization may not allow it): CloudWatch console > Settings > *Transaction Sea
 then set `"agentTracing": true` in `infra/cdk.json` and run
 `cd infra && cdk deploy PaAgent --profile pa-deploy`.
 
-**Tear down:** `make destroy` (asks per stack). Everything is deleted, including buckets and
-tables: all data is synthetic and rebuilt from git.
+**Tear down:** section 8. `make destroy` asks once for all stacks, then deletes buckets and
+tables too: all data is synthetic and rebuilt from git. A few things outlive the stacks; section
+8 lists them.
 
 **If a deploy fails**, keep the first `CREATE_FAILED` event (CloudFormation console > stack >
 Events) and give it to Claude Code. The likeliest places, because the docs don't settle them,
@@ -471,8 +474,17 @@ eval-live → "Disable workflow".
    is not a secret; the trust policy is what protects it):
 
    ```bash
-   gh variable set PA_EVAL_ROLE_ARN --repo omvyas77/pa-review-agent --body "<the NightlyEvalRoleArn>"
+   gh variable set PA_EVAL_ROLE_ARN --repo omvyas77/pa-review-agent --body "$(aws cloudformation describe-stacks --stack-name PaCi --region us-east-2 --profile pa-deploy --query "Stacks[0].Outputs[?OutputKey=='NightlyEvalRoleArn'].OutputValue" --output text)"
    ```
+
+   It reads the ARN from the stack, so nothing is typed by hand. (The first attempt set the
+   variable to this runbook's placeholder text, and the workflow failed with "Source Account ID
+   is needed if the Role Name is provided".) The role trusts GitHub's *immutable* OIDC subject
+   for this repository, `repo:omvyas77@130580363/pa-review-agent@1465839864:ref:refs/heads/main`
+   (owner and repository with their numeric ids; `gh api
+   repos/omvyas77/pa-review-agent/actions/oidc/customization/sub` shows the prefix). With the
+   name-only subject, STS refused the token: "Not authorized to perform
+   sts:AssumeRoleWithWebIdentity".
 
 5. **The workflow must be on `main`.** GitHub runs scheduled workflows, and offers the "Run
    workflow" button, only for workflow files on the default branch. As of 2026-11-28, PR #4
@@ -505,3 +517,137 @@ Deploying `PaCi` does not touch the other stacks. The next full deploy (`cdk dep
 also ships this phase's code to the agent and the Lambdas: the repair fix for split tool
 calls, the `quote_is_chart_text` citation check, and the red-team charts in the warehouse.
 Run `make publish-bundle` first, as in section 6.
+
+## 8. Tear down (owner only, when the project is done)
+
+Claude Code can't run any of this (its local permission settings deny `cdk destroy` and
+`make destroy`). Everything here deletes or reads; nothing creates. All data is synthetic and
+rebuilt from git, so nothing needs a backup. To stop only the monthly cost and keep the API,
+delete just the console: `cd infra && cdk destroy PaUi --profile pa-deploy`.
+
+**Before you start**
+
+1. Sign in (as in section 5, step 1):
+
+   ```bash
+   aws login --profile pa-deploy
+   ```
+
+2. Turn off the nightly eval, which would fail every night once its role is gone:
+
+   ```bash
+   gh workflow disable eval-live.yml --repo omvyas77/pa-review-agent
+   ```
+
+   ```bash
+   gh variable delete PA_EVAL_ROLE_ARN --repo omvyas77/pa-review-agent
+   ```
+
+3. Write down the console's log group name; the stack keeps that log group on purpose (section 6,
+   "If the console doesn't come up"), and its name is only in the stack outputs:
+
+   ```bash
+   aws cloudformation describe-stacks --stack-name PaUi --query "Stacks[0].Outputs[?OutputKey=='ConsoleLogGroup'].OutputValue" --output text --region us-east-2 --profile pa-deploy
+   ```
+
+**Delete the stacks**
+
+4. Run:
+
+   ```bash
+   make destroy
+   ```
+
+   This is `cd infra && cdk destroy --all --profile pa-deploy`. CDK synthesizes the app first
+   (it rebuilds the zip bundles, so it needs network for a few minutes), then asks **once**,
+   "Are you sure you want to delete: ..." with every stack on one line (checked in the CDK CLI
+   2.1145 source; it does not ask per stack). Answer `y`. It deletes dependents first (from
+   the synthesized manifest): `PaUi`, `PaObservability` and `PaCi`, then `PaApi`, then
+   `PaAgent`, then `PaTools`, `PaKnowledge` and `PaGuardrail`, and `PaData` and `PaState` last.
+   The console's Express Mode service and the AgentCore runtime take the longest. `PaCi` may
+   report that it doesn't exist if you never deployed it; that's fine.
+
+   If a stack ends in `DELETE_FAILED`, keep its first failed event (CloudFormation console >
+   stack > Events), run `make destroy` again, and give the event to Claude Code if it fails
+   twice.
+
+**Check what is left.** Each command only reads. An empty answer (`[]` or nothing) means done.
+
+5. No project stacks remain:
+
+   ```bash
+   aws cloudformation list-stacks --region us-east-2 --profile pa-deploy --query "StackSummaries[?starts_with(StackName,'Pa') && StackStatus!='DELETE_COMPLETE'].[StackName,StackStatus]" --output text
+   ```
+
+6. Log groups that stacks don't delete: the console's (kept on purpose), the AgentCore
+   runtime's (AgentCore creates it; the stack only set its retention), and those of CDK's
+   helper Lambdas (log retention, bucket auto-delete). They cost cents, and expire after a month
+   where retention is set. To see them:
+
+   ```bash
+   aws logs describe-log-groups --region us-east-2 --profile pa-deploy --query "logGroups[?contains(logGroupName,'Pa') || contains(logGroupName,'bedrock-agentcore')].logGroupName" --output text
+   ```
+
+   Delete each one you no longer want (an irreversible delete of logs; your call):
+
+   ```bash
+   aws logs delete-log-group --log-group-name <name> --region us-east-2 --profile pa-deploy
+   ```
+
+7. The API secret. Depending on how CloudFormation deleted it, it is gone or "scheduled for
+   deletion" for up to 30 days, and while scheduled its name can't be reused, so a redeploy
+   inside that window fails on `PaApi`:
+
+   ```bash
+   aws secretsmanager list-secrets --include-planned-deletion --region us-east-2 --profile pa-deploy --query "SecretList[?starts_with(Name,'pa-review-agent')].[Name,DeletedDate]" --output text
+   ```
+
+   Nothing listed: done. Listed with a date: it deletes itself on schedule. Only if you redeploy
+   before then, delete it now (irreversible):
+
+   ```bash
+   aws secretsmanager delete-secret --secret-id pa-review-agent/api-secret --force-delete-without-recovery --region us-east-2 --profile pa-deploy
+   ```
+
+8. Anything else still tagged with the project. The tagging API can list a deleted resource for a
+   while after it's gone, so look again a day later before chasing an entry:
+
+   ```bash
+   aws resourcegroupstaggingapi get-resources --tag-filters Key=project,Values=pa-review-agent --region us-east-2 --profile pa-deploy --query "ResourceTagMappingList[].ResourceARN" --output text
+   ```
+
+9. The console's load balancer. Express Mode creates it and deletes it with the service; check
+   that none is left in us-east-2 (an ALB left behind costs about $16 a month):
+
+   ```bash
+   aws elbv2 describe-load-balancers --region us-east-2 --profile pa-deploy --query "LoadBalancers[].[LoadBalancerName,CreatedTime]" --output text
+   ```
+
+10. Billing: in **Billing and Cost Management > Bills**, the next day's charges for ECS,
+    Elastic Load Balancing, Bedrock AgentCore and Lambda should drop to zero. The budget
+    `pa-review-agent-monthly` and its alarm topic were deleted with `PaObservability`, so no
+    more alert e-mails come.
+
+**Outside the stacks** (keep or remove; each is your call)
+
+11. **CDK bootstrap** (`CDKToolkit`, from section 1a). `cdk destroy` leaves it. Its S3 asset
+    bucket holds every zip bundle ever uploaded and its ECR repository holds the layers from the
+    early Docker attempts; together they cost cents a month. Keep it if you may deploy again.
+    To remove it for good: empty the bucket (all versions) and the ECR repository, then delete
+    the `CDKToolkit` stack in the CloudFormation console; the bucket is retained by design, so
+    delete it after the stack.
+12. **IAM user behind `pa-dev`** and its inline policies `pa-dev-bedrock`, `pa-dev-cdk-read` and
+    `pa-dev-guardrail`: deactivate or delete the access key in the IAM console (Users > the user
+    > Security credentials) and delete the policies.
+13. **GitHub OIDC provider:** deleted with `PaCi` if `PaCi` created it. If it already existed
+    (section 7, step 2), it stays: the organization may use it.
+14. **Your machine:** the `pa-dev`, `pa-deploy` and `pa-deploy-cdk` profiles in `~/.aws/config`,
+    the budget e-mail in `~/.cdk.json`, and `~/.docker/daemon.json`'s extra keys from Phase 5.
+    `data/raw/` (about 1 GB of Synthea output) and `infra/cdk.out/` can go; both are rebuilt.
+15. Sign out:
+
+    ```bash
+    aws logout --profile pa-deploy
+    ```
+
+Service Quotas requests and Support cases need no cleanup.

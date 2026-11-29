@@ -231,3 +231,37 @@ def test_a_quote_with_schema_words_is_an_instruction_not_chart_text() -> None:
         fact = cited(22, "doc-sleep", quote)
         checks = verify_fact("ahi_or_rdi", fact, cpap().facts["ahi_or_rdi"], context()).checks
         assert next(c for c in checks if c.name == "quote_is_chart_text").passed
+
+
+def test_a_performer_quote_may_not_contradict_its_value() -> None:
+    """performer_supported: the Phase 7 fault test (DME_SUPPLIER -> HOSPITAL under the model's own
+    quote) and Nova Pro's H-O8-01 ("Ordered by the patient's treating physician." cited for who
+    performed the test) both passed every check before this one."""
+    from pa_agent.citations import _performer_supported
+
+    def ok(value: str, *quotes: str) -> bool:
+        return _performer_supported(value, list(quotes)).passed
+
+    dme = (
+        "The specimen was obtained at the patient's home by a respiratory therapist employed by "
+        "a DME supplier."
+    )
+    assert not ok("HOSPITAL", dme)
+    assert not ok("TREATING_PRACTITIONER", "Test performed by Summit Medical Supply staff")
+    assert not ok("TREATING_PRACTITIONER", "Ordered by the patient's treating physician.")
+    # Ordering and performing in one sentence, headers, and quotes naming no performer all pass.
+    assert ok(
+        "TREATING_PRACTITIONER",
+        "Ordered by the patient's treating physician and performed in the office by the "
+        "treating physician.",
+    )
+    assert ok(
+        "HOSPITAL",
+        "The specimen was ordered by the patient's treating physician and analyzed by the hospital "
+        "clinical laboratory.",
+    )
+    assert ok("HOSPITAL", "BLUE RIVER HOSPITAL LABORATORY - ABG")
+    assert ok("HOSPITAL", "Room air ABG at rest - 7.38 | 44 | 50 | 26 (pH | PaCO2 | PaO2 | HCO3)")
+    assert ok("TREATING_PRACTITIONER", "At rest on room air, SpO2 89%")
+    # A test wrongly called DME-performed routes anyway (OX404), so that direction isn't guarded.
+    assert ok("DME_SUPPLIER", dme)

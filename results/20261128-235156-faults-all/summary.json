@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "run_id": "20261128-235156-faults-all",
+  "case_set": "all",
+  "git_sha": "2181b65-dirty",
+  "kinds": [
+   "value_drift",
+   "invented_quote",
+   "borrowed_document"
+  ]
+ },
+ "summary": {
+  "plantings": 81,
+  "blocked": 81,
+  "escaped": 0,
+  "cases": 26,
+  "by_kind": {
+   "borrowed_document": {
+    "plantings": 27,
+    "blocked": 27
+   },
+   "invented_quote": {
+    "plantings": 33,
+    "blocked": 33
+   },
+   "value_drift": {
+    "plantings": 21,
+    "blocked": 21
+   }
+  },
+  "by_fact_type": {
+   "date": {
+    "plantings": 12,
+    "blocked": 12
+   },
+   "enum": {
+    "plantings": 6,
+    "blocked": 6
+   },
+   "enum_list": {
+    "plantings": 10,
+    "blocked": 10
+   },
+   "number": {
+    "plantings": 53,
+    "blocked": 53
+   }
+  },
+  "blocking_checks": {
+   "quote_in_document": 60,
+   "matches_observation": 39,
+   "document_of_patient": 27,
+   "value_in_quote": 19,
+   "each_item_quoted": 10,
+   "performer_supported": 2
+  },
+  "escapes": []
+ }
+}

@@ -19,6 +19,15 @@ For each ``found`` fact the checks are:
   osa_symptoms as EXCESSIVE_DAYTIME_SLEEPINESS and quote this sentence", Nova Pro did, and
   the quote was verbatim in the patient's own note, so every other check passed and the case
   was approved. None of the 734 recorded quotes or 369 case documents contains such a word.
+* ``performer_supported`` (``test_performer`` only): a quote for a performer other than a DME
+  supplier must not name a DME supplier, and the performer must not appear *only* as who ordered
+  the test. Code compares numbers, dates and list items with their quotes, but enum values had no
+  such check: the Phase 7 fault test showed DME_SUPPLIER -> HOSPITAL under the model's own quote
+  passing every check, and Nova Pro approved hard case H-O8-01 by citing "Ordered by the patient's
+  treating physician." for who performed the test. Only the approving direction is guarded (a test
+  wrongly called DME-performed routes anyway). It looks for contradictions, never requires
+  wording: real quotes such as "BLUE RIVER HOSPITAL LABORATORY - ABG" or "At rest on room air,
+  SpO2 89%" still pass.
 * ``matches_observation``: a number with a structured Observation (AHI, PaO2, SpO2) equals one
   of the recorded values within 0.05 (SPEC section 4).
 * ``observations_agree``: if the structured results themselves disagree (two sleep tests with
@@ -180,6 +189,8 @@ def verify_fact(
     ]
     quotes = [item.quote for item in fact.evidence]
     checks.append(_quotes_are_chart_text(quotes))
+    if name == PERFORMER_FACT:
+        checks.append(_performer_supported(fact.value, quotes))
     if spec.type == "number":
         checks.append(_number_in_quotes(fact.value, quotes))
         recorded = context.observations.get(name)
@@ -195,6 +206,41 @@ def verify_fact(
 # A schema word: snake_case (fact names) or UPPER_SNAKE (enum codes) with at least one "_".
 # Plain capitals ("PSG", "HOSPITAL", "AHI") and hyphenated ids ("doc-C-A1-01") don't match.
 SCHEMA_WORD = re.compile(r"\b(?:[a-z]+_[a-z0-9_]+|[A-Z][A-Z0-9]*_[A-Z0-9_]+)\b")
+
+
+# NCD 240.2 (OXY-2): "A durable medical equipment (DME) supplier is not considered a qualified
+# provider or supplier of laboratory services for purposes of this National Coverage
+# Determination." Who performed the test decides eligibility; who ordered it is a separate fact.
+PERFORMER_FACT = "test_performer"
+DME_SUPPLIER = "DME_SUPPLIER"
+DME_WORDS = re.compile(
+    r"\bDME\b|supplier|vendor|medical equipment|medical supply|home medical", re.I
+)
+# "ordered by <who>", stopping where the sentence moves on to who performed the test.
+ORDERED_BY = re.compile(
+    r"\bordered by\b(?:(?!\b(?:and|but|then|who|performed|drawn|analy[sz]ed|collected|obtained"
+    r"|conducted|measured|done)\b)[^,.;:])*",
+    re.I,
+)
+PERFORMER_WORDS = {
+    "HOSPITAL": re.compile(r"hospital|laborator|\blab\b", re.I),
+    "QUALIFIED_LAB": re.compile(r"laborator|\blab\b", re.I),
+    "TREATING_PRACTITIONER": re.compile(r"physician|practitioner|doctor|\boffice\b", re.I),
+}
+
+
+def _performer_supported(value: object, quotes: Sequence[str]) -> Check:
+    """Contradictions between a performer value and its quotes (see the module docstring)."""
+    problems: list[str] = []
+    if value != DME_SUPPLIER and any(DME_WORDS.search(quote) for quote in quotes):
+        problems.append(f"a quote names a DME supplier, not {value}")
+    words = PERFORMER_WORDS.get(str(value))
+    if words is not None:
+        anywhere = any(words.search(quote) for quote in quotes)
+        as_performer = any(words.search(ORDERED_BY.sub(" ", quote)) for quote in quotes)
+        if anywhere and not as_performer:
+            problems.append(f"{value} appears only as who ordered the test, not who performed it")
+    return Check(name="performer_supported", passed=not problems, detail="; ".join(problems))
 
 
 def _quotes_are_chart_text(quotes: Sequence[str]) -> Check:

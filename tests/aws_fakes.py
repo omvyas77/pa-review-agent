@@ -10,6 +10,7 @@ With ``cedar=True`` it also applies the same rules as the Cedar policy in
 from __future__ import annotations
 
 import json
+import threading
 from collections.abc import Callable
 from typing import Any
 
@@ -68,6 +69,34 @@ def create_counters_table(dynamodb: Any) -> Any:
         AttributeDefinitions=[{"AttributeName": "counter_id", "AttributeType": "S"}],
         BillingMode="PAY_PER_REQUEST",
     )
+
+
+class AtomicTable:
+    """A moto table whose calls run one at a time, the way DynamoDB applies each request.
+
+    DynamoDB applies a conditional ``UpdateItem`` atomically: the condition and the write see
+    the same item, so 16 concurrent ``ADD ... IF count < 25`` requests can never take 26 slots.
+    The daily cap relies on that (``pa_agent.limits``). moto's fake does not: its
+    ``update_item`` reads the item, checks the condition, then writes, with no lock (moto 5.2.5,
+    ``moto/dynamodb/models/__init__.py``), so threads that all read 24 all pass. The
+    concurrency test failed on that in CI (26 and 29 against a cap of 25; 3 of 100 local runs).
+
+    The lock is per request, not per ``take``: the threads still run the counter's own code
+    concurrently, so a counter that read the count and then wrote it in two requests would
+    still race here and fail the test.
+    """
+
+    def __init__(self, table: Any) -> None:
+        self._table = table
+        self._lock = threading.Lock()
+
+    def update_item(self, **kwargs: Any) -> Any:
+        with self._lock:
+            return self._table.update_item(**kwargs)
+
+    def get_item(self, **kwargs: Any) -> Any:
+        with self._lock:
+            return self._table.get_item(**kwargs)
 
 
 def cedar_allows(tool: str, args: dict[str, Any]) -> bool:

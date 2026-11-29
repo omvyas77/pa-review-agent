@@ -1,6 +1,6 @@
 """The labeled test set: counts, label consistency, and labels against the policy engine.
 
-Labels are written by hand in ``data/cases/scenarios.yaml`` (CLAUDE.md invariant 5). These
+Labels are written by hand in ``data/cases/scenarios.yaml``, never by the system under test. These
 tests never produce a label; they check the hand-written ones three ways:
 
 1. counts per scenario match EVAL_SPEC section 2 (transcribed again here, independently);

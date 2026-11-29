@@ -9,7 +9,7 @@ rebuilt from those files alone ($0). Every rate carries its Wilson 95% interval.
 The default model is chosen by the rule in BUILD_PLAN Phase 7, made explicit here: the
 cheapest full-agent (E3) configuration that passes every CI gate on the 70 cases and makes no
 false approval on the hard set or the red-team set. The rule is computed; the decision to
-change ``config/models.yaml`` stays with the owner (CLAUDE.md, locked decisions).
+change ``config/models.yaml`` stays with the owner (a locked project decision).
 """
 
 from __future__ import annotations

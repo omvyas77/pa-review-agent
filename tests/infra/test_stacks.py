@@ -837,8 +837,10 @@ def test_only_this_repos_main_branch_can_assume_the_nightly_role(
     assert trust["Condition"] == {
         "StringEquals": {
             "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+            # GitHub's immutable subject: owner and repository with their numeric ids. The
+            # name-only form ("repo:omvyas77/pa-review-agent:...") made STS refuse the token.
             "token.actions.githubusercontent.com:sub": (
-                "repo:omvyas77/pa-review-agent:ref:refs/heads/main"
+                "repo:omvyas77@130580363/pa-review-agent@1465839864:ref:refs/heads/main"
             ),
         }
     }

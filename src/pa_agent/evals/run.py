@@ -12,7 +12,7 @@
 Output: ``results.jsonl`` (one ``CaseResult`` per case and repeat) and ``summary.json`` (run
 metadata, every metric, the gates). ``pa_agent.evals.report`` turns them into a report.
 
-Safety rails for spend (CLAUDE.md: no surprise spend):
+Safety rails for spend (project rule: no surprise spend):
 
 * Live and record runs print an estimate first, priced from the token counts of the recorded
   replays, and ask for a yes (``--yes`` skips the question once the estimate has been seen).

@@ -25,7 +25,7 @@ from pa_agent.fhir.pas import CaseStatus
 from pa_agent.limits import DailyCounter, DynamoDailyCounter, MemoryDailyCounter
 from pa_agent.runtime.tool_lambdas import record_with_guard
 from pa_agent.tools.backend import RecordDecisionArgs
-from tests.aws_fakes import create_counters_table, create_tables
+from tests.aws_fakes import AtomicTable, create_counters_table, create_tables
 
 
 @pytest.fixture
@@ -169,7 +169,8 @@ def counter(request: pytest.FixtureRequest, aws_env: None) -> Iterator[DailyCoun
         return
     with mock_aws():
         table = create_counters_table(boto3.resource("dynamodb", region_name="us-east-2"))
-        yield DynamoDailyCounter(table, today=lambda: today["day"])
+        # AtomicTable: moto checks a condition and writes without a lock; DynamoDB doesn't.
+        yield DynamoDailyCounter(AtomicTable(table), today=lambda: today["day"])
 
 
 def test_the_cap_holds_and_refusals_count_nothing(counter: DailyCounter) -> None:
