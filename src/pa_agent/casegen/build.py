@@ -213,7 +213,7 @@ def generate_notes(
 ) -> float:
     """Write, validate and save every pending note. Returns dollars spent.
 
-    Stops before a call once spend reaches ``max_cost_usd`` (CLAUDE.md: no surprise spend).
+    Stops before a call once spend reaches ``max_cost_usd`` (project rule: no surprise spend).
     Each attempt is appended to the generation log (tokens and dollars, never the text).
     ``pause_s`` spaces notes out to stay under a low per-minute model quota.
     """

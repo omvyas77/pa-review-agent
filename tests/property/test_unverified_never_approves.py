@@ -151,7 +151,8 @@ def test_approval_implies_every_read_llm_fact_verified(
 
 
 def test_an_unverified_value_blocks_approval_even_when_the_preference_sets_it_aside() -> None:
-    """Invariant 3 without exceptions: the bad oximetry quote routes the case, although the
+    """Every fact is cited or absent, no exceptions: the bad oximetry quote routes the case,
+    although the
     verified blood gas alone would approve (it was the documented exception until 2026-11-21)."""
     policy = oxygen()
     good = FactValue(

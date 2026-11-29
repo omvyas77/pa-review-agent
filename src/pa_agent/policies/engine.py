@@ -91,10 +91,10 @@ def decide(
     facts = _patient_facts(policy, fact_sheet)  # step 1
 
     # Untrustworthy evidence goes to a human before anything else, including a fact the
-    # preference below would set aside. CLAUDE.md invariant 3: an unverified or conflicting
-    # fact forces ROUTE_TO_CLINICIAN, with no exception. (Until 2026-11-21 preferences ran
-    # first, so an unverified oximetry value next to a verified blood gas could still approve;
-    # the owner chose to close that gap.)
+    # preference below would set aside. The project rule "every fact is cited or absent": an
+    # unverified or conflicting fact forces ROUTE_TO_CLINICIAN, with no exception. (Until
+    # 2026-11-21 preferences ran first, so an unverified oximetry value next to a verified blood
+    # gas could still approve; the owner chose to close that gap.)
     conflicting, unverified = _untrusted_facts(policy, facts, verification)
     if conflicting or unverified:
         reasons = []

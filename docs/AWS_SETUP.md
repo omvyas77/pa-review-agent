@@ -30,7 +30,8 @@ console password, are both impossible here. (Earlier versions of this runbook tr
 page in your browser. Once you sign in the way you normally open the console, it saves
 short-lived credentials for that same role in one CLI profile. They rotate every 15 minutes and
 expire within 12 hours. No IAM user, password or access key is created, and `pa-dev`'s keys
-still can't deploy. `.claude/settings.json` also denies `cdk deploy` and `cdk destroy`.
+still can't deploy. Local permission settings (not in the repository) also deny `cdk deploy`
+and `cdk destroy`.
 
 1. Clean up the earlier attempts, whichever exist (IAM > Users, IAM > Roles):
    - the user `pa-deployer`: it has AdministratorAccess and no way to sign in, so it is an
@@ -96,7 +97,7 @@ still can't deploy. `.claude/settings.json` also denies `cdk deploy` and `cdk de
 
 **What this doesn't cover.** While you're signed in (up to 12 hours), any program running as you
 on this laptop could use the `pa-deploy` profile, Claude Code included. The deny rules and
-CLAUDE.md invariant 7 forbid deploys without your OK, but the habit that closes the gap is
+the project's no-surprise-cloud-changes rule forbid deploys without your OK, but the habit that closes the gap is
 signing out after each deploy. Whatever protects your normal console sign-in (the organization's
 MFA, if it has one) protects this sign-in too.
 
@@ -251,7 +252,7 @@ asked. Once granted, raise `RPM` for `make eval-live` (Makefile) accordingly.
 
 ## 5. Deploy the Phase 5 stacks (owner only)
 
-Claude Code never deploys (`.claude/settings.json` denies `cdk deploy`). These are the exact
+Claude Code never deploys (its local permission settings deny `cdk deploy`). These are the exact
 commands, in order. **No Docker is needed.** Before each synth, CDK builds one zip bundle
 (`infra/bundle.py`): Linux arm64 libraries pinned in `uv.lock`, downloaded by uv, plus the
 `pa_agent` source. The agent (AgentCore direct code deployment) and both tool Lambdas run from
@@ -519,7 +520,7 @@ Run `make publish-bundle` first, as in section 6.
 
 ## 8. Tear down (owner only, when the project is done)
 
-Claude Code can't run any of this (`.claude/settings.json` denies `cdk destroy` and
+Claude Code can't run any of this (its local permission settings deny `cdk destroy` and
 `make destroy`). Everything here deletes or reads; nothing creates. All data is synthetic and
 rebuilt from git, so nothing needs a backup. To stop only the monthly cost and keep the API,
 delete just the console: `cd infra && cdk destroy PaUi --profile pa-deploy`.

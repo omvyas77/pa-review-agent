@@ -5,7 +5,7 @@ change in outcome is caused by the one step that differs:
 
 * **A1, the LLM decides** (``llm_decides``): the model reads its own fact sheet and the NCD and
   picks the outcome; the engine's decision is kept only for comparison. This shows what "code
-  decides" (CLAUDE.md invariant 2) buys when the facts are held fixed. One live call per case.
+  decides" (the project's central rule) buys when the facts are held fixed. One live call per case.
 * **A2, no citation verification** (``no_verification``): every found fact is treated as
   verified, so ``pa_agent.citations`` never runs; the engine still decides. Offline, $0.
 

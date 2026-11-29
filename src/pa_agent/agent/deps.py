@@ -17,7 +17,7 @@ from pa_agent.policies.loader import PolicySet
 from pa_agent.retrieval import PolicyRetriever
 from pa_agent.tools.backend import ToolBackend
 
-# Output budgets per call (every model call sets max_tokens; CLAUDE.md).
+# Output budgets per call (project rule: every model call sets max_tokens).
 EVIDENCE_MAX_TOKENS = 1024
 EXTRACT_MAX_TOKENS = 3000
 SUMMARY_MAX_TOKENS = 500

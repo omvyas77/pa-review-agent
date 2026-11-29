@@ -72,7 +72,7 @@ ablation_notes: |
     overlooked the evaluation-after-the-test rule (C-R3, H-C7), the two-day discharge window
     (O-R4) and the oxygen thresholds (O-R1, O-R2, O-E1, O-E2), the same errors the single
     prompt made. It also routed cases the policy approves (C-A2: a qualifying symptom with an
-    AHI under 15). This is the measured case for CLAUDE.md invariant 2.
+    AHI under 15). This is the measured case for the project's rule that code decides.
   - **A2, no citation checks:** on the recorded output nothing changes (the model made no
     citation error on these charts), so the stress test is what measures the checks: at first
     they blocked 143 of 148 planted mistakes. All 5 escapes were one kind, a changed **enum**

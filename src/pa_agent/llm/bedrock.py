@@ -15,7 +15,7 @@ Design choices:
   accepts either a boto3 ``bedrock-runtime`` client (anything with ``converse``) or an
   ``LlmTransport`` (anything with ``send(step, request)``), which is what the record and replay
   layer in ``llm.replay`` implements. Unit tests pass fakes, so they never touch the network.
-* **``max_tokens`` is required** on every call (CLAUDE.md): no call can run away on cost.
+* **``max_tokens`` is required** on every call (a project rule): no call can run away on cost.
 * **Retries live in botocore**, configured in ``make_bedrock_client``: "adaptive" retry mode
   backs off exponentially with jitter on throttling, 5xx errors and timeouts, and slows the
   client down after a throttle. A second retry layer (tenacity) would multiply attempts; the

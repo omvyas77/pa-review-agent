@@ -9,7 +9,7 @@ That fallback can't silently pick the wrong account on a laptop: if ``AWS_PROFIL
 profile that doesn't exist, ``boto3.Session()`` itself raises ``ProfileNotFound``.
 
 boto3 is imported inside the functions so that importing ``pa_agent`` never needs AWS set up,
-and business code receives clients through constructors (CLAUDE.md: inject AWS clients).
+and business code receives clients through constructors (project rule: inject AWS clients).
 """
 
 from __future__ import annotations

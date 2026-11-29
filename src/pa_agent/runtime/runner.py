@@ -15,7 +15,7 @@ One run (``run_case``):
    its HTTP reply was lost); a second run would only duplicate the work and the cost.
 3. **Check the result before storing it.** Only the four agent statuses are accepted, and the
    status must match the outcome. Anything else, a ``DENY`` included, is treated as a failure.
-   This is the API side of invariant 1: whatever comes back, the agent path can't deny.
+   This is the API side of the no-deny rule: whatever comes back, the agent path can't deny.
 4. Store the full result (criteria, fact sheet, verification, letter, tokens, cost) on the case.
    On any failure the case becomes ``ERROR`` with ``ROUTE_TO_CLINICIAN`` and
    ``PROCESSING_ERROR``, plus a ``RUN_FAILED`` event (SPEC 12: a failure never approves).

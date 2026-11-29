@@ -207,7 +207,7 @@ def test_blood_gas_preferred_over_oximetry_route() -> None:  # O-E2 (b)
 
 
 def test_an_unverified_oximetry_value_routes_even_next_to_a_good_blood_gas() -> None:
-    """The trust check runs before preferences (changed 2026-11-21, invariant 3)."""
+    """The trust check runs before preferences (changed 2026-11-21: unverified always routes)."""
     decision = run(
         oxygen(), facts(po2_mmhg=found(53), o2_sat_pct=found(91)), unverified=["o2_sat_pct"]
     )
