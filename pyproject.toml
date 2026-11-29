@@ -12,21 +12,18 @@ dependencies = [
     "duckdb>=2.0.1",
     "fastapi>=0.165.0",
     "httpx>=0.28.1",
-    "langchain-aws>=1.10.0",
-    "langchain-core>=1.8.4",
     "langgraph>=1.2.24",
     "mangum>=0.22.0",
-    "matplotlib>=3.11.2",
-    "pandas>=3.1.1",
-    "plotly>=7.1.0",
     "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.3",
     "pyyaml>=6.0.3",
-    "streamlit>=1.67.0",
     "tenacity>=9.2.1",
     "uvicorn>=0.54.0",
 ]
+
+[project.scripts]
+pa-agent = "pa_agent.runtime.local_runner:main"
 
 [build-system]
 requires = ["uv_build>=0.9.17,<0.10.0"]
@@ -35,7 +32,7 @@ build-backend = "uv_build"
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-src = ["src", "tests"]
+src = ["src", "tests", "infra"]
 
 [tool.ruff.lint]
 # E/W pycodestyle, F pyflakes, I import order, B bugbear, UP pyupgrade, SIM simplify.
@@ -61,6 +58,8 @@ warn_required_dynamic_aliases = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+# The CDK app imports its stacks as `stacks.*` (cdk runs `python app.py` inside infra/).
+pythonpath = ["infra"]
 
 [tool.coverage.run]
 branch = true
@@ -68,6 +67,12 @@ source = ["pa_agent"]
 
 [tool.coverage.report]
 exclude_also = ["if TYPE_CHECKING:"]
+
+[tool.uv]
+# Every group is installed by default (laptop and CI), so `make check` can synthesize and test the
+# stacks and build reports. Container images install none of them (`uv sync --no-default-groups`):
+# the agent and the tool Lambdas never import the CDK, UI or report libraries.
+default-groups = ["dev", "infra", "ui", "reports"]
 
 [dependency-groups]
 dev = [
@@ -79,6 +84,17 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
     "types-pyyaml>=6.0.12.20261113",
+]
+# The Streamlit review console. infra/ui_bundle.py exports exactly this group for the
+# deployed console, so it lists httpx too (also a main dependency).
+ui = [
+    "httpx>=0.28.1",
+    "streamlit>=1.67.0",
+]
+# Eval report charts (pa_agent.evals.report).
+reports = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
 ]
 infra = [
     "aws-cdk-lib>=2.277.0",

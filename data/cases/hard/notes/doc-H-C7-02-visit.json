@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C7-02-visit",
+ "spec_sha256": "4c65ef9bce6805a829a4424c1bb154c08d1d67088307a9e5455064d460ccf226",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003853,
+ "body": "CHIEF COMPLAINT:\n\nNew patient evaluation and establishment of care.\n\nHISTORY OF PRESENT ILLNESS:\n\nThe patient was evaluated for suspected obstructive sleep apnea. He reports loud snoring. His sleep study from the previous provider was reviewed at this visit. The patient relocated from another state and is establishing care with a new primary care provider. He reports feeling generally well at present. He denies current acute complaints or active medical concerns requiring immediate intervention.\n\nPAST MEDICAL HISTORY:\n\nThe patient has a history of chronic conditions managed by his previous provider. Records from the prior facility have been requested for complete documentation.\n\nREVIEW OF SYSTEMS:\n\nThe patient denies chest pain, shortness of breath, or other acute symptoms. He reports no recent illnesses or injuries.\n\nPHYSICAL EXAMINATION:\n\nGeneral: The patient is alert and appears well.\nVital signs: Stable.\nCardiovascular: Regular rate and rhythm.\nRespiratory: Clear to auscultation bilaterally.\nOropharynx: Examined without acute findings.\n\nASSESSMENT AND PLAN:\n\nThe patient is a new patient establishing primary care. Further evaluation and management recommendations regarding his sleep-related condition will be coordinated with appropriate specialists. Follow-up appointment scheduled to review records and address any additional health maintenance needs."
+}

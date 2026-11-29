@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O5-02-visit",
+ "spec_sha256": "fe7c6b280d5510516caecd905112bf4988d7765fea210691e028bc536f2ae215",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.004122,
+ "body": "Chief Complaint:\n\nEvaluation for home oxygen therapy.\n\nHistory of Present Illness:\n\nThe patient was evaluated by the treating physician for home oxygen therapy. Chronic obstructive pulmonary disease with dyspnea on exertion. The patient reports progressive respiratory limitation affecting her functional status. She denies acute respiratory distress at rest but notes symptom burden with activity.\n\nPast Medical History:\n\nChronic obstructive pulmonary disease.\n\nPhysical Examination:\n\nGeneral: The patient is alert and oriented, in no acute distress at rest. Lungs: Diminished breath sounds bilaterally. Cardiovascular: Regular rate and rhythm. Extremities: No cyanosis noted.\n\nDiagnostic Testing:\n\nRight heart catheterization (2025): mPAP 34 mmHg, consistent with PH (WHO group 3). An arterial blood gas at rest on room air was ordered.\n\nAssessment:\n\nChronic obstructive pulmonary disease with elevated pulmonary artery pressures. The clinical presentation and hemodynamic findings support consideration of supplemental oxygen therapy to optimize gas exchange and reduce dyspnea.\n\nPlan:\n\nHome oxygen therapy will be initiated pending completion of resting arterial blood gas assessment. The patient will follow up with the treating physician to assess tolerance and efficacy. Continued monitoring of respiratory status and hemodynamics is recommended."
+}

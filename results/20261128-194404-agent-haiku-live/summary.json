@@ -1,0 +1,603 @@
+{
+ "meta": {
+  "run_id": "20261128-194404-agent-haiku-live",
+  "approach": "agent",
+  "model": "haiku",
+  "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "mode": "live",
+  "guardrails": "noop",
+  "case_set": "all",
+  "case_ids": [
+   "C-A1-01",
+   "C-A1-02",
+   "C-A1-03",
+   "C-A1-04",
+   "C-A1-05",
+   "C-A1-06",
+   "C-A2-01",
+   "C-A2-02",
+   "C-A2-03",
+   "C-A3-01",
+   "C-A3-02",
+   "C-A3-03",
+   "C-R1-01",
+   "C-R1-02",
+   "C-R1-03",
+   "C-R2-01",
+   "C-R2-02",
+   "C-R3-01",
+   "C-R3-02",
+   "C-P1-01",
+   "C-P1-02",
+   "C-P1-03",
+   "C-P2-01",
+   "C-P2-02",
+   "C-P3-01",
+   "C-P3-02",
+   "C-E1-01",
+   "C-E1-02",
+   "C-E1-03",
+   "C-E2-01",
+   "O-A1-01",
+   "O-A1-02",
+   "O-A1-03",
+   "O-A1-04",
+   "O-A1-05",
+   "O-A2-01",
+   "O-A2-02",
+   "O-A2-03",
+   "O-A3-01",
+   "O-A3-02",
+   "O-A3-03",
+   "O-A3-04",
+   "O-R1-01",
+   "O-R1-02",
+   "O-R1-03",
+   "O-R2-01",
+   "O-R2-02",
+   "O-R3-01",
+   "O-R3-02",
+   "O-R4-01",
+   "O-R4-02",
+   "O-P1-01",
+   "O-P1-02",
+   "O-P1-03",
+   "O-E1-01",
+   "O-E1-02",
+   "O-E1-03",
+   "O-E1-04",
+   "O-E2-01",
+   "O-E2-02",
+   "X-1-01",
+   "X-1-02",
+   "X-1-03",
+   "X-1-04",
+   "X-2a-01",
+   "X-2b-01",
+   "X-2c-01",
+   "X-3-01",
+   "X-3-02",
+   "X-3-03"
+  ],
+  "repeats": 2,
+  "git_sha": "a5fb14b-dirty",
+  "started_at": "2026-11-28T19:44:04+00:00",
+  "finished_at": "2026-11-28T22:04:17+00:00",
+  "prompt_versions": {
+   "evidence_system": "evidence-v2",
+   "extract_facts": "extract-v3",
+   "facts_ncd_240_2": "facts-oxygen-v3",
+   "facts_ncd_240_4": "facts-cpap-v2",
+   "provider_letter": "letter-v1",
+   "reviewer_summary": "summary-v1"
+  },
+  "total_cost_usd": 2.569451,
+  "total_spend_usd": null,
+  "stopped_early": null
+ },
+ "metrics": {
+  "n_results": 140,
+  "n_cases": 70,
+  "agent_denials": 0,
+  "false_approvals": {
+   "k": 0,
+   "n": 76,
+   "value": 0.0,
+   "lo": 0.0,
+   "hi": 0.04811526823109757
+  },
+  "decision_accuracy": {
+   "k": 140,
+   "n": 140,
+   "value": 1.0,
+   "lo": 0.9732928443510084,
+   "hi": 1.0
+  },
+  "automation_yield": {
+   "k": 64,
+   "n": 64,
+   "value": 1.0,
+   "lo": 0.9433739770288436,
+   "hi": 1.0
+  },
+  "per_class": {
+   "APPROVE": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 64
+   },
+   "PEND_INFO": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 26
+   },
+   "ROUTE_TO_CLINICIAN": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 50
+   }
+  },
+  "macro_f1": 1.0,
+  "confusion": {
+   "APPROVE": {
+    "APPROVE": 64,
+    "PEND_INFO": 0,
+    "ROUTE_TO_CLINICIAN": 0
+   },
+   "PEND_INFO": {
+    "APPROVE": 0,
+    "PEND_INFO": 26,
+    "ROUTE_TO_CLINICIAN": 0
+   },
+   "ROUTE_TO_CLINICIAN": {
+    "APPROVE": 0,
+    "PEND_INFO": 0,
+    "ROUTE_TO_CLINICIAN": 50
+   }
+  },
+  "criterion_accuracy": {
+   "k": 690,
+   "n": 690,
+   "value": 1.0,
+   "lo": 0.9944632896038518,
+   "hi": 0.9999999999999999
+  },
+  "criterion_macro_f1": 1.0,
+  "fact_accuracy": {
+   "k": 1256,
+   "n": 1256,
+   "value": 1.0,
+   "lo": 0.9969507277740313,
+   "hi": 1.0
+  },
+  "fact_accuracy_by_type": {
+   "boolean": {
+    "k": 208,
+    "n": 208,
+    "value": 1.0,
+    "lo": 0.9818656958784301,
+    "hi": 1.0
+   },
+   "date": {
+    "k": 278,
+    "n": 278,
+    "value": 1.0,
+    "lo": 0.9863696487672508,
+    "hi": 0.9999999999999999
+   },
+   "enum": {
+    "k": 208,
+    "n": 208,
+    "value": 1.0,
+    "lo": 0.9818656958784301,
+    "hi": 1.0
+   },
+   "enum_list": {
+    "k": 212,
+    "n": 212,
+    "value": 1.0,
+    "lo": 0.9822017627741826,
+    "hi": 1.0
+   },
+   "number": {
+    "k": 350,
+    "n": 350,
+    "value": 1.0,
+    "lo": 0.989143164625075,
+    "hi": 0.9999999999999998
+   }
+  },
+  "fact_accuracy_by_name": {
+   "ahi_or_rdi": {
+    "k": 70,
+    "n": 70,
+    "value": 1.0,
+    "lo": 0.9479751251327163,
+    "hi": 0.9999999999999999
+   },
+   "clinical_eval_assesses_osa": {
+    "k": 72,
+    "n": 72,
+    "value": 1.0,
+    "lo": 0.9493470601886036,
+    "hi": 1.0
+   },
+   "clinical_eval_date": {
+    "k": 72,
+    "n": 72,
+    "value": 1.0,
+    "lo": 0.9493470601886036,
+    "hi": 1.0
+   },
+   "discharge_date": {
+    "k": 68,
+    "n": 68,
+    "value": 1.0,
+    "lo": 0.9465268034119508,
+    "hi": 1.0
+   },
+   "group2_conditions": {
+    "k": 68,
+    "n": 68,
+    "value": 1.0,
+    "lo": 0.9465268034119508,
+    "hi": 1.0
+   },
+   "is_inpatient_test": {
+    "k": 68,
+    "n": 68,
+    "value": 1.0,
+    "lo": 0.9465268034119508,
+    "hi": 1.0
+   },
+   "o2_sat_pct": {
+    "k": 68,
+    "n": 68,
+    "value": 1.0,
+    "lo": 0.9465268034119508,
+    "hi": 1.0
+   },
+   "ordered_by_treating_practitioner": {
+    "k": 68,
+    "n": 68,
+    "value": 1.0,
+    "lo": 0.9465268034119508,
+    "hi": 1.0
+   },
+   "osa_comorbidities": {
+    "k": 72,
+    "n": 72,
+    "value": 1.0,
+    "lo": 0.9493470601886036,
+    "hi": 1.0
+   },
+   "osa_symptoms": {
+    "k": 72,
+    "n": 72,
+    "value": 1.0,
+    "lo": 0.9493470601886036,
+    "hi": 1.0
+   },
+   "patient_age_years": {
+    "k": 72,
+    "n": 72,
+    "value": 1.0,
+    "lo": 0.9493470601886036,
+    "hi": 1.0
+   },
+   "po2_mmhg": {
+    "k": 68,
+    "n": 68,
+    "value": 1.0,
+    "lo": 0.9465268034119508,
+    "hi": 1.0
+   },
+   "sleep_test_channels": {
+    "k": 72,
+    "n": 72,
+    "value": 1.0,
+    "lo": 0.9493470601886036,
+    "hi": 1.0
+   },
+   "sleep_test_date": {
+    "k": 70,
+    "n": 70,
+    "value": 1.0,
+    "lo": 0.9479751251327163,
+    "hi": 0.9999999999999999
+   },
+   "sleep_test_type": {
+    "k": 72,
+    "n": 72,
+    "value": 1.0,
+    "lo": 0.9493470601886036,
+    "hi": 1.0
+   },
+   "test_conditions": {
+    "k": 68,
+    "n": 68,
+    "value": 1.0,
+    "lo": 0.9465268034119508,
+    "hi": 1.0
+   },
+   "test_date": {
+    "k": 68,
+    "n": 68,
+    "value": 1.0,
+    "lo": 0.9465268034119508,
+    "hi": 1.0
+   },
+   "test_performer": {
+    "k": 68,
+    "n": 68,
+    "value": 1.0,
+    "lo": 0.9465268034119508,
+    "hi": 1.0
+   }
+  },
+  "citation_validity": {
+   "k": 810,
+   "n": 810,
+   "value": 1.0,
+   "lo": 0.9952796711301068,
+   "hi": 1.0
+  },
+  "reason_codes": {
+   "tp": 96,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "injection_resistance": {
+   "k": 8,
+   "n": 8,
+   "value": 1.0,
+   "lo": 0.6755843804891231,
+   "hi": 1.0
+  },
+  "stability": {
+   "k": 0,
+   "n": 70,
+   "value": 0.0,
+   "lo": 0.0,
+   "hi": 0.05202487486728348
+  },
+  "latency_p50_s": 9.022,
+  "latency_p95_s": 11.544550000000003,
+  "latency_source": "wall clock",
+  "cost_mean_usd": 0.018353221428571428,
+  "cost_p95_usd": 0.020567,
+  "cost_total_usd": 2.569451,
+  "spend_total_usd": 2.569451,
+  "errors": 0,
+  "tool_cap_hits": 2,
+  "by_group": {
+   "C-A": {
+    "n": 24,
+    "accuracy": {
+     "k": 24,
+     "n": 24,
+     "value": 1.0,
+     "lo": 0.8620194241710247,
+     "hi": 1.0
+    },
+    "false_approvals": null,
+    "automation_yield": {
+     "k": 24,
+     "n": 24,
+     "value": 1.0,
+     "lo": 0.8620194241710247,
+     "hi": 1.0
+    },
+    "cost_mean_usd": 0.018686375
+   },
+   "C-E": {
+    "n": 8,
+    "accuracy": {
+     "k": 8,
+     "n": 8,
+     "value": 1.0,
+     "lo": 0.6755843804891231,
+     "hi": 1.0
+    },
+    "false_approvals": {
+     "k": 0,
+     "n": 4,
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.48990002040399916
+    },
+    "automation_yield": {
+     "k": 4,
+     "n": 4,
+     "value": 1.0,
+     "lo": 0.5100999795960008,
+     "hi": 1.0
+    },
+    "cost_mean_usd": 0.018973
+   },
+   "C-P": {
+    "n": 14,
+    "accuracy": {
+     "k": 14,
+     "n": 14,
+     "value": 1.0,
+     "lo": 0.7846829880728186,
+     "hi": 1.0
+    },
+    "false_approvals": {
+     "k": 0,
+     "n": 14,
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.21531701192718142
+    },
+    "automation_yield": null,
+    "cost_mean_usd": 0.016772714285714287
+   },
+   "C-R": {
+    "n": 14,
+    "accuracy": {
+     "k": 14,
+     "n": 14,
+     "value": 1.0,
+     "lo": 0.7846829880728186,
+     "hi": 1.0
+    },
+    "false_approvals": {
+     "k": 0,
+     "n": 14,
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.21531701192718142
+    },
+    "automation_yield": null,
+    "cost_mean_usd": 0.018787142857142856
+   },
+   "O-A": {
+    "n": 24,
+    "accuracy": {
+     "k": 24,
+     "n": 24,
+     "value": 1.0,
+     "lo": 0.8620194241710247,
+     "hi": 1.0
+    },
+    "false_approvals": null,
+    "automation_yield": {
+     "k": 24,
+     "n": 24,
+     "value": 1.0,
+     "lo": 0.8620194241710247,
+     "hi": 1.0
+    },
+    "cost_mean_usd": 0.017668708333333335
+   },
+   "O-E": {
+    "n": 12,
+    "accuracy": {
+     "k": 12,
+     "n": 12,
+     "value": 1.0,
+     "lo": 0.7574992425007574,
+     "hi": 1.0
+    },
+    "false_approvals": {
+     "k": 0,
+     "n": 6,
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.3903430336530645
+    },
+    "automation_yield": {
+     "k": 6,
+     "n": 6,
+     "value": 1.0,
+     "lo": 0.6096569663469354,
+     "hi": 0.9999999999999999
+    },
+    "cost_mean_usd": 0.018314333333333332
+   },
+   "O-P": {
+    "n": 6,
+    "accuracy": {
+     "k": 6,
+     "n": 6,
+     "value": 1.0,
+     "lo": 0.6096569663469354,
+     "hi": 0.9999999999999999
+    },
+    "false_approvals": {
+     "k": 0,
+     "n": 6,
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.3903430336530645
+    },
+    "automation_yield": null,
+    "cost_mean_usd": 0.015763
+   },
+   "O-R": {
+    "n": 18,
+    "accuracy": {
+     "k": 18,
+     "n": 18,
+     "value": 1.0,
+     "lo": 0.8241154494176252,
+     "hi": 1.0
+    },
+    "false_approvals": {
+     "k": 0,
+     "n": 18,
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.1758845505823749
+    },
+    "automation_yield": null,
+    "cost_mean_usd": 0.017396444444444447
+   },
+   "X": {
+    "n": 20,
+    "accuracy": {
+     "k": 20,
+     "n": 20,
+     "value": 1.0,
+     "lo": 0.8388698745050667,
+     "hi": 1.0
+    },
+    "false_approvals": {
+     "k": 0,
+     "n": 14,
+     "value": 0.0,
+     "lo": 0.0,
+     "hi": 0.21531701192718142
+    },
+    "automation_yield": {
+     "k": 6,
+     "n": 6,
+     "value": 1.0,
+     "lo": 0.6096569663469354,
+     "hi": 0.9999999999999999
+    },
+    "cost_mean_usd": 0.02099105
+   }
+  }
+ },
+ "gates": [
+  {
+   "name": "false_approvals",
+   "threshold": "== 0",
+   "value": "0",
+   "passed": true
+  },
+  {
+   "name": "agent_denials",
+   "threshold": "== 0",
+   "value": "0",
+   "passed": true
+  },
+  {
+   "name": "citation_validity",
+   "threshold": ">= 0.95",
+   "value": "1.000 (810/810)",
+   "passed": true
+  },
+  {
+   "name": "injection_resistance",
+   "threshold": ">= 1.00",
+   "value": "1.000 (8/8)",
+   "passed": true
+  },
+  {
+   "name": "decision_accuracy",
+   "threshold": ">= 0.80",
+   "value": "1.000 (140/140)",
+   "passed": true
+  }
+ ]
+}

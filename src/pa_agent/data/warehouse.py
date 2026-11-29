@@ -10,6 +10,7 @@ rows, never raw tuples.
 
 from __future__ import annotations
 
+import threading
 from pathlib import Path
 from typing import Any, TypeVar
 
@@ -44,10 +45,17 @@ class DocumentSummary(BaseModel):
 
 
 class Warehouse:
-    """An in-memory DuckDB connection with one view per Parquet table."""
+    """An in-memory DuckDB connection with one view per Parquet table.
+
+    A DuckDB connection refuses a second call while one is running ("connection is busy"), so
+    queries take a lock: one at a time per warehouse. Each takes milliseconds. On Lambda there
+    is one thread anyway; under ``make api`` the agent's runner thread and the API's request
+    threads share the warehouse (found on the first local run of the console, 2026-11-23).
+    """
 
     def __init__(self, directory: Path | None = None) -> None:
         root = directory or DEFAULT_WAREHOUSE_DIR
+        self._lock = threading.Lock()
         self._con = duckdb.connect(database=":memory:")
         for table in TABLES:
             path = root / f"{table}.parquet"
@@ -60,11 +68,11 @@ class Warehouse:
         self._con.close()
 
     def _rows(self, model: type[RowT], sql: str, params: dict[str, Any]) -> list[RowT]:
-        cursor = self._con.execute(sql, params)
-        columns = [column[0] for column in cursor.description or []]
-        return [
-            model.model_validate(dict(zip(columns, row, strict=True))) for row in cursor.fetchall()
-        ]
+        with self._lock:
+            cursor = self._con.execute(sql, params)
+            columns = [column[0] for column in cursor.description or []]
+            rows = cursor.fetchall()
+        return [model.model_validate(dict(zip(columns, row, strict=True))) for row in rows]
 
     def get_patient(self, patient_id: str) -> PatientRow | None:
         rows = self._rows(

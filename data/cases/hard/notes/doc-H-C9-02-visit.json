@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C9-02-visit",
+ "spec_sha256": "31acd93c5cc546ff849a20cf5d14d795cb7fde3d597dd7911867e1246d68c9b6",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 3,
+ "cost_usd": 0.005704,
+ "body": "CHIEF COMPLAINT:\nCardiology follow-up and evaluation for sleep-related concerns.\n\nHISTORY OF PRESENT ILLNESS:\nThe patient was evaluated for suspected obstructive sleep apnea. His wife reports loud snoring. The patient describes feeling well overall but has noticed some difficulty with daytime function. He denies chest pain, shortness of breath, or palpitations. He remains compliant with his cardiac medications.\n\nPAST MEDICAL HISTORY:\nPMH: essential HTN; CABG x3 (2018).\n\nPHYSICAL EXAMINATION:\nThe patient is alert and oriented. Cardiac examination reveals regular rate and rhythm with no murmurs. Lungs are clear to auscultation bilaterally. Oropharyngeal examination shows a patent airway.\n\nASSESSMENT:\nThe patient presents with suspected obstructive sleep apnea requiring further diagnostic evaluation. His cardiac status remains stable on current medical therapy.\n\nPLAN:\nAttended polysomnography was ordered. The patient will follow up with the treating physician after test results are available to discuss findings and any recommended management. The patient will continue current cardiac medications. He was counseled on sleep hygiene measures and encouraged to maintain regular follow-up care."
+}

@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O7-02-visit",
+ "spec_sha256": "a513aa01ad8e5bfae65c0817f6bccdec6cb86635e7b065dcb6e3783718afbc56",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 3,
+ "cost_usd": 0.006232,
+ "body": "CHIEF COMPLAINT:\n\nThe patient was evaluated by the treating physician for home oxygen therapy.\n\nHISTORY OF PRESENT ILLNESS:\n\nThe patient is a male presenting today for annual wellness evaluation. He reports difficulty with breathing with increased activity. He denies chest pain, palpitations, or syncope.\n\nPROBLEM LIST REVIEW:\n\nChronic obstructive pulmonary disease with dyspnea on exertion. Problem list review - CHF: ruled out by echo; pulmonary hypertension: not present. The patient has a history of hypertension, which is currently controlled on his current medication regimen. Diabetes mellitus type two is managed with oral agents. Hyperlipidemia is treated pharmacologically.\n\nPHYSICAL EXAMINATION:\n\nVital signs stable today. General: patient alert and oriented. Cardiovascular: regular rate and rhythm, no murmurs appreciated. Lungs: decreased breath sounds bilaterally with prolonged expiratory phase.\n\nASSESSMENT:\n\nThe patient presents with respiratory symptoms related to chronic obstructive pulmonary disease. Pulse oximetry was performed in the office today. Evaluation supports consideration of home oxygen therapy for symptomatic management.\n\nPLAN:\n\nThe patient will continue current medications for chronic obstructive pulmonary disease and other chronic conditions. Prior authorization will be requested for home oxygen therapy. Follow-up appointment to be scheduled. Patient counseled regarding smoking cessation and pulmonary health maintenance."
+}

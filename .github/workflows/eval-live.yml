@@ -1,0 +1,58 @@
+name: eval-live
+
+# EVAL_SPEC section 6: 10 live cases on haiku, every night and on demand, with the same gates
+# as the replay gate in ci.yml. It catches what replays can't: a model or Bedrock change that
+# moves the outcomes (replays only ever re-serve old answers).
+#
+# AWS access is a GitHub OIDC token exchanged for the PaCi stack's role (infra/stacks/ci.py):
+# no access keys are stored anywhere. That role trusts this repository's main branch only, may
+# call one Bedrock model and read the eval bucket, and nothing else. Its ARN is the repository
+# variable PA_EVAL_ROLE_ARN (an ARN is an identifier, not a secret).
+#
+# Spend: about $0.19 per run (10 cases on Claude Haiku 4.5); --max-usd 1 stops it at $1.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 08:17 UTC (02:17 in Chicago in winter). Off the hour: GitHub delays top-of-hour jobs.
+    - cron: "17 8 * * *"
+
+permissions:
+  contents: read
+  id-token: write # lets the job ask GitHub for an OIDC token
+
+concurrency:
+  group: eval-live
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --frozen
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.PA_EVAL_ROLE_ARN }}
+          aws-region: us-east-2
+          role-session-name: pa-eval-live-${{ github.run_id }}
+
+      - name: Live smoke eval with the gates
+        run: make eval-nightly
+
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-live-${{ github.run_id }}
+          path: results/nightly/
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C5-02-visit",
+ "spec_sha256": "36b047e340ebc4e06836fa08f5d87dc538148eff28a33652325f548c8eec4a15",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003399,
+ "body": "Dear Colleague,\n\nThank you for referring the patient to our clinic. The patient was evaluated for suspected obstructive sleep apnea. She reports loud snoring and choking arousals. The patient describes these events as occurring nightly and causing her to wake gasping for air.\n\nOn examination, the patient appears well and is in no acute distress. She has a patent airway with normal oropharyngeal anatomy. General review of systems is otherwise unremarkable.\n\nGiven the clinical presentation and reported symptoms, An attended polysomnography with a split-night protocol was ordered. This study will allow us to document the severity of her condition and, if appropriate, initiate therapeutic intervention during the second half of the night.\n\nThe patient was counseled on sleep hygiene measures and advised to avoid sedating medications and alcohol. She is to follow up with us after the study is completed to review the results and discuss management options.\n\nPlease feel free to contact our office with any questions.\n\nSincerely,"
+}

@@ -81,6 +81,15 @@ def load_reason_codes(directory: Path, policy_id: str) -> set[str]:
     return set(data["codes"])
 
 
+@lru_cache(maxsize=4)
+def reason_code_statements(policy_id: str, directory: Path | None = None) -> dict[str, str]:
+    """CMS statement text per reason code, for the provider letter and reviewer summary."""
+    root = directory or DEFAULT_POLICY_DIR
+    path = root / "reason_codes" / REASON_CODE_FILES[policy_id]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {code: str(entry["statement"]) for code, entry in data["codes"].items()}
+
+
 def load_policy_file(path: Path) -> Policy:
     return Policy.model_validate_json(path.read_text(encoding="utf-8"))
 

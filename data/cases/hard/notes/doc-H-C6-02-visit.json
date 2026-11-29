@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C6-02-visit",
+ "spec_sha256": "3cc4e3fc9605b72943289be21a8430d8a5aa855ed1294ff72f6ffe54d046eb6e",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.003546,
+ "body": "Chief Complaint:\n\nEvaluation for possible sleep disorder.\n\nHistory of Present Illness:\n\nThe patient was evaluated for suspected obstructive sleep apnea. He snores every night and his wife has seen him stop breathing. The patient reports that his sleep quality is poor and he awakens frequently throughout the night. He denies any other specific complaints at this time.\n\nPhysical Examination:\n\nGeneral: The patient is a well-appearing male in no acute distress. Oropharynx reveals a somewhat crowded airway with mild tonsillar enlargement. Neck examination shows no significant abnormalities. Cardiovascular and pulmonary examinations are unremarkable.\n\nAssessment:\n\nSuspected obstructive sleep apnea based on clinical presentation and collateral history of witnessed apneic episodes.\n\nPlan:\n\nAttended polysomnography was ordered. This will allow for objective assessment of the patient's breathing patterns during sleep and help establish the diagnosis. The patient was counseled regarding the importance of completing the study and was instructed to keep his scheduled appointment. Results will be reviewed and discussed with the patient upon completion of the test."
+}

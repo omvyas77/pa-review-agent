@@ -152,3 +152,13 @@ def test_values_that_do_not_fit_the_fact_type_are_unverified(fact: str, bad_valu
     assert outcome is Outcome.ROUTE_TO_CLINICIAN
     assert codes == [UNVERIFIED_EVIDENCE]
     assert criteria == {}
+
+
+def test_a_processing_error_routes_to_a_clinician() -> None:
+    from pa_agent.policies.engine import processing_error
+    from pa_agent.policies.schema import PROCESSING_ERROR, Outcome
+
+    decision = processing_error()
+    assert decision.outcome is Outcome.ROUTE_TO_CLINICIAN
+    assert decision.reason_codes == [PROCESSING_ERROR]
+    assert not decision.all_criteria_met and decision.logic_value is None

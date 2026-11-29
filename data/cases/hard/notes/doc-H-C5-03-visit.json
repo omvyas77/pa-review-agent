@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C5-03-visit",
+ "spec_sha256": "69ee96196f29c849782be91b67278031a121b03fcca87690ae543fee0126a41d",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 3,
+ "cost_usd": 0.004935,
+ "body": "SUBJECTIVE:\n\nThe patient presents with concerns related to sleep-related breathing. The patient was evaluated for suspected obstructive sleep apnea. Spouse reports snoring and long pauses in breathing. The patient reports daytime symptoms and requests evaluation.\n\nOBJECTIVE:\n\nVital signs stable. General: alert and oriented, no acute distress. Oropharynx: patent airway noted. Neck: no significant lymphadenopathy.\n\nASSESSMENT:\n\nSuspected obstructive sleep apnea based on clinical presentation and collateral history from spouse regarding nocturnal breathing patterns.\n\nPLAN:\n\nPlan: attended polysomnography. The patient will proceed with diagnostic sleep study to confirm diagnosis and assess severity. Will follow up with results and discuss treatment options at next visit. Patient counseled on importance of completing the study and maintaining healthy sleep habits."
+}

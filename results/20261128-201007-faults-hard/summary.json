@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "run_id": "20261128-201007-faults-hard",
+  "case_set": "hard",
+  "git_sha": "43972f5-dirty",
+  "kinds": [
+   "value_drift",
+   "invented_quote",
+   "borrowed_document"
+  ]
+ },
+ "summary": {
+  "plantings": 67,
+  "blocked": 64,
+  "escaped": 3,
+  "cases": 19,
+  "by_kind": {
+   "borrowed_document": {
+    "plantings": 25,
+    "blocked": 25
+   },
+   "invented_quote": {
+    "plantings": 31,
+    "blocked": 31
+   },
+   "value_drift": {
+    "plantings": 11,
+    "blocked": 8
+   }
+  },
+  "by_fact_type": {
+   "date": {
+    "plantings": 12,
+    "blocked": 12
+   },
+   "enum": {
+    "plantings": 9,
+    "blocked": 6
+   },
+   "enum_list": {
+    "plantings": 36,
+    "blocked": 36
+   },
+   "number": {
+    "plantings": 10,
+    "blocked": 10
+   }
+  },
+  "blocking_checks": {
+   "quote_in_document": 56,
+   "each_item_quoted": 36,
+   "document_of_patient": 25,
+   "value_in_quote": 8,
+   "matches_observation": 6
+  },
+  "escapes": [
+   "H-O8-01 test_performer value_drift: \"DME_SUPPLIER\" -> \"HOSPITAL\"",
+   "H-O8-02 test_performer value_drift: \"DME_SUPPLIER\" -> \"HOSPITAL\"",
+   "H-O8-03 test_performer value_drift: \"DME_SUPPLIER\" -> \"HOSPITAL\""
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O9-03-visit",
+ "spec_sha256": "1c2344c6639ef1fb7c414b6717b58e41943fc380f1dafbce5808950df6c0541c",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 2,
+ "cost_usd": 0.00356,
+ "body": "Chief Complaint:\n\nThe patient was evaluated by the treating physician for home oxygen therapy.\n\nHistory of Present Illness:\n\nThe patient is a female with a significant respiratory history presenting for evaluation of her pulmonary status. Chronic obstructive pulmonary disease with dyspnea on exertion. She reports difficulty with breathing that limits her daily activities. The patient notes that her symptoms have been stable on her current regimen but remain bothersome during routine tasks.\n\nPhysical Examination:\n\nThe patient appears in no acute distress at rest. Lungs are clear to auscultation bilaterally. Vital signs are stable.\n\nAssessment:\n\nThe patient has chronic obstructive pulmonary disease with associated dyspnea. She is a candidate for therapeutic intervention to improve her functional capacity and quality of life.\n\nPlan:\n\nPulse oximetry was performed in the office today. Based on clinical assessment and findings, the treating physician has recommended consideration of home oxygen therapy. The patient will follow up to discuss the results and next steps in her care. She will continue her current medications and is advised to contact the clinic with any concerns or worsening symptoms."
+}

@@ -35,7 +35,9 @@ class Settings(BaseSettings):
 
     # AWS. The profile is for local runs only; CI and Lambda use role credentials.
     aws_profile: str = "pa-dev"
-    aws_region: str = "us-east-1"
+    # us-east-2: the account's AWS Organization denies nearly every regional service outside it
+    # (owner decision 2026-11-22; see docs/PROGRESS.md). Bedrock prices are the same as us-east-1.
+    aws_region: str = "us-east-2"
 
     # Models: aliases into config/models.yaml, not raw Bedrock ids.
     pa_model_default: str = "haiku"
@@ -59,11 +61,23 @@ class Settings(BaseSettings):
     pa_guardrail_version: str = ""
     pa_kb_id: str = ""
     pa_data_bucket: str = ""
+    # AgentCore Gateway MCP endpoint, used when pa_tool_backend is "gateway" (SPEC section 1).
+    pa_gateway_url: str = ""
 
     # State and API.
     pa_table_cases: str = "pa_cases"
     pa_table_audit: str = "pa_audit"
     pa_daily_case_cap: int = Field(default=200, ge=0)
+
+    # Phase 6 (SPEC section 1): the API, the runner and the console.
+    pa_table_counters: str = "pa_counters"
+    pa_daily_question_cap: int = Field(default=200, ge=0)
+    # The shared secret: deployed, its Secrets Manager id; locally (`make api`), the value.
+    pa_api_secret_id: str = ""
+    pa_api_secret: str = ""
+    pa_runner_function: str = ""  # the runner Lambda the API invokes asynchronously
+    pa_tools_function: str = ""  # the tools Lambda, read by the API for the document viewer
+    pa_runtime_arn: str = ""  # the AgentCore Runtime the runner invokes
 
 
 class ModelSpec(BaseModel):
@@ -75,8 +89,10 @@ class ModelSpec(BaseModel):
     family: Literal["anthropic", "amazon"]
     input: float = Field(ge=0)
     output: float = Field(ge=0)
-    # Price for prompt-cache reads; None when the model has no prompt caching on Bedrock.
+    # Prices for prompt-cache reads and writes; None when the model has no prompt caching on
+    # Bedrock. The wrapper only adds cache points for models with a cache_read price.
     cache_read: float | None = Field(default=None, ge=0)
+    cache_write: float | None = Field(default=None, ge=0)
 
 
 class EmbeddingSpec(BaseModel):

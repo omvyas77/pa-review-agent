@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C8-02-visit",
+ "spec_sha256": "af36805fa2435de32c47ede59dad3dc0e9cb0ac9ac138f2b8da2f75a5a81b544",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 1,
+ "cost_usd": 0.001874,
+ "body": "Chief Complaint:\n\nAnnual physical examination.\n\nHistory of Present Illness:\n\nThe patient presents for routine preventive care. He reports generally feeling well. His wife reports loud snoring. The patient was evaluated for suspected obstructive sleep apnea. Reports difficulty with short-term recall and losing his train of thought. He denies any other acute complaints at this time.\n\nPast Medical History:\n\nReviewed and unchanged from prior visit.\n\nMedications:\n\nReviewed. Patient tolerating current regimen without adverse effects.\n\nPhysical Examination:\n\nGeneral: Alert and oriented, in no acute distress.\nOropharynx: Patent airway, no obvious obstruction.\nNeck: Supple, no lymphadenopathy.\nLungs: Clear to auscultation bilaterally.\nHeart: Regular rate and rhythm.\n\nAssessment and Plan:\n\nThe patient is a generally healthy male presenting for annual preventive health maintenance. Regarding his reported symptoms, A Type III home sleep apnea test was ordered. Results will be reviewed at follow-up visit, and further management will be determined based on findings. Patient counseled on sleep hygiene and lifestyle modifications. Will continue current medications. Follow-up appointment scheduled."
+}

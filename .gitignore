@@ -22,8 +22,12 @@ data/warehouse/
 # Build and scratch output
 cdk.out/
 results/tmp/
+results/nightly/
 
 # OS and editors
 .DS_Store
 .vscode/
 .idea/
+
+# Deployment bundle (infra/bundle.py), rebuilt on every synth
+build/

@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-O3-02-visit",
+ "spec_sha256": "e8deafba7a0a36b7aa4b01d11ecaf9192fc1a10d0cb19aa6fe92cb833ec047dc",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 1,
+ "cost_usd": 0.002014,
+ "body": "CHIEF COMPLAINT:\n\nFollow-up after recent hospitalization.\n\nHISTORY OF PRESENT ILLNESS:\n\nThe patient presents to the transitional-care clinic following discharge. She reports feeling generally stable and reports no acute complaints at this time. She has been managing her medications as prescribed and notes improved tolerance to daily activities compared to the immediate postdischarge period. The patient was evaluated by the treating physician for home oxygen therapy. She understands the importance of compliance with her prescribed regimen and has questions about activity modification going forward.\n\nPAST MEDICAL HISTORY:\n\nChronic obstructive pulmonary disease with dyspnea on exertion.\n\nPHYSICAL EXAMINATION:\n\nVital signs are stable. The patient appears comfortable at rest. Lungs are clear to auscultation bilaterally. Cardiac examination is regular rate and rhythm without murmurs. Extremities are warm and well-perfused.\n\nASSESSMENT:\n\nThe patient is recovering well from her recent hospitalization. She remains committed to her treatment plan.\n\nPLAN:\n\nPulse oximetry was performed in the office today. The patient will continue her current medications. She will follow up with her primary care physician in the outpatient setting. The treating physician will coordinate with pulmonary services regarding ongoing management. The patient is instructed to report any worsening symptoms or concerns to her care team."
+}

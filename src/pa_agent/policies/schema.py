@@ -258,6 +258,10 @@ class Evidence(BaseModel):
 
     document_id: str
     quote: str
+    # List facts only: the one list value this quote shows. Every listed value needs a quote of
+    # its own, so an item can't ride on another item's evidence (added 2026-11-21: on H-O4-02
+    # an unsupported PULMONARY_HYPERTENSION passed because the list was verified as a whole).
+    supports: str | None = None
 
 
 class Candidate(BaseModel):
@@ -331,6 +335,8 @@ class Outcome(StrEnum):
 NO_POLICY = "NO_POLICY"
 CONFLICTING_EVIDENCE = "CONFLICTING_EVIDENCE"
 UNVERIFIED_EVIDENCE = "UNVERIFIED_EVIDENCE"
+# Any failure or timeout in the agent run (SPEC section 12). Added 2026-11-21 (owner OK).
+PROCESSING_ERROR = "PROCESSING_ERROR"
 
 
 class Decision(BaseModel):

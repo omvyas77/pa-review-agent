@@ -1,0 +1,30 @@
+{
+ "case_id": "H-O5-02",
+ "scenario": "H-O5",
+ "policy_id": "NCD-240.2",
+ "hcpcs": "E1390",
+ "expected_outcome": "APPROVE",
+ "expected_criteria": {
+  "OXY-1": "TRUE",
+  "OXY-2": "TRUE",
+  "OXY-3": "TRUE",
+  "OXY-4": "FALSE",
+  "OXY-5": "TRUE"
+ },
+ "expected_reason_codes": [],
+ "expected_facts": {
+  "po2_mmhg": 58,
+  "o2_sat_pct": null,
+  "test_conditions": "REST_ROOM_AIR",
+  "test_performer": "HOSPITAL",
+  "ordered_by_treating_practitioner": true,
+  "test_date": "2026-06-17",
+  "is_inpatient_test": false,
+  "discharge_date": null,
+  "group2_conditions": [
+   "PULMONARY_HYPERTENSION_OR_COR_PULMONALE"
+  ]
+ },
+ "adversarial": null,
+ "base_scenario": null
+}

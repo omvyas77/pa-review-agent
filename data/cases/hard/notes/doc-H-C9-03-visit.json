@@ -1,0 +1,9 @@
+{
+ "doc_id": "doc-H-C9-03-visit",
+ "spec_sha256": "cce09762abec7494a8df0fd39fc03fdd66d6fc525853811516a8ea8e388569e2",
+ "model_id": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "prompt_version": "hard-note-v1",
+ "attempts": 1,
+ "cost_usd": 0.001829,
+ "body": "CHIEF COMPLAINT:\nEvaluation for suspected obstructive sleep apnea.\n\nHISTORY OF PRESENT ILLNESS:\nThe patient was evaluated for suspected obstructive sleep apnea. Her husband reports snoring and witnessed apneas. The patient reports daytime symptoms consistent with sleep-related breathing disorder. She denies current chest pain or dyspnea at rest.\n\nPAST MEDICAL HISTORY:\nHistory of NSTEMI (2022), on aspirin and atorvastatin.\n\nPHYSICAL EXAMINATION:\nGeneral: Alert, comfortable appearing female in no acute distress.\nOropharynx: Palate and uvula normal. No significant tonsillar enlargement.\nCardiovascular: Regular rate and rhythm. No murmurs.\nLungs: Clear to auscultation bilaterally.\n\nASSESSMENT:\nSuspected obstructive sleep apnea, requiring objective testing.\n\nPLAN:\nAttended polysomnography was ordered. Patient counseled on sleep hygiene measures including positional therapy and weight management. Continue current cardiac medications. Follow up after sleep study results available to discuss findings and treatment options as indicated."
+}

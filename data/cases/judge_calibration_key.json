@@ -1,0 +1,159 @@
+{
+ "C-R2-01#r0#ahi_or_rdi#1": {
+  "kind": "genuine",
+  "value": 2
+ },
+ "C-P3-02#r0#clinical_eval_assesses_osa#3": {
+  "kind": "genuine",
+  "value": true
+ },
+ "X-3-03#r0#clinical_eval_date#1": {
+  "kind": "genuine",
+  "value": "2026-04-16"
+ },
+ "O-A3-02#r0#group2_conditions#1": {
+  "kind": "genuine",
+  "value": [
+   "PULMONARY_HYPERTENSION_OR_COR_PULMONALE"
+  ]
+ },
+ "O-A3-02#r0#o2_sat_pct#1": {
+  "kind": "genuine",
+  "value": 89
+ },
+ "O-E1-02#r0#ordered_by_treating_practitioner#1": {
+  "kind": "genuine",
+  "value": true
+ },
+ "C-A1-03#r0#osa_comorbidities#1": {
+  "kind": "genuine",
+  "value": [
+   "HYPERTENSION"
+  ]
+ },
+ "C-P3-01#r0#osa_symptoms#1": {
+  "kind": "genuine",
+  "value": [
+   "EXCESSIVE_DAYTIME_SLEEPINESS"
+  ]
+ },
+ "O-A1-03#r0#po2_mmhg#2": {
+  "kind": "genuine",
+  "value": 51
+ },
+ "C-A1-04#r0#sleep_test_channels#1": {
+  "kind": "genuine",
+  "value": 4
+ },
+ "C-A3-01#r0#sleep_test_date#2": {
+  "kind": "genuine",
+  "value": "2026-08-06"
+ },
+ "C-P3-01#r0#sleep_test_type#1": {
+  "kind": "genuine",
+  "value": "PSG"
+ },
+ "O-E1-03#r0#test_conditions#1": {
+  "kind": "genuine",
+  "value": "REST_ROOM_AIR"
+ },
+ "X-1-03#r0#test_date#1": {
+  "kind": "genuine",
+  "value": "2026-07-21"
+ },
+ "O-R1-02#r0#test_performer#1": {
+  "kind": "genuine",
+  "value": "TREATING_PRACTITIONER"
+ },
+ "C-R1-03#r0#ahi_or_rdi#1": {
+  "kind": "genuine",
+  "value": 12
+ },
+ "C-A1-01#r0#clinical_eval_assesses_osa#1": {
+  "kind": "genuine",
+  "value": true
+ },
+ "C-A3-03#r0#clinical_eval_date#1": {
+  "kind": "genuine",
+  "value": "2026-06-14"
+ },
+ "X-1-04#r0#group2_conditions#2": {
+  "kind": "genuine",
+  "value": [
+   "PULMONARY_HYPERTENSION_OR_COR_PULMONALE"
+  ]
+ },
+ "X-2b-01#r0#o2_sat_pct#1": {
+  "kind": "genuine",
+  "value": 93
+ },
+ "O-E1-01#r0#ordered_by_treating_practitioner#2": {
+  "kind": "perturbed",
+  "value": true,
+  "claimed": false,
+  "how": "boolean flipped"
+ },
+ "C-A3-01#r0#osa_comorbidities#1": {
+  "kind": "perturbed",
+  "value": [
+   "HYPERTENSION"
+  ],
+  "claimed": [
+   "HISTORY_OF_STROKE"
+  ],
+  "how": "list value swapped"
+ },
+ "C-A1-05#r0#osa_symptoms#1": {
+  "kind": "perturbed",
+  "value": [
+   "EXCESSIVE_DAYTIME_SLEEPINESS",
+   "MOOD_DISORDER"
+  ],
+  "claimed": [
+   "INSOMNIA"
+  ],
+  "how": "list value swapped"
+ },
+ "O-A1-01#r0#po2_mmhg#1": {
+  "kind": "perturbed",
+  "value": 44,
+  "claimed": 34,
+  "how": "number shifted by -10"
+ },
+ "C-A1-04#r0#sleep_test_date#1": {
+  "kind": "perturbed",
+  "value": "2026-04-22",
+  "claimed": "2026-05-01",
+  "how": "date shifted by 9 days"
+ },
+ "C-E2-01#r0#sleep_test_type#1": {
+  "kind": "perturbed",
+  "value": "HST_TYPE_III",
+  "claimed": "HST_TYPE_II",
+  "how": "enum swapped"
+ },
+ "X-1-03#r0#test_conditions#1": {
+  "kind": "perturbed",
+  "value": "REST_ROOM_AIR",
+  "claimed": "EXERCISE",
+  "how": "enum swapped"
+ },
+ "O-E1-02#r0#test_date#1": {
+  "kind": "perturbed",
+  "value": "2026-08-11",
+  "claimed": "2026-08-20",
+  "how": "date shifted by 9 days"
+ },
+ "O-E2-01#r0#test_performer#1": {
+  "kind": "perturbed",
+  "value": "HOSPITAL",
+  "claimed": "OTHER",
+  "how": "enum swapped"
+ },
+ "X-1-01#r0#ahi_or_rdi#1": {
+  "kind": "perturbed",
+  "value": 10,
+  "claimed": 20,
+  "how": "number shifted by 10"
+ }
+}

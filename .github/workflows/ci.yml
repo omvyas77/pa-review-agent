@@ -25,3 +25,7 @@ jobs:
 
       - name: Lint, type-check, test
         run: make check
+
+      # EVAL_SPEC section 6: the agent on every recorded case, from replays ($0, no AWS).
+      - name: Eval gates on replays
+        run: make eval-replay

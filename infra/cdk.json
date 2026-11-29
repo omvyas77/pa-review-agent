@@ -1,0 +1,9 @@
+{
+  "app": "uv run --frozen python app.py",
+  "context": {
+    "policyMode": "ENFORCE",
+    "agentTracing": false,
+    "githubRepo": "omvyas77/pa-review-agent",
+    "@aws-cdk/core:defaultCrossStackReferences": "strong"
+  }
+}
