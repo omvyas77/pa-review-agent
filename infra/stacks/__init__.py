@@ -9,7 +9,7 @@ from aws_cdk import App, Environment, Stack, Tags
 from stacks.agent import AgentStack
 from stacks.api import ApiStack
 from stacks.ci import CiStack
-from stacks.common import NIGHTLY_MODEL_ID, TAG_KEY, TAG_VALUE
+from stacks.common import GITHUB_OIDC_SUBJECT_PREFIX, NIGHTLY_MODEL_ID, TAG_KEY, TAG_VALUE
 from stacks.data import DataStack
 from stacks.guardrail import GuardrailStack
 from stacks.knowledge import KnowledgeStack
@@ -30,7 +30,7 @@ def build_app(
     ui_bundle_dir: Path,
     tracing: bool = False,
     ui_subnet_ids: list[str] | None = None,
-    github_repo: str = "omvyas77/pa-review-agent",
+    github_oidc_subject_prefix: str = GITHUB_OIDC_SUBJECT_PREFIX,
     github_oidc_provider_arn: str | None = None,
 ) -> dict[str, Stack]:
     """Add every stack to ``app``; the CDK entry point and the tests both call this."""
@@ -103,7 +103,7 @@ def build_app(
         "PaCi",
         env=env,
         artifacts_bucket=data.artifacts_bucket,
-        github_repo=github_repo,
+        oidc_subject_prefix=github_oidc_subject_prefix,
         model_id=NIGHTLY_MODEL_ID,
         oidc_provider_arn=github_oidc_provider_arn,
     )

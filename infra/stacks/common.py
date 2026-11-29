@@ -38,6 +38,9 @@ _MODELS = load_models()
 AGENT_MODEL_ALIAS = "haiku"
 AGENT_MODEL_ID = _MODELS.models[AGENT_MODEL_ALIAS].model_id
 EMBEDDING_MODEL_ID = _MODELS.embeddings["titan-v2"].model_id
+# The GitHub OIDC subject prefix of this repository (immutable form: owner and repository with
+# their numeric ids), from `gh api repos/omvyas77/pa-review-agent/actions/oidc/customization/sub`.
+GITHUB_OIDC_SUBJECT_PREFIX = "repo:omvyas77@130580363/pa-review-agent@1465839864"
 # The nightly live eval (Phase 7, .github/workflows/eval-live.yml) runs the agent on this alias.
 NIGHTLY_MODEL_ALIAS = "haiku"
 NIGHTLY_MODEL_ID = _MODELS.models[NIGHTLY_MODEL_ALIAS].model_id

@@ -473,8 +473,17 @@ eval-live → "Disable workflow".
    is not a secret; the trust policy is what protects it):
 
    ```bash
-   gh variable set PA_EVAL_ROLE_ARN --repo omvyas77/pa-review-agent --body "<the NightlyEvalRoleArn>"
+   gh variable set PA_EVAL_ROLE_ARN --repo omvyas77/pa-review-agent --body "$(aws cloudformation describe-stacks --stack-name PaCi --region us-east-2 --profile pa-deploy --query "Stacks[0].Outputs[?OutputKey=='NightlyEvalRoleArn'].OutputValue" --output text)"
    ```
+
+   It reads the ARN from the stack, so nothing is typed by hand. (The first attempt set the
+   variable to this runbook's placeholder text, and the workflow failed with "Source Account ID
+   is needed if the Role Name is provided".) The role trusts GitHub's *immutable* OIDC subject
+   for this repository, `repo:omvyas77@130580363/pa-review-agent@1465839864:ref:refs/heads/main`
+   (owner and repository with their numeric ids; `gh api
+   repos/omvyas77/pa-review-agent/actions/oidc/customization/sub` shows the prefix). With the
+   name-only subject, STS refused the token: "Not authorized to perform
+   sts:AssumeRoleWithWebIdentity".
 
 5. **The workflow must be on `main`.** GitHub runs scheduled workflows, and offers the "Run
    workflow" button, only for workflow files on the default branch. As of 2026-11-28, PR #4

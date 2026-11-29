@@ -11,8 +11,8 @@ Context values (``cdk.json``, ``~/.cdk.json`` or ``-c key=value``):
   ``false`` in ``cdk.json``.
 * ``uiSubnetIds`` (optional): comma-separated public subnet ids for the console. Without it,
   ECS Express Mode uses the account's default VPC.
-* ``githubRepo``: ``<owner>/<repo>`` whose ``main`` branch may assume the nightly-eval role
-  (``cdk.json``).
+* ``githubOidcSubjectPrefix`` (optional): the GitHub OIDC subject prefix whose ``main`` branch
+  may assume the nightly-eval role. Default: this repository's, in ``stacks/common.py``.
 * ``githubOidcProviderArn`` (optional): an existing GitHub OIDC provider in the account to
   reuse; without it ``PaCi`` creates one (an account holds only one per issuer).
 
@@ -35,7 +35,7 @@ from aws_cdk import App, Environment
 from bundle import build_bundle
 from pa_agent.data.flatten import build_case_warehouse
 from stacks import build_app
-from stacks.common import REGION
+from stacks.common import GITHUB_OIDC_SUBJECT_PREFIX, REGION
 from ui_bundle import build_ui_bundle
 
 
@@ -64,7 +64,9 @@ def main() -> None:
         ui_bundle_dir=build_ui_bundle(),
         tracing=tracing,
         ui_subnet_ids=ui_subnet_ids,
-        github_repo=str(app.node.try_get_context("githubRepo") or "omvyas77/pa-review-agent"),
+        github_oidc_subject_prefix=str(
+            app.node.try_get_context("githubOidcSubjectPrefix") or GITHUB_OIDC_SUBJECT_PREFIX
+        ),
         github_oidc_provider_arn=app.node.try_get_context("githubOidcProviderArn") or None,
     )
     app.synth()
