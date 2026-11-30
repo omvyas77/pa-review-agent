@@ -5,7 +5,7 @@ from __future__ import annotations
 import streamlit as st
 from api_client import ApiError
 
-from screens.common import api, open_case
+from screens.common import api, open_case, table
 
 STATUSES = [
     "ROUTED",
@@ -32,7 +32,7 @@ if not rows:
     st.info("No cases with these statuses.")
     st.stop()
 
-table = [
+queue = [
     {
         "case": row["case_id"],
         "status": row["status"],
@@ -44,7 +44,19 @@ table = [
     }
     for row in rows
 ]
-st.dataframe(table, hide_index=True, width="stretch")
+table(
+    queue,
+    {
+        "case": "Case",
+        "status": "Status",
+        "HCPCS": "HCPCS",
+        "policy": "Policy",
+        "reason codes": "Reason codes",
+        "demo case": "Demo case",
+        "submitted": "Submitted",
+    },
+    colored=("status",),
+)
 selected = st.selectbox("Open a case", [row["case_id"] for row in rows])
 if st.button("Open", type="primary") and selected:
     open_case(selected)

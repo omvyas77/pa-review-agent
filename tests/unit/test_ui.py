@@ -98,6 +98,23 @@ def test_tables_for_the_case_screen() -> None:
     assert line.startswith("NCD-240.4 · HCPCS E0601") and "$0.0187" in line
 
 
+def test_every_case_status_has_a_header_color_and_label() -> None:
+    queue_statuses = {"ROUTED", "PENDED", "ERROR", "APPROVED", "CLINICIAN_APPROVED"}
+    statuses = queue_statuses | {"CLINICIAN_DENIED", "RECEIVED", "RUNNING"}
+    assert set(views.STATUS_STYLE) == statuses
+    assert statuses <= set(views.VALUE_COLORS)
+    # Red is kept for a denial or a failure; an agent outcome is never shown as a denial.
+    assert {s for s, (color, _) in views.STATUS_STYLE.items() if color == "red"} == {
+        "CLINICIAN_DENIED",
+        "ERROR",
+    }
+    assert views.status_line("PENDED", ["OX400"]) == (
+        ":orange-badge[Waiting for the provider's documents] &nbsp; :gray[Reason codes] "
+        ":gray-badge[OX400]"
+    )
+    assert views.status_line("APPROVED", []) == ":green-badge[Approved by the agent]"
+
+
 # --- the HTTP client --------------------------------------------------------------------------
 
 

@@ -15,6 +15,7 @@ from api_client import ApiError
 from views import (
     AGENT_RUNNING,
     REVIEWABLE,
+    STATUS_STYLE,
     audit_rows,
     case_facts,
     criteria_rows,
@@ -23,9 +24,10 @@ from views import (
     highlight,
     quotes_by_document,
     resubmission_for,
+    status_line,
 )
 
-from screens.common import api
+from screens.common import api, table
 
 REFRESH_S = 3
 
@@ -43,10 +45,10 @@ except ApiError as error:
     st.stop()
 
 status = case["status"]
-st.subheader(f"{status} · version {case['version']}")
+color = STATUS_STYLE.get(status, ("gray", status))[0]
+st.subheader(f"{status} · version {case['version']}", divider=color)
+st.markdown(status_line(status, case.get("reason_codes", [])))
 st.caption(case_facts(case))
-if case.get("reason_codes"):
-    st.write("**Reason codes:** " + ", ".join(case["reason_codes"]))
 if case.get("review"):
     review = case["review"]
     st.info(f"Clinician {review['reviewer_id']}: {review['decision']}. {review['reason']}")
@@ -62,16 +64,35 @@ tabs = st.tabs(["Decision", "Evidence", "Letter", "Audit trail", "Actions"])
 
 with tabs[0]:
     st.subheader("Criteria (computed by code from verified facts)")
-    st.dataframe(criteria_rows(case), hide_index=True, width="stretch")
+    table(
+        criteria_rows(case),
+        {
+            "criterion": "Criterion",
+            "result": "Result",
+            "requirement": "Requirement",
+            "NCD text": "NCD text",
+        },
+        colored=("result",),
+    )
     st.subheader("Reviewer summary")
-    st.write(case.get("summary") or "None.")
+    st.write(case.get("summary") or "None")
     policy = case.get("policy")
     if policy:
         st.caption(f"{policy['policy_id']}: {policy['title']}. Source: {policy['source_url']}")
 
 with tabs[1]:
     st.subheader("Facts")
-    st.dataframe(fact_rows(case), hide_index=True, width="stretch")
+    table(
+        fact_rows(case),
+        {
+            "fact": "Fact",
+            "status": "Status",
+            "value": "Value",
+            "verified": "Verified",
+            "documents": "Documents",
+        },
+        colored=("verified",),
+    )
     documents = case.get("documents", [])
     if documents:
         quotes = quotes_by_document(case.get("fact_sheet"))
@@ -90,10 +111,19 @@ with tabs[1]:
 
 with tabs[2]:
     st.subheader("Letter to the provider")
-    st.text(case.get("provider_letter") or "None.")
+    st.text(case.get("provider_letter") or "None")
 
 with tabs[3]:
-    st.dataframe(audit_rows(case), hide_index=True, width="stretch")
+    table(
+        audit_rows(case),
+        {
+            "time": "Time",
+            "actor": "Actor",
+            "event": "Event",
+            "details": "Details",
+            "sha256": "SHA-256",
+        },
+    )
     st.caption("Append-only: each event's details are fingerprinted (SHA-256).")
 
 with tabs[4]:

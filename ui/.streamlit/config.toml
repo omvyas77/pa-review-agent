@@ -1,0 +1,30 @@
+# The console's look. Streamlit reads this file from the folder it starts in, which is ui/
+# both for `make ui` and on ECS (infra/stacks/ui.py starts Streamlit from ui/).
+#
+# Set in an "unslop" pass (https://github.com/heydamir/unslop, a design method by Damir
+# Sokolovsky, CC BY 4.0): neutral grey surfaces people can read for hours, one teal accent
+# instead of Streamlit's stock red (red reads as "deny" in a review tool), IBM Plex type at
+# weights 400 and 500, and status colors only on statuses. The highlighted quotes in the
+# evidence viewer are the console's one signature detail.
+
+[theme]
+base = "light"
+primaryColor = "#0f766e"
+backgroundColor = "#fafafa"
+secondaryBackgroundColor = "#f4f4f5"
+textColor = "#171717"
+linkColor = "#0f766e"
+borderColor = "#e4e4e7"
+baseRadius = "0.5rem"
+font = "'IBM Plex Sans':https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap, sans-serif"
+codeFont = "'IBM Plex Mono':https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap, monospace"
+headingFontWeights = [500, 500, 500, 500, 500, 500]
+
+[theme.sidebar]
+backgroundColor = "#f4f4f5"
+secondaryBackgroundColor = "#ffffff"
+headingFontWeights = [500, 500, 500, 500, 500, 500]
+
+[client]
+# Hides Streamlit's "Deploy" button and developer menu: nothing a reviewer needs.
+toolbarMode = "minimal"

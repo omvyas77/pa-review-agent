@@ -30,6 +30,39 @@ DEMO_CASES = {
 
 AGENT_RUNNING = {"RECEIVED", "RUNNING"}
 REVIEWABLE = {"ROUTED", "PENDED", "ERROR"}
+
+# The case header's status color (a Streamlit palette name) and plain-language label. Color
+# only ever marks status: green a final yes, orange waiting for the provider, violet waiting
+# for a clinician, red denied or failed, gray still in progress.
+STATUS_STYLE = {
+    "RECEIVED": ("gray", "Waiting for the agent"),
+    "RUNNING": ("gray", "Agent working"),
+    "APPROVED": ("green", "Approved by the agent"),
+    "PENDED": ("orange", "Waiting for the provider's documents"),
+    "ROUTED": ("violet", "Waiting for a clinician"),
+    "ERROR": ("red", "Run failed, waiting for a clinician"),
+    "CLINICIAN_APPROVED": ("green", "Approved by a clinician"),
+    "CLINICIAN_DENIED": ("red", "Denied by a clinician"),
+}
+# Text colors for meaningful values in the tables, in the same families as STATUS_STYLE.
+# Each passes 4.5:1 contrast on the console's white table background.
+VALUE_COLORS = {
+    "met": "#15803d",
+    "not met": "#b91c1c",
+    "unknown": "#b45309",
+    "yes": "#15803d",
+    "no": "#b91c1c",
+    "pass": "#15803d",
+    "fail": "#b91c1c",
+    "APPROVED": "#15803d",
+    "CLINICIAN_APPROVED": "#15803d",
+    "PENDED": "#b45309",
+    "ROUTED": "#6d28d9",
+    "ERROR": "#b91c1c",
+    "CLINICIAN_DENIED": "#b91c1c",
+    "RECEIVED": "#52525b",
+    "RUNNING": "#52525b",
+}
 # Criteria arrive as the engine's Kleene values ("TRUE", "FALSE", "UNKNOWN").
 KLEENE = {
     "TRUE": "met",
@@ -235,6 +268,15 @@ def case_facts(case: dict[str, Any]) -> str:
         f"{case.get('tool_calls', 0)} tool calls",
     ]
     return " · ".join(parts)
+
+
+def status_line(status: str, reason_codes: list[str]) -> str:
+    """The case header's Markdown: a colored status badge, then the reason codes as quiet tags."""
+    color, label = STATUS_STYLE.get(status, ("gray", status))
+    line = f":{color}-badge[{label}]"
+    if reason_codes:
+        line += " &nbsp; :gray[Reason codes] " + " ".join(f":gray-badge[{c}]" for c in reason_codes)
+    return line
 
 
 def rate(metric: dict[str, Any] | None) -> str:

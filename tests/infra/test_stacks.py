@@ -691,7 +691,9 @@ def test_the_console_runs_stock_images_with_its_code_from_s3(stacks: dict[str, T
     assert containers["Main"]["DependsOn"] == [{"Condition": "SUCCESS", "ContainerName": "Fetch"}]
     (port,) = containers["Main"]["PortMappings"]
     assert (port["ContainerPort"], port["Name"]) == (8501, "streamlit")
-    assert "streamlit run ui/app.py" in containers["Main"]["Command"][0]
+    # Started from ui/, so Streamlit finds ui/.streamlit/config.toml (the console's theme).
+    command = containers["Main"]["Command"][0]
+    assert "cd ui && PYTHONPATH=/app/site exec python -m streamlit run app.py" in command
     # Outside a site-packages folder Streamlit enters development mode and rejects
     # --server.port: the crash behind the first two console deploys.
     assert "--global.developmentMode false" in containers["Main"]["Command"][0]

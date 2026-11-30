@@ -14,7 +14,7 @@ from api_client import Api, ApiError
 
 API_URL = os.environ.get("PA_API_URL", "http://127.0.0.1:8000")
 
-st.set_page_config(page_title="PA review console", page_icon=":clipboard:", layout="wide")
+st.set_page_config(page_title="PA review console", page_icon=":material/fact_check:", layout="wide")
 
 
 def login() -> None:
@@ -43,7 +43,7 @@ with st.sidebar:
         placeholder="e.g. dr-lee",
         help="Recorded in the audit trail as clinician:<id>.",
     )
-    st.caption("Synthetic data only.")
+    st.caption("Synthetic data only")
     if st.button("Sign out"):
         st.session_state.clear()
         st.rerun()

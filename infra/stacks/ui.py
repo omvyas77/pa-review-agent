@@ -48,9 +48,11 @@ INFRASTRUCTURE_POLICY = "service-role/AmazonECSInfrastructureRoleforExpressGatew
 # own files are not under a folder named site-packages (here /app/site), and in development
 # mode it refuses --server.port. The first two console deploys crashed on exactly that
 # (2026-11-24, "server.port does not work when global.developmentMode is true").
+# Streamlit starts from ui/ because it reads .streamlit/config.toml (the console's theme) from
+# the folder it starts in, the same folder `make ui` uses.
 START_COMMAND = (
-    "cd /app && python -m zipfile -e ui.zip . && "
-    "PYTHONPATH=/app/site exec python -m streamlit run ui/app.py "
+    "cd /app && python -m zipfile -e ui.zip . && cd ui && "
+    "PYTHONPATH=/app/site exec python -m streamlit run app.py "
     "--global.developmentMode false "
     f"--server.port {PORT} --server.address 0.0.0.0 --server.headless true "
     "--browser.gatherUsageStats false"
